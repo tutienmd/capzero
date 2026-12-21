@@ -638,7 +638,7 @@
 
   <script>
     /* =====================================================================
-       ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (NGŨ TRẢO) + HẠT LINH KHÍ + SÉT
+       ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (NGŨ TRẢO) + SÉT LẶP VÔ HẠN
        ===================================================================== */
     const VALID_PASSWORDS = ["md1", "111", "123456"];
     const canvas = document.getElementById("txCanvas");
@@ -677,7 +677,7 @@
         radiusX: isHighTier ? (200 + (i % 3) * 90) : (150 + (i % 2) * 85),
         radiusY: isHighTier ? (48 + (i % 2) * 26) : (36 + (i % 2) * 24),
         centerYRatio: isHighTier ? (0.23 + (i % 2) * 0.06) : (0.43 + (i % 2) * 0.05),
-        speed: (isHighTier ? 0.0075 : 0.009) * (isGold ? 1 : -1),
+        speed: (isHighTier ? 0.011 : 0.0135) * (isGold ? 1 : -1),
         phase: i * 1.4,
         scale: isHighTier ? (0.72 + (i % 2) * 0.14) : (0.58 + (i % 2) * 0.12),
         primaryColor: isGold ? "#f5c451" : "#38bdf8",
@@ -1105,37 +1105,54 @@
     }
 
     let animId;
+    let lastAmbientFlash = 0;
+
     function animate(time) {
-      ctx.clearRect(0, 0, W, H);
-
-      if (sceneMode === "idle" && Math.random() < 0.032) {
-        spawnBolt(Math.random() * W, H * 0.42, false);
-      }
-      if (sceneMode === "converge") {
-        convergeProgress += 0.026;
-      }
-
-      dragons.forEach(d => drawChineseDragon(d, time));
-      updateAndDrawSparks();
-
-      bolts = bolts.filter(b => b.life > 0);
-      bolts.forEach(b => {
-        ctx.save();
-        ctx.strokeStyle = b.direct ? `rgba(255,255,255,${b.life})` : `rgba(186,230,253,${b.life * 0.85})`;
-        ctx.lineWidth = b.width * b.life;
-        ctx.shadowColor = b.direct ? "#38bdf8" : "#7dd3fc";
-        ctx.shadowBlur = b.direct ? 26 : 12;
-        ctx.beginPath();
-        b.segs.forEach(seg => {
-          ctx.moveTo(seg.x1, seg.y1);
-          ctx.lineTo(seg.x2, seg.y2);
-        });
-        ctx.stroke();
-        ctx.restore();
-        b.life -= b.direct ? 0.045 : 0.07;
-      });
-
+      // Đưa requestAnimationFrame lên đầu hàm để vòng lặp không bao giờ bị ngắt
       animId = requestAnimationFrame(animate);
+
+      try {
+        ctx.clearRect(0, 0, W, H);
+
+        if (sceneMode === "idle") {
+          if (bolts.length < 2 || (bolts.length < 4 && Math.random() < 0.25)) {
+            spawnBolt(Math.random() * W, H * (0.28 + Math.random() * 0.34), false);
+          }
+          if (time - lastAmbientFlash > 750 && Math.random() < 0.06) {
+            lastAmbientFlash = time;
+            triggerFlash(false, 90);
+          }
+        } else if (sceneMode === "converge") {
+          convergeProgress += 0.026;
+          if (Math.random() < 0.35) {
+            spawnBolt(Math.random() * W, H * 0.45, false);
+          }
+        }
+
+        dragons.forEach(d => drawChineseDragon(d, time));
+        updateAndDrawSparks();
+
+        bolts = bolts.filter(b => b.life > 0);
+        bolts.forEach(b => {
+          ctx.save();
+          ctx.strokeStyle = b.direct
+            ? `rgba(255,255,255,${b.life})`
+            : `rgba(186,230,253,${b.life * 0.9})`;
+          ctx.lineWidth = b.width * b.life;
+          ctx.shadowColor = b.direct ? "#38bdf8" : "#7dd3fc";
+          ctx.shadowBlur = b.direct ? 28 : 14;
+          ctx.beginPath();
+          b.segs.forEach(seg => {
+            ctx.moveTo(seg.x1, seg.y1);
+            ctx.lineTo(seg.x2, seg.y2);
+          });
+          ctx.stroke();
+          ctx.restore();
+          b.life -= b.direct ? 0.035 : 0.045;
+        });
+      } catch (err) {
+        // Bỏ qua lỗi khung hình đơn lẻ để rồng và sét luôn lặp lại liên tục
+      }
     }
     animate(0);
 
@@ -1180,7 +1197,7 @@
 
         setTimeout(() => {
           overlay.classList.add("unlocked");
-          cancelAnimationFrame(animId);
+          // Không gọi cancelAnimationFrame để vòng lặp rồng và sét không bị tắt
         }, 2400);
       } else {
         overlay.classList.remove("shake");
