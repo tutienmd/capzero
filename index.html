@@ -52,7 +52,6 @@
       line-height: 1.5;
     }
 
-    /* HEADER */
     header {
       background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
       color: #ffffff;
@@ -137,7 +136,6 @@
       pointer-events: none;
     }
 
-    /* MAIN */
     main {
       flex: 1;
       width: 100%;
@@ -146,7 +144,6 @@
       padding: 18px 16px 40px;
     }
 
-    /* NAV BAR */
     .nav-bar {
       display: flex;
       align-items: center;
@@ -199,7 +196,6 @@
     .breadcrumb .crumb-link { color: var(--primary); font-weight: 600; cursor: pointer; }
     .breadcrumb .active { color: var(--text); font-weight: 700; }
 
-    /* HERO 3D BANNER */
     .hero-3d {
       background: linear-gradient(125deg, #0b2545 0%, #0284c7 100%);
       color: #ffffff;
@@ -256,7 +252,6 @@
     .btn-hero:active { transform: scale(0.97); }
     .btn-hero-light { background: #ffffff; color: #0b2545; }
 
-    /* LAYOUT 2 CỘT TRANG CHỦ */
     .home-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -325,7 +320,6 @@
     }
     .tree-badge.has-data { background: #dcfce7; color: #166534; }
 
-    /* GRID & CARDS */
     .section-title {
       font-size: 12.5px;
       font-weight: 800;
@@ -426,7 +420,6 @@
     }
     .card-arrow { font-weight: 700; color: var(--primary); white-space: nowrap; }
 
-    /* KHUNG CHẠY 3D */
     .viewer-3d-wrap {
       background: #0b192c;
       border-radius: var(--radius);
@@ -455,7 +448,6 @@
       background: #061321;
     }
 
-    /* FILE LIST */
     .file-list { display: flex; flex-direction: column; gap: 10px; }
     .file-item {
       background: var(--surface);
@@ -528,7 +520,6 @@
       background: var(--surface);
     }
 
-    /* RESPONSIVE MOBILE */
     @media (max-width: 900px) {
       .home-layout { grid-template-columns: 1fr; }
       .tree-panel { order: 2; }
@@ -574,6 +565,7 @@
     const SIM_3D_URL = "https://tutienmd.github.io/m-_ph-ng_3D/";
     const BASE_DOC_URL = "https://tutienmd.github.io/onluyenbac3may/";
     const BASE_PID_URL = "https://tutienmd.github.io/ban-ve/";
+    const LO_QUIZ_URL = "https://tutienmd.github.io/-n-luy-n-l-/";
 
     const MAY_PHO_FILES = [
       { name: "Tổng hợp toàn bộ đáp án chuyên môn Máy phó", path: BASE_DOC_URL + "tonghopmp.html", type: "pin" },
@@ -590,11 +582,21 @@
         title: "Lò",
         icon: "🔥",
         theme: "theme-lo",
-        desc: "Tài liệu vận hành, xử lý sự cố và ôn thi phần Lò hơi CFB.",
+        desc: "Tài liệu vận hành, xử lý sự cố và ôn thi trắc nghiệm phần Lò hơi CFB.",
         path: "lo/",
         children: [
           { id: "lo-truong", title: "Lò trưởng", icon: "👨‍🔧", desc: "Quy trình, đề thi và tài liệu chuyên môn vị trí Lò trưởng.", path: "lo/lo-truong/", files: [] },
-          { id: "lo-pho", title: "Lò phó", icon: "🧰", desc: "Quy trình kiểm tra tại chỗ và tài liệu vị trí Lò phó.", path: "lo/lo-pho/", files: [] }
+          { id: "lo-pho", title: "Lò phó", icon: "🧰", desc: "Quy trình kiểm tra tại chỗ và tài liệu vị trí Lò phó.", path: "lo/lo-pho/", files: [] },
+          {
+            id: "thi-trac-nghiem-lo",
+            title: "Thi trắc nghiệm Lò",
+            icon: "📝",
+            desc: "Hệ thống luyện thi trắc nghiệm chuyên môn Lò hơi.",
+            path: "lo/thi-trac-nghiem-lo/",
+            files: [
+              { name: "Hệ thống Luyện Thi Trắc Nghiệm Lò", path: LO_QUIZ_URL, type: "incident" }
+            ]
+          }
         ]
       },
       {
@@ -659,10 +661,9 @@
             id: "thi-trac-nghiem",
             title: "Thi trắc nghiệm",
             icon: "📝",
-            desc: "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn luyện (3 mục).",
+            desc: "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn luyện phần Máy (2 đề).",
             path: "may/thi-trac-nghiem/",
             files: [
-              { name: "Hệ thống Luyện Thi Trắc Nghiệm Mới", path: "https://linhchinguyen2017md-ops.github.io/-n-luy-n-l-/", type: "incident" },
               { name: "Đề thi Trắc nghiệm An toàn điện", path: BASE_DOC_URL + "antoandien.html", type: "html" },
               { name: "Bộ Đề thi QTNV & VHDN (49 câu)", path: BASE_DOC_URL + "OnTap_QTNV_VHDN_49_Cau.html", type: "html" }
             ]
@@ -882,7 +883,7 @@
             <div class="hero-3d-info">
               <span class="hero-3d-badge">🧊 MÔ PHỎNG 3D TRỰC TUYẾN</span>
               <h2>Chạy Mô phỏng 3D thiết bị ngay trên trình duyệt</h2>
-              <p>Tích hợp trực tiếp mô hình 3D, <strong>7 bản vẽ P&amp;ID</strong>, <strong>12 bài An toàn</strong>, <strong>3 mục Trắc nghiệm</strong> và <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
+              <p>Tích hợp trực tiếp mô hình 3D, <strong>7 bản vẽ P&amp;ID</strong>, <strong>12 bài An toàn</strong>, <strong>Trắc nghiệm Lò / Máy</strong> và <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
             </div>
             <div class="hero-3d-actions">
               <button class="btn-hero btn-hero-light" onclick="openChild('may','mo-phong-3d')">▶ Chạy 3D ngay</button>
