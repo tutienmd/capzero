@@ -264,7 +264,7 @@
       color: var(--muted);
     }
 
-    /* GRID CÂN BẰNG: 2 CỘT TRÊN PC/TABLET HOẶC 4 CỘT ĐỀU NHAU */
+    /* GRID */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
@@ -557,7 +557,6 @@
       main {
         padding: 14px 12px 32px;
       }
-      /* Điện thoại nhỏ hiển thị 1 cột ngang gọn gàng dễ bấm bằng 1 ngón tay */
       .grid {
         grid-template-columns: 1fr;
         gap: 11px;
@@ -671,7 +670,18 @@
             icon: "🧊",
             desc: "Các mô hình mô phỏng 3D thiết bị, SCADA/DCS và quy trình.",
             path: "may/mo-phong-3d/",
-            files: []
+            files: [
+              {
+                name: "Hệ thống Mô phỏng 3D (Chạy trực tiếp Web)",
+                path: "https://tutienmd.github.io/m-_ph-ng_3D/",
+                type: "html"
+              },
+              {
+                name: "Kho mã nguồn 3D trên GitHub (tutienmd/m-_ph-ng_3D)",
+                path: "https://github.com/tutienmd/m-_ph-ng_3D",
+                type: "link"
+              }
+            ]
           },
           {
             id: "thi-trac-nghiem",
@@ -743,6 +753,7 @@
     function getFileIcon(type) {
       if (type === "pdf") return "📕";
       if (type === "img") return "🖼️";
+      if (type === "link") return "🔗";
       return "🌐";
     }
 
