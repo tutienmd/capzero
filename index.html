@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b2545" />
-  <title>Tài Liệu Máy Trưởng &amp; Máy Phó • Nhiệt Điện Mông Dương 1</title>
+  <title>Thư viện Kỹ thuật &amp; Mô phỏng 3D • Nhiệt điện Mông Dương 1</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -16,18 +16,27 @@
       --primary: #0b57d0;
       --primary-dark: #0842a0;
       --primary-soft: #e8f0fe;
-      --mt: #0056b3;
-      --mt-soft: #e6f0fb;
-      --mp: #00838f;
-      --mp-soft: #e0f7fa;
-      --danger: #d32f2f;
-      --danger-soft: #fff5f5;
-      --radius: 14px;
+
+      --lo: #ea580c;
+      --lo-soft: #fff1e6;
+      --may: #0284c7;
+      --may-soft: #e0f2fe;
+      --dien: #d97706;
+      --dien-soft: #fef3c7;
+      --banve: #059669;
+      --banve-soft: #d1fae5;
+
+      --radius: 16px;
       --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
-      --shadow-md: 0 8px 22px rgba(11, 37, 69, 0.09);
+      --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.09);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -55,7 +64,7 @@
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -64,531 +73,899 @@
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
 
     .brand-icon {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #38bdf8, #0284c7);
-      color: #fff; display: grid; place-items: center;
-      font-weight: 800; font-size: 16px;
-      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
-    .brand h1 { font-size: 18px; font-weight: 700; line-height: 1.25; }
-    .brand p { font-size: 12px; color: rgba(255,255,255,0.8); }
+    .brand h1 { font-size: 17.5px; font-weight: 700; line-height: 1.25; }
+    .brand p { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
 
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .top-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 13px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; text-decoration: none;
-      color: #fff; background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      cursor: pointer; transition: 0.15s;
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 340px;
+      position: relative;
     }
-    .top-btn:hover { background: rgba(255,255,255,0.26); }
+
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 38px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      outline: none;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .search-box input::placeholder { color: rgba(255, 255, 255, 0.72); }
+    .search-box input:focus {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+    }
+    .search-box input:focus::placeholder { color: var(--muted); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
 
     /* MAIN */
     main {
-      flex: 1; width: 100%; max-width: 1120px;
-      margin: 0 auto; padding: 18px 16px 40px;
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
     }
 
-    /* TOOLBAR */
-    .toolbar {
-      background: var(--surface);
+    /* NAV BAR */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px;
-    }
-
-    .search-box { flex: 1 1 260px; position: relative; }
-    .search-box input {
-      width: 100%; height: 42px; padding: 0 14px 0 40px;
-      border: 1px solid var(--border); border-radius: 11px;
-      font-size: 16px; background: #f8fafc; color: var(--text); outline: none;
-    }
-    .search-box input:focus {
-      background: #fff; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.14);
-    }
-    .search-icon {
-      position: absolute; left: 13px; top: 50%;
-      transform: translateY(-50%); font-size: 15px; pointer-events: none;
-    }
-
-    .tab-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill-btn {
-      height: 36px; padding: 0 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: #f8fafc;
-      color: var(--text); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: 0.15s; white-space: nowrap;
-    }
-    .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* GRID 2 CỘT */
-    .sections-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    @media (min-width: 900px) {
-      .sections-grid { grid-template-columns: 1fr 1fr; align-items: start; }
-    }
-
-    .section-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
       box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-nav:hover, .btn-nav:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover, .btn-primary:active {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .breadcrumb {
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 4px 2px;
+    }
+    .breadcrumb .crumb-link { color: var(--primary); font-weight: 600; cursor: pointer; }
+    .breadcrumb .active { color: var(--text); font-weight: 700; }
+
+    /* HERO 3D BANNER */
+    .hero-3d {
+      background: linear-gradient(125deg, #0b2545 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      position: relative;
       overflow: hidden;
     }
+    .hero-3d::after {
+      content: "3D";
+      position: absolute;
+      right: 16px;
+      bottom: -26px;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .hero-3d-info { max-width: 620px; position: relative; z-index: 1; }
+    .hero-3d-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+    .hero-3d h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .hero-3d p { font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
+    .hero-3d-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-hero {
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn-hero:active { transform: scale(0.97); }
+    .btn-hero-light { background: #ffffff; color: #0b2545; }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
 
-    .section-head {
-      padding: 16px 18px;
-      display: flex; align-items: center; justify-content: space-between;
+    /* LAYOUT 2 CỘT TRANG CHỦ */
+    .home-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .tree-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tree-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .section-card.is-mt .section-head { border-top: 5px solid var(--mt); background: linear-gradient(180deg, #f0f6fc 0%, #fff 100%); }
-    .section-card.is-mp .section-head { border-top: 5px solid var(--mp); background: linear-gradient(180deg, #ecfafb 0%, #fff 100%); }
+    .tree-group { margin-bottom: 10px; }
+    .tree-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tree-parent:hover { background: var(--primary-soft); color: var(--primary); }
+    .tree-children {
+      margin-left: 16px;
+      padding-left: 10px;
+      border-left: 2px solid #e2e8f0;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tree-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tree-child:hover { background: #f1f5f9; color: var(--primary); }
+    .tree-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .tree-badge.has-data { background: #dcfce7; color: #166534; }
 
-    .section-head-left { display: flex; align-items: center; gap: 10px; }
-    .section-icon {
+    /* GRID & CARDS */
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 5px;
+      background: var(--primary);
+    }
+    .card.theme-lo::before { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .card.theme-may::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .card.theme-dien::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .card.theme-banve::before { background: linear-gradient(90deg, #059669, #34d399); }
+
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    }
+    .card:active { transform: scale(0.985); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .theme-lo .icon-badge { background: var(--lo-soft); }
+    .theme-may .icon-badge { background: var(--may-soft); }
+    .theme-dien .icon-badge { background: var(--dien-soft); }
+    .theme-banve .icon-badge { background: var(--banve-soft); }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-ready { background: #e6f4ea; color: #137333; }
+    .status-empty { background: #f1f5f9; color: #64748b; }
+
+    .card h2 { font-size: 17px; font-weight: 700; color: var(--text); }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .card-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #475569;
+    }
+    .card-arrow { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    /* KHUNG CHẠY 3D */
+    .viewer-3d-wrap {
+      background: #0b192c;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #1e3a5f;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .viewer-3d-bar {
+      background: #102a43;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .viewer-3d-frame {
+      width: 100%;
+      height: 68vh;
+      min-height: 420px;
+      border: none;
+      display: block;
+      background: #061321;
+    }
+
+    /* FILE LIST */
+    .file-list { display: flex; flex-direction: column; gap: 10px; }
+    .file-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .file-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .file-item.is-incident {
+      border-left: 5px solid #d32f2f;
+      background: #fff5f5;
+    }
+    .file-item.is-incident:hover { background: #ffebee; border-color: #d32f2f; }
+    .file-item.is-incident .file-name { color: #b71c1c; }
+
+    .file-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .file-icon {
       width: 40px; height: 40px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+      background: #f1f5f9; display: grid; place-items: center;
+      font-size: 20px; flex-shrink: 0;
     }
-    .is-mt .section-icon { background: var(--mt-soft); }
-    .is-mp .section-icon { background: var(--mp-soft); }
-    .section-head h2 { font-size: 17px; font-weight: 700; }
-    .section-count {
-      font-size: 12px; font-weight: 700; padding: 3px 9px;
-      border-radius: 999px; background: #f1f5f9; color: #475569;
-    }
-
-    .doc-list {
-      display: flex; flex-direction: column; gap: 9px; padding: 12px;
+    .file-name { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .file-path {
+      font-size: 12px; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    .file-link {
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 14px; border-radius: 10px;
-      background: #f8fafc; border: 1px solid transparent;
-      border-left: 4px solid var(--mt);
-      text-decoration: none; color: var(--text);
-      font-size: 14px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
     }
-    .is-mp .file-link { border-left-color: var(--mp); }
-    .file-link:hover, .file-link:active {
-      background: var(--primary-soft); border-color: #bfdbfe;
-      transform: translateX(3px);
-    }
-    .file-link.highlight-incident {
-      color: var(--danger); font-weight: 800;
-      border-left-color: var(--danger);
-      background: var(--danger-soft);
-    }
-    .file-link.highlight-incident:hover { background: #ffebee; }
-
-    /* KHUNG ĐỌC TÀI LIỆU + GIỌNG ĐỌC HOÀI MY / NAM MINH */
-    #screen-content {
-      display: none; position: fixed; inset: 0;
-      background: #fff; z-index: 1000;
-    }
-    #doc-toolbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 60px;
-      background: #ffffff; border-bottom: 3px solid #ff8c00;
-      display: flex; align-items: center; gap: 8px; padding: 0 12px;
-      z-index: 1001; box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-      overflow-x: auto; white-space: nowrap;
-    }
-    #doc-iframe {
-      width: 100%; height: 100%; border: none; padding-top: 60px;
-    }
-
-    .tool-btn {
-      color: #fff; padding: 9px 14px; border: none; border-radius: 6px;
-      font-weight: 700; font-size: 13px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
-    }
-    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    #btn-close-doc { background: #e53935; }
-    #btn-read-doc { background: #0073e6; }
-    #btn-read-doc.reading { background: #f39c12; }
-    #btn-stop-read { background: #616161; }
-
-    #voice-select, #read-rate {
-      padding: 8px 10px; border: 2px solid #0073e6; border-radius: 6px;
-      font-weight: 600; font-size: 13px; color: #0056b3; background: #fff;
-      cursor: pointer; flex: 0 0 auto;
-    }
-    #voice-select { max-width: 210px; }
-    #read-status {
-      font-size: 12.5px; font-weight: 600; color: #0073e6;
-      margin-left: auto; padding-left: 8px; flex: 0 0 auto;
-    }
-
-    .no-result {
-      grid-column: 1 / -1; text-align: center;
-      background: var(--surface); border: 1.5px dashed var(--border);
-      padding: 32px 18px; border-radius: var(--radius);
-      color: var(--muted); display: none;
+    .empty-state .big-icon { font-size: 40px; margin-bottom: 10px; }
+    .empty-state h3 { color: var(--text); font-size: 16.5px; margin-bottom: 6px; }
+    .empty-state code {
+      background: var(--primary-soft); padding: 2px 7px;
+      border-radius: 5px; font-size: 12.5px; color: var(--primary-dark); font-weight: 600;
     }
 
     footer {
-      text-align: center; padding: 15px; font-size: 12.5px;
-      color: var(--muted); background: var(--surface);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 16px;
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
 
-    @media (max-width: 640px) {
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 900px) {
+      .home-layout { grid-template-columns: 1fr; }
+      .tree-panel { order: 2; }
+    }
+    @media (max-width: 520px) {
       .header-inner { flex-direction: column; align-items: stretch; }
-      #read-status { display: none; }
-      .tab-pills { overflow-x: auto; flex-wrap: nowrap; }
+      .search-box { max-width: none; }
+      .grid { grid-template-columns: 1fr; }
+      .hero-3d { padding: 16px; }
+      .hero-3d h2 { font-size: 17.5px; }
+      .viewer-3d-frame { height: 60vh; min-height: 340px; }
     }
   </style>
 </head>
 <body>
 
-  <div id="main-wrapper">
-    <header>
-      <div class="header-inner">
-        <div class="brand">
-          <div class="brand-icon">MD1</div>
-          <div>
-            <h1>Tài Liệu Máy Trưởng &amp; Máy Phó</h1>
-            <p>Nhiệt điện Mông Dương 1 • Chuyên đề Ôn luyện &amp; Đọc văn bản</p>
-          </div>
-        </div>
-        <div class="header-actions">
-          <a href="index.html" class="top-btn">⬅ Trang chủ</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">MD1</div>
+        <div>
+          <h1>Thư viện Kỹ thuật &amp; Mô phỏng 3D</h1>
+          <p>Nhiệt điện Mông Dương 1 • Lò – Máy – Điện – Bản vẽ</p>
         </div>
       </div>
-    </header>
-
-    <main>
-      <div class="toolbar">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Tìm nhanh bài học (VD: chân không, bình ngưng, BFP, Blackout, câu 5...)" oninput="applyFilter()">
-        </div>
-        <div class="tab-pills">
-          <button type="button" class="pill-btn active" data-tab="all" onclick="setTab('all', this)">Tất cả</button>
-          <button type="button" class="pill-btn" data-tab="mt" onclick="setTab('mt', this)">Máy Trưởng (21)</button>
-          <button type="button" class="pill-btn" data-tab="mp" onclick="setTab('mp', this)">Máy Phó (24)</button>
-        </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, 3D, Blackout, câu 5..." oninput="handleSearch(this.value)" />
       </div>
-
-      <div class="sections-grid">
-        <!-- CỘT 1: MÁY TRƯỞNG (21 FILE) -->
-        <section class="section-card is-mt" id="sec-mt">
-          <div class="section-head">
-            <div class="section-head-left">
-              <div class="section-icon">📚</div>
-              <h2>Chuyên Môn Máy Trưởng</h2>
-            </div>
-            <span class="section-count">21 file</span>
-          </div>
-          <div class="doc-list" id="list-maytruong">
-            <a class="file-link" onclick="openDoc('tonghopmaytruong.html')">📌 Tổng hợp toàn bộ đáp án chuyên môn Máy trưởng</a>
-            <a class="file-link" onclick="openDoc('lythuyet.html')">📖 Tài liệu Lý thuyết chung (lythuyet.html)</a>
-            <a class="file-link highlight-incident" onclick="openDoc('sc201725.html')">🏭 Tài liệu Sự cố Nhà máy (sc201725.html)</a>
-            <a class="file-link" onclick="openDoc('Ảnhhưởngchânkhôngbìnhngưng.html')">📄 Ảnh hưởng chân không bình ngưng</a>
-            <a class="file-link" onclick="openDoc('aplucnhiet.html')">📄 Ảnh hưởng của áp lực, nhiệt độ hơi mới và chân không bình ngưng đến quá trình vận hành và hiệu suất của tuabin</a>
-            <a class="file-link" onclick="openDoc('Ảnhhưởngcủanhiệtđộhơichínhtớithiếtbịvàhiệusuấttuabin.html')">📄 Ảnh hưởng của nhiệt độ hơi chính tới thiết bị và hiệu suất tuabin</a>
-            <a class="file-link" onclick="openDoc('bìnhkhửkhíxửlýsựcốmứcnướcgiảmnhanh.html')">📄 Tác dụng bình khử khí - Tại sao phải khử khí và xử lý sự cố mức nước giảm nhanh</a>
-            <a class="file-link" onclick="openDoc('CácbảovệchínhcủaTuabinvàliênđộngsaukhiTrip.html')">📄 Các bảo vệ chính của Tuabin và liên động sau khi Trip</a>
-            <a class="file-link" onclick="openDoc('CácloạitổnthấttronghệthốngTuabinBìnhngưng.html')">📄 Các loại tổn thất trong hệ thống Tuabin - Bình ngưng</a>
-            <a class="file-link" onclick="openDoc('caoápCấutạotácdụngvàsựcốthườnggặp.html')">📄 Hệ thống bình gia nhiệt cao áp - Cấu tạo, tác dụng và sự cố thường gặp</a>
-            <a class="file-link" onclick="openDoc('Cấutạobìnhngưngvàxửlýsựcốmứcnướcgiảmnhanh.html')">📄 Cấu tạo, tác dụng bình ngưng và xử lý sự cố mức nước giảm nhanh</a>
-            <a class="file-link" onclick="openDoc('chatluonghoi.html')">📄 Chất lượng hơi nước và chỉ tiêu môi trường chu trình tuabin</a>
-            <a class="file-link" onclick="openDoc('Hyddro.html')">📄 Hiện tượng, nguyên nhân, biện pháp xử lý sự chênh áp dầu chèn - Hydro dao động</a>
-            <a class="file-link" onclick="openDoc('khởi động lạnh.html')">📄 Các bước chuẩn bị, kiểm tra và trình tự khởi động Tuabin từ trạng thái lạnh tới đầy tải</a>
-            <a class="file-link" onclick="openDoc('Quytrìnhxửlýkhẩncấpmấtđiệntoànnhàmáy(Blackout).html')">📄 Quy trình xử lý sự cố khẩn cấp mất điện toàn nhà máy (Blackout)</a>
-            <a class="file-link" onclick="openDoc('RunbackhệthốngTuabinvàBOPliênđộng.html')">📄 Các trường hợp Runback của hệ thống Tuabin và BOP - Tín hiệu liên động</a>
-            <a class="file-link" onclick="openDoc('Sựcốáplựcdầubôitrơntuabingiảmthấp.html')">📄 Sự cố áp lực dầu bôi trơn tuabin giảm thấp</a>
-            <a class="file-link" onclick="openDoc('ThủykíchTuabintáchạinguyênnhânvàxửlý.html')">📄 Thủy kích Tuabin - Khái niệm, tác hại, nguyên nhân và xử lý</a>
-            <a class="file-link" onclick="openDoc('Tínhiệucảnhbáobảovệbơmcấpvàxửlýsựcốrungkhitổmáy540MW.html')">📄 Tín hiệu cảnh báo - bảo vệ bơm cấp và xử lý sự cố rung khi tổ máy 540 MW</a>
-            <a class="file-link" onclick="openDoc('runback.html')">📄 Tài liệu Runback (runback.html)</a>
-            <a class="file-link" onclick="openDoc('chenh_vach.html')">📄 Chênh vách - Hiện tượng, nguyên nhân và biện pháp xử lý (chenh_vach.html)</a>
-          </div>
-        </section>
-
-        <!-- CỘT 2: MÁY PHÓ (TONGHOPMP + CÂU 1–23) -->
-        <section class="section-card is-mp" id="sec-mp">
-          <div class="section-head">
-            <div class="section-head-left">
-              <div class="section-icon">👨‍🔧</div>
-              <h2>Chuyên Môn Máy Phó</h2>
-            </div>
-            <span class="section-count">24 file</span>
-          </div>
-          <div class="doc-list" id="list-maypho">
-            <a class="file-link" onclick="openDoc('tonghopmp.html')">📌 Tổng hợp toàn bộ đáp án chuyên môn Máy phó</a>
-            <!-- Tự động tải câu 1..23 -->
-          </div>
-        </section>
-
-        <div id="noResult" class="no-result">
-          🔎 Không tìm thấy tài liệu phù hợp với từ khóa của bạn.
-        </div>
-      </div>
-    </main>
-
-    <footer>
-      Tài liệu Máy Trưởng &amp; Máy Phó • Hỗ trợ đọc giọng nói Hoài My / Nam Minh (Microsoft Edge)
-    </footer>
-  </div>
-
-  <!-- KHUNG ĐỌC TÀI LIỆU -->
-  <div id="screen-content">
-    <div id="doc-toolbar">
-      <button id="btn-close-doc" class="tool-btn" onclick="closeDoc()">⬅ ĐÓNG</button>
-      <button id="btn-read-doc" class="tool-btn" onclick="toggleReadDoc()">🔊 ĐỌC VĂN BẢN</button>
-      <button id="btn-stop-read" class="tool-btn" onclick="stopReadDoc()" disabled>⏹ DỪNG</button>
-      <select id="voice-select" title="Chọn giọng đọc Hoài My / Nam Minh">
-        <option value="">Đang tải giọng đọc...</option>
-      </select>
-      <select id="read-rate" title="Tốc độ đọc">
-        <option value="0.6" selected>0.6x</option>
-        <option value="0.75">0.75x</option>
-        <option value="1">1.0x</option>
-        <option value="1.25">1.25x</option>
-        <option value="1.5">1.5x</option>
-        <option value="1.75">1.75x</option>
-        <option value="2">2.0x</option>
-      </select>
-      <span id="read-status"></span>
     </div>
-    <iframe id="doc-iframe" src=""></iframe>
-  </div>
+  </header>
+
+  <main>
+    <div class="nav-bar" id="navBar"></div>
+    <div id="content"></div>
+  </main>
+
+  <footer>
+    Cổng tra cứu tài liệu &amp; Mô phỏng 3D • Nhiệt điện Mông Dương 1
+  </footer>
 
   <script>
-    let currentTab = 'all';
-    let currentDocFile = '';
+    const SIM_3D_URL = "https://tutienmd.github.io/m-_ph-ng_3D/";
+    const SIM_3D_REPO = "https://github.com/tutienmd/m-_ph-ng_3D";
+    // Đường dẫn gốc chứa các file bài học Máy trưởng & Máy phó
+    const BASE_DOC_URL = "https://tutienmd.github.io/onluyenbac3may/";
 
-    // Tự động nạp danh sách 23 câu Máy phó (cau1.html .. cau23.html)
-    function loadMayPhoQuestions() {
-      const container = document.getElementById('list-maypho');
-      for (let i = 1; i <= 23; i++) {
-        const filename = `cau${i}.html`;
-        const link = document.createElement('a');
-        link.className = 'file-link';
-        link.onclick = () => openDoc(filename);
-        link.innerHTML = `📄 <span><b>Câu ${i}</b> - Chuyên môn Máy phó</span>`;
-        container.appendChild(link);
+    // Tạo tự động 23 câu hỏi Máy phó (cau1.html .. cau23.html)
+    const MAY_PHO_FILES = [
+      { name: "Tổng hợp toàn bộ đáp án chuyên môn Máy phó", path: BASE_DOC_URL + "tonghopmp.html", type: "pin" },
+      ...Array.from({ length: 23 }, (_, i) => ({
+        name: `Câu ${i + 1} - Chuyên môn Máy phó`,
+        path: `${BASE_DOC_URL}cau${i + 1}.html`,
+        type: "html"
+      }))
+    ];
 
-        fetch(filename)
-          .then(res => { if (!res.ok) throw new Error(); return res.text(); })
-          .then(html => {
-            const doc = new DOMParser().parseFromString(html, 'text/html');
-            let text = (doc.body.innerText || '').replace(/\s+/g, ' ').trim();
-            if (text.length > 5) {
-              text = text.replace(/\(?\d+[.,]?\d*\s*điểm\)?/gi, '')
-                         .replace(/Anh\s*[\(\/]?\s*Chị\s*[\)\/]?\s*hãy\s*(trình\s*bày|cho\s*biết|nêu|giải\s*thích|phân\s*tích|nói\s*về)?/gi, '')
-                         .replace(/^Câu\s*(hỏi)?\s*\d+\s*[:\-]?\s*/i, '')
-                         .replace(/^[\s:,\-\.]+/g, '').trim();
-              if (text.length > 0) text = text.charAt(0).toUpperCase() + text.slice(1);
-              if (text.length > 90) text = text.substring(0, 90).trim() + '...';
-              link.innerHTML = `📄 <span><b>Câu ${i}:</b> ${text}</span>`;
-            }
-          })
-          .catch(() => {});
+    const REPO_DATA = [
+      {
+        id: "lo",
+        title: "Lò",
+        icon: "🔥",
+        theme: "theme-lo",
+        desc: "Tài liệu vận hành, xử lý sự cố và ôn thi phần Lò hơi CFB.",
+        path: "lo/",
+        children: [
+          { id: "lo-truong", title: "Lò trưởng", icon: "👨‍🔧", desc: "Quy trình, đề thi và tài liệu chuyên môn vị trí Lò trưởng.", path: "lo/lo-truong/", files: [] },
+          { id: "lo-pho", title: "Lò phó", icon: "🧰", desc: "Quy trình kiểm tra tại chỗ và tài liệu vị trí Lò phó.", path: "lo/lo-pho/", files: [] }
+        ]
+      },
+      {
+        id: "may",
+        title: "Máy",
+        icon: "⚙️",
+        theme: "theme-may",
+        desc: "Tuabin, hệ thống phụ, mô phỏng 3D, thi trắc nghiệm và an toàn.",
+        path: "may/",
+        children: [
+          {
+            id: "may-truong",
+            title: "Máy trưởng",
+            icon: "🎛️",
+            desc: "Đáp án chuyên môn Máy trưởng (20 bài + Tổng hợp & Lý thuyết).",
+            path: "may/may-truong/",
+            files: [
+              { name: "Tổng hợp toàn bộ đáp án chuyên môn Máy trưởng", path: BASE_DOC_URL + "tonghopmaytruong.html", type: "pin" },
+              { name: "Tài liệu Lý thuyết chung (lythuyet.html)", path: BASE_DOC_URL + "lythuyet.html", type: "html" },
+              { name: "Tài liệu Sự cố Nhà máy (sc201725.html)", path: BASE_DOC_URL + "sc201725.html", type: "incident" },
+              { name: "Ảnh hưởng chân không bình ngưng", path: BASE_DOC_URL + "Ảnhhưởngchânkhôngbìnhngưng.html", type: "html" },
+              { name: "Ảnh hưởng của áp lực, nhiệt độ hơi mới và chân không bình ngưng đến quá trình vận hành và hiệu suất của tuabin", path: BASE_DOC_URL + "aplucnhiet.html", type: "html" },
+              { name: "Ảnh hưởng của nhiệt độ hơi chính tới thiết bị và hiệu suất tuabin", path: BASE_DOC_URL + "Ảnhhưởngcủanhiệtđộhơichínhtớithiếtbịvàhiệusuấttuabin.html", type: "html" },
+              { name: "Tác dụng bình khử khí - Tại sao phải khử khí và xử lý sự cố mức nước giảm nhanh", path: BASE_DOC_URL + "bìnhkhửkhíxửlýsựcốmứcnướcgiảmnhanh.html", type: "html" },
+              { name: "Các bảo vệ chính của Tuabin và liên động sau khi Trip", path: BASE_DOC_URL + "CácbảovệchínhcủaTuabinvàliênđộngsaukhiTrip.html", type: "html" },
+              { name: "Các loại tổn thất trong hệ thống Tuabin - Bình ngưng", path: BASE_DOC_URL + "CácloạitổnthấttronghệthốngTuabinBìnhngưng.html", type: "html" },
+              { name: "Hệ thống bình gia nhiệt cao áp - Cấu tạo, tác dụng và sự cố thường gặp", path: BASE_DOC_URL + "caoápCấutạotácdụngvàsựcốthườnggặp.html", type: "html" },
+              { name: "Cấu tạo, tác dụng bình ngưng và xử lý sự cố mức nước giảm nhanh", path: BASE_DOC_URL + "Cấutạobìnhngưngvàxửlýsựcốmứcnướcgiảmnhanh.html", type: "html" },
+              { name: "Chất lượng hơi nước và chỉ tiêu môi trường chu trình tuabin", path: BASE_DOC_URL + "chatluonghoi.html", type: "html" },
+              { name: "Hiện tượng, nguyên nhân, biện pháp xử lý sự chênh áp dầu chèn - Hydro dao động", path: BASE_DOC_URL + "Hyddro.html", type: "html" },
+              { name: "Các bước chuẩn bị, kiểm tra và trình tự khởi động Tuabin từ trạng thái lạnh tới đầy tải", path: BASE_DOC_URL + "khởi động lạnh.html", type: "html" },
+              { name: "Quy trình xử lý sự cố khẩn cấp mất điện toàn nhà máy (Blackout)", path: BASE_DOC_URL + "Quytrìnhxửlýkhẩncấpmấtđiệntoànnhàmáy(Blackout).html", type: "html" },
+              { name: "Các trường hợp Runback của hệ thống Tuabin và BOP - Tín hiệu liên động", path: BASE_DOC_URL + "RunbackhệthốngTuabinvàBOPliênđộng.html", type: "html" },
+              { name: "Sự cố áp lực dầu bôi trơn tuabin giảm thấp", path: BASE_DOC_URL + "Sựcốáplựcdầubôitrơntuabingiảmthấp.html", type: "html" },
+              { name: "Thủy kích Tuabin - Khái niệm, tác hại, nguyên nhân và xử lý", path: BASE_DOC_URL + "ThủykíchTuabintáchạinguyênnhânvàxửlý.html", type: "html" },
+              { name: "Tín hiệu cảnh báo - bảo vệ bơm cấp và xử lý sự cố rung khi tổ máy 540 MW", path: BASE_DOC_URL + "Tínhiệucảnhbáobảovệbơmcấpvàxửlýsựcốrungkhitổmáy540MW.html", type: "html" },
+              { name: "Tài liệu Runback (runback.html)", path: BASE_DOC_URL + "runback.html", type: "html" },
+              { name: "Chênh vách - Hiện tượng, nguyên nhân và biện pháp xử lý (chenh_vach.html)", path: BASE_DOC_URL + "chenh_vach.html", type: "html" }
+            ]
+          },
+          {
+            id: "may-pho",
+            title: "Máy phó",
+            icon: "🛠️",
+            desc: "Đáp án chuyên môn Máy phó (Tổng hợp + 23 câu hỏi chi tiết).",
+            path: "may/may-pho/",
+            files: MAY_PHO_FILES
+          },
+          { id: "tuan-hoan", title: "Tuần hoàn", icon: "💧", desc: "Hệ thống nước tuần hoàn, CWP, cửa nhận nước và xử lý sự cố.", path: "may/tuan-hoan/", files: [] },
+          {
+            id: "mo-phong-3d",
+            title: "Mô phỏng 3D",
+            icon: "🧊",
+            desc: "Chạy trực tiếp các mô hình mô phỏng 3D thiết bị & SCADA/DCS.",
+            path: "may/mo-phong-3d/",
+            is3DViewer: true,
+            files: [
+              { name: "Hệ thống Mô phỏng 3D (Mở toàn màn hình / tab mới)", path: SIM_3D_URL, type: "html" },
+              { name: "Kho mã nguồn 3D trên GitHub (tutienmd/m-_ph-ng_3D)", path: SIM_3D_REPO, type: "link" }
+            ]
+          },
+          { id: "thi-trac-nghiem", title: "Thi trắc nghiệm", icon: "📝", desc: "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn luyện phần Máy.", path: "may/thi-trac-nghiem/", files: [] },
+          { id: "tai-lieu-an-toan", title: "Tài liệu an toàn", icon: "🦺", desc: "Quy định an toàn lao động và xử lý tình huống khẩn cấp.", path: "may/tai-lieu-an-toan/", files: [] }
+        ]
+      },
+      {
+        id: "dien",
+        title: "Điện",
+        icon: "⚡",
+        theme: "theme-dien",
+        desc: "Chưa có tài liệu. Sẽ cập nhật hệ thống điện, máy phát và DCS sau.",
+        path: "dien/",
+        children: [],
+        files: []
+      },
+      {
+        id: "ban-ve",
+        title: "Bản vẽ",
+        icon: "📐",
+        theme: "theme-banve",
+        desc: "Tổng hợp bản vẽ kỹ thuật, sơ đồ P&ID và sơ đồ nguyên lý.",
+        path: "ban-ve/",
+        children: [
+          { id: "ban-ve-lo", title: "Bản vẽ Lò", icon: "📄", desc: "Bản vẽ P&ID và sơ đồ công nghệ hệ thống Lò hơi.", path: "ban-ve/lo/", files: [] },
+          { id: "ban-ve-may", title: "Bản vẽ Máy", icon: "📄", desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp và BOP.", path: "ban-ve/may/", files: [] },
+          { id: "ban-ve-dien", title: "Bản vẽ Điện", icon: "📄", desc: "Sơ đồ một sợi, bản vẽ tự dùng và hệ thống điện.", path: "ban-ve/dien/", files: [] }
+        ]
       }
+    ];
+
+    let currentParent = null;
+    let currentChild = null;
+
+    function getFileIcon(type) {
+      if (type === "pdf") return "📕";
+      if (type === "img") return "🖼️";
+      if (type === "link") return "🔗";
+      if (type === "pin") return "📌";
+      if (type === "incident") return "🏭";
+      return "📄";
     }
 
-    // Lọc theo tab và tìm kiếm không dấu
     function normalizeText(str) {
-      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
     }
 
-    function setTab(tab, btn) {
-      currentTab = tab;
-      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      applyFilter();
+    function countFilesInNode(node) {
+      let total = (node.files || []).length;
+      if (node.children) node.children.forEach(c => total += (c.files || []).length);
+      return total;
     }
 
-    function applyFilter() {
-      const q = normalizeText(document.getElementById('searchInput').value);
-      const secMT = document.getElementById('sec-mt');
-      const secMP = document.getElementById('sec-mp');
-      let visibleSections = 0;
-
-      [
-        { id: 'mt', el: secMT },
-        { id: 'mp', el: secMP }
-      ].forEach(sec => {
-        if (currentTab !== 'all' && currentTab !== sec.id) {
-          sec.el.style.display = 'none';
-          return;
-        }
-        const items = sec.el.querySelectorAll('.file-link');
-        let count = 0;
-        items.forEach(item => {
-          const match = normalizeText(item.textContent).includes(q);
-          item.style.display = match ? '' : 'none';
-          if (match) count++;
-        });
-        if (count > 0) {
-          sec.el.style.display = '';
-          visibleSections++;
-        } else {
-          sec.el.style.display = 'none';
-        }
-      });
-
-      document.getElementById('noResult').style.display = visibleSections === 0 ? 'block' : 'none';
+    function goHome() {
+      currentParent = null;
+      currentChild = null;
+      document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
     }
 
-    // Mở / Đóng tài liệu trong iframe
-    function openDoc(filename) {
-      stopReadDoc();
-      currentDocFile = filename;
-      document.getElementById('doc-iframe').src = filename;
-      document.getElementById('main-wrapper').style.display = 'none';
-      document.getElementById('screen-content').style.display = 'block';
+    function openParent(id) {
+      currentParent = REPO_DATA.find(item => item.id === id) || null;
+      currentChild = null;
+      document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
     }
 
-    function closeDoc() {
-      stopReadDoc();
-      document.getElementById('doc-iframe').src = '';
-      document.getElementById('screen-content').style.display = 'none';
-      document.getElementById('main-wrapper').style.display = 'block';
+    function openChild(parentId, childId) {
+      currentParent = REPO_DATA.find(item => item.id === parentId) || null;
+      currentChild = currentParent ? (currentParent.children.find(c => c.id === childId) || null) : null;
+      document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
     }
 
-    // Đọc văn bản giọng Hoài My / Nam Minh
-    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
-    let readState = 'idle', readQueue = [], cachedVoices = [], hasNaturalEdgeVoices = false;
-
-    function loadVoices() {
-      if (!synth) return;
-      cachedVoices = synth.getVoices() || [];
-      const voiceSelect = document.getElementById('voice-select');
-      const hoaiMy = cachedVoices.find(v => v.name.toLowerCase().includes('hoaimy'));
-      const namMinh = cachedVoices.find(v => v.name.toLowerCase().includes('namminh'));
-      voiceSelect.innerHTML = '';
-      if (hoaiMy || namMinh) {
-        hasNaturalEdgeVoices = true;
-        if (hoaiMy) voiceSelect.add(new Option('👩 Hoài My (Nữ - Tự nhiên)', hoaiMy.name));
-        if (namMinh) voiceSelect.add(new Option('👨 Nam Minh (Nam - Tự nhiên)', namMinh.name));
-      } else {
-        hasNaturalEdgeVoices = false;
-        const viVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().includes('vi'));
-        if (viVoices.length > 0) viVoices.forEach(v => voiceSelect.add(new Option(v.name, v.name)));
-        else voiceSelect.add(new Option('⚠️ Mở bằng Microsoft Edge', ''));
-      }
-      updateReadButtons();
+    function goBack() {
+      if (currentChild) currentChild = null;
+      else if (currentParent) currentParent = null;
+      render();
     }
 
-    if (synth) {
-      loadVoices();
-      if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
-    }
-
-    async function getDocTextAsync() {
-      const iframe = document.getElementById('doc-iframe');
-      try {
-        const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-        if (doc && doc.body) {
-          const t = (doc.body.innerText || '').trim();
-          if (t) return t;
-        }
-      } catch (e) {}
-      if (currentDocFile) {
-        try {
-          const res = await fetch(currentDocFile);
-          if (res.ok) {
-            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-            return doc.body.innerText || doc.body.textContent || '';
-          }
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    function splitIntoChunks(text, maxLen = 200) {
-      const clean = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ').replace(/\s+/g, ' ').trim();
-      const sentences = clean.replace(/([.!?;:])\s+/g, '$1|').split('|').map(s => s.trim()).filter(Boolean);
-      const chunks = [];
-      let cur = '';
-      for (const s of sentences) {
-        if ((cur ? cur.length + 1 : 0) + s.length > maxLen) {
-          if (cur) { chunks.push(cur); cur = ''; }
-          chunks.push(s);
-        } else {
-          cur = cur ? cur + ' ' + s : s;
-        }
-      }
-      if (cur) chunks.push(cur);
-      return chunks;
-    }
-
-    function updateReadButtons() {
-      const btnRead = document.getElementById('btn-read-doc');
-      const btnStop = document.getElementById('btn-stop-read');
-      const status = document.getElementById('read-status');
-      if (readState === 'idle') {
-        btnRead.textContent = '🔊 ĐỌC VĂN BẢN'; btnRead.classList.remove('reading'); btnStop.disabled = true;
-        status.textContent = hasNaturalEdgeVoices ? '✅ Giọng tự nhiên sẵn sàng' : '💡 Mở bằng Edge để dùng Hoài My / Nam Minh';
-      } else if (readState === 'reading') {
-        btnRead.textContent = '⏸ TẠM DỪNG'; btnRead.classList.add('reading'); btnStop.disabled = false;
-        status.textContent = '🔈 Đang đọc...';
-      } else {
-        btnRead.textContent = '▶ TIẾP TỤC'; btnRead.classList.add('reading'); btnStop.disabled = false;
-        status.textContent = '⏸ Đã tạm dừng';
-      }
-    }
-
-    function toggleReadDoc() {
-      if (!synth) return alert('Trình duyệt không hỗ trợ đọc văn bản.');
-      if (readState === 'reading') { synth.pause(); readState = 'paused'; updateReadButtons(); return; }
-      if (readState === 'paused') { readState = 'reading'; synth.resume(); updateReadButtons(); return; }
-      startReadDoc();
-    }
-
-    async function startReadDoc() {
-      const raw = await getDocTextAsync();
-      if (!raw || !raw.trim()) return alert('Không đọc được nội dung văn bản của tài liệu này.');
-      readQueue = splitIntoChunks(raw, 200);
-      readState = 'reading';
-      updateReadButtons();
-      speakNextChunk();
-    }
-
-    function speakNextChunk() {
-      if (!synth || readState === 'idle' || readQueue.length === 0) {
-        if (readQueue.length === 0) { readState = 'idle'; updateReadButtons(); }
+    function renderNavBar() {
+      const nav = document.getElementById("navBar");
+      if (!currentParent) {
+        nav.innerHTML = `<div class="breadcrumb"><span class="active">🏠 Trang chủ</span></div>`;
         return;
       }
-      const utter = new SpeechSynthesisUtterance(readQueue.shift());
-      utter.lang = 'vi-VN';
-      const voiceName = document.getElementById('voice-select').value;
-      const v = cachedVoices.find(x => x.name === voiceName);
-      if (v) utter.voice = v;
-      utter.rate = parseFloat(document.getElementById('read-rate').value) || 0.6;
-      utter.onend = () => { if (readState === 'reading') speakNextChunk(); };
-      utter.onerror = () => { if (readState === 'reading') speakNextChunk(); };
-      synth.speak(utter);
+      let crumbs = `<button class="btn-nav" onclick="goBack()">← Quay lại</button>`;
+      crumbs += `<button class="btn-nav" onclick="goHome()">🏠 Trang chủ</button>`;
+      crumbs += `<div class="breadcrumb"><span>/</span>`;
+      if (currentChild) {
+        crumbs += `<span class="crumb-link" onclick="openParent('${currentParent.id}')">${currentParent.title}</span>`;
+        crumbs += `<span>/</span><span class="active">${currentChild.title}</span>`;
+      } else {
+        crumbs += `<span class="active">${currentParent.title}</span>`;
+      }
+      crumbs += `</div>`;
+      nav.innerHTML = crumbs;
     }
 
-    function stopReadDoc() {
-      readState = 'idle'; readQueue = [];
-      if (synth) { try { synth.cancel(); } catch (e) {} }
-      updateReadButtons();
+    function renderTreePanel() {
+      let html = `<aside class="tree-panel"><div class="tree-title">🗂️ Sơ đồ phân bổ thư mục</div>`;
+      REPO_DATA.forEach(p => {
+        const fCount = countFilesInNode(p);
+        html += `<div class="tree-group">
+          <div class="tree-parent" onclick="openParent('${p.id}')">
+            <span>${p.icon} ${p.title}</span>
+            <span class="tree-badge ${fCount > 0 ? 'has-data' : ''}">${p.children.length > 0 ? p.children.length + ' mục' : 'Trống'}</span>
+          </div>`;
+        if (p.children && p.children.length > 0) {
+          html += `<div class="tree-children">`;
+          p.children.forEach(c => {
+            const cFiles = (c.files || []).length;
+            html += `<div class="tree-child" onclick="openChild('${p.id}', '${c.id}')">
+              <span>${c.icon} ${c.title}</span>
+              ${cFiles > 0 ? `<span class="tree-badge has-data">${cFiles}</span>` : ``}
+            </div>`;
+          });
+          html += `</div>`;
+        }
+        html += `</div>`;
+      });
+      html += `</aside>`;
+      return html;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      loadMayPhoQuestions();
-      updateReadButtons();
-    });
-    window.addEventListener('beforeunload', () => { if (synth) try { synth.cancel(); } catch (e) {} });
+    function render() {
+      renderNavBar();
+      const container = document.getElementById("content");
+
+      // 1. TRANG CHỦ
+      if (!currentParent) {
+        let cardsHtml = `<div class="grid">`;
+        REPO_DATA.forEach(folder => {
+          const subCount = folder.children ? folder.children.length : 0;
+          const fileCount = countFilesInNode(folder);
+          const isEmpty = subCount === 0 && fileCount === 0;
+          cardsHtml += `
+            <div class="card ${folder.theme}" onclick="openParent('${folder.id}')">
+              <div class="card-top">
+                <div class="icon-badge">${folder.icon}</div>
+                <span class="status-badge ${isEmpty ? 'status-empty' : 'status-ready'}">
+                  ${isEmpty ? 'Chưa có tài liệu' : (fileCount > 0 ? fileCount + ' file' : subCount + ' mục con')}
+                </span>
+              </div>
+              <h2>${folder.title}</h2>
+              <p>${folder.desc}</p>
+              <div class="card-meta">
+                <span class="card-path">${folder.path}</span>
+                <span class="card-arrow">Mở →</span>
+              </div>
+            </div>
+          `;
+        });
+        cardsHtml += `</div>`;
+
+        container.innerHTML = `
+          <div class="hero-3d">
+            <div class="hero-3d-info">
+              <span class="hero-3d-badge">🧊 MÔ PHỎNG 3D TRỰC TUYẾN</span>
+              <h2>Chạy Mô phỏng 3D thiết bị ngay trên trình duyệt</h2>
+              <p>Tích hợp trực tiếp kho <strong>tutienmd/m-_ph-ng_3D</strong> và đầy đủ <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
+            </div>
+            <div class="hero-3d-actions">
+              <button class="btn-hero btn-hero-light" onclick="openChild('may','mo-phong-3d')">▶ Chạy 3D ngay</button>
+              <a class="btn-hero btn-hero-ghost" href="${SIM_3D_REPO}" target="_blank" rel="noopener">📂 GitHub 3D</a>
+            </div>
+          </div>
+
+          <div class="home-layout">
+            ${renderTreePanel()}
+            <div>
+              <div class="section-title">Danh mục thư mục chính (${REPO_DATA.length})</div>
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 2. MỞ FOLDER LỚN
+      if (currentParent && !currentChild) {
+        if (currentParent.children && currentParent.children.length > 0) {
+          let html = `<div class="section-title">${currentParent.icon} ${currentParent.title} (${currentParent.children.length} mục con)</div><div class="grid">`;
+          currentParent.children.forEach(sub => {
+            const fCount = (sub.files || []).length;
+            html += `
+              <div class="card ${currentParent.theme}" onclick="openChild('${currentParent.id}', '${sub.id}')">
+                <div class="card-top">
+                  <div class="icon-badge">${sub.icon}</div>
+                  <span class="status-badge ${fCount > 0 ? 'status-ready' : 'status-empty'}">
+                    ${sub.is3DViewer ? 'Sẵn sàng chạy 3D' : (fCount > 0 ? fCount + ' tài liệu' : 'Trống')}
+                  </span>
+                </div>
+                <h2>${sub.title}</h2>
+                <p>${sub.desc}</p>
+                <div class="card-meta">
+                  <span class="card-path">${sub.path}</span>
+                  <span class="card-arrow">${sub.is3DViewer ? 'Chạy 3D →' : 'Mở →'}</span>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          container.innerHTML = html;
+        } else {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="big-icon">${currentParent.icon}</div>
+              <h3>Thư mục "${currentParent.title}" hiện chưa có tài liệu</h3>
+              <p>Khi có tài liệu, bạn tải lên <code>${currentParent.path}</code> trên GitHub và khai báo vào <code>index.html</code>.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // 3. MỞ FOLDER CON
+      if (currentChild) {
+        let html = `<div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title} (${(currentChild.files || []).length} mục)</div>`;
+
+        if (currentChild.is3DViewer) {
+          html += `
+            <div class="viewer-3d-wrap">
+              <div class="viewer-3d-bar">
+                <span>🧊 <strong>Đang chạy trực tiếp:</strong> tutienmd.github.io/m-_ph-ng_3D/</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <a class="btn-nav btn-primary" style="text-decoration:none;height:32px;font-size:12.5px" href="${SIM_3D_URL}" target="_blank" rel="noopener">⤢ Toàn màn hình</a>
+                  <a class="btn-nav" style="text-decoration:none;height:32px;font-size:12.5px" href="${SIM_3D_REPO}" target="_blank" rel="noopener">Mã nguồn GitHub</a>
+                </div>
+              </div>
+              <iframe class="viewer-3d-frame" src="${SIM_3D_URL}" title="Mô phỏng 3D Nhiệt điện Mông Dương 1" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+
+        const files = currentChild.files || [];
+        if (files.length === 0) {
+          html += `
+            <div class="empty-state">
+              <div class="big-icon">📂</div>
+              <h3>Chưa có tài liệu trong "${currentChild.title}"</h3>
+              <p>Hãy tải file lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm vào mảng <code>files</code> trong <code>index.html</code>.</p>
+            </div>
+          `;
+        } else {
+          html += `<div class="file-list">`;
+          files.forEach(f => {
+            html += `
+              <a class="file-item ${f.type === 'incident' ? 'is-incident' : ''}" href="${f.path}" target="_blank" rel="noopener">
+                <div class="file-info">
+                  <div class="file-icon">${getFileIcon(f.type)}</div>
+                  <div style="min-width:0">
+                    <div class="file-name">${f.name}</div>
+                    <div class="file-path">${f.path.replace(BASE_DOC_URL, '')}</div>
+                  </div>
+                </div>
+                <span class="card-arrow">Mở →</span>
+              </a>
+            `;
+          });
+          html += `</div>`;
+        }
+        container.innerHTML = html;
+      }
+    }
+
+    function handleSearch(query) {
+      const q = normalizeText(query);
+      if (!q) { render(); return; }
+      const container = document.getElementById("content");
+      let results = [];
+      REPO_DATA.forEach(parent => {
+        if (normalizeText(parent.title).includes(q) || normalizeText(parent.desc).includes(q)) {
+          results.push({ type: "folder", label: parent.title, sub: parent.path, icon: parent.icon, action: () => openParent(parent.id) });
+        }
+        (parent.children || []).forEach(child => {
+          if (normalizeText(child.title).includes(q) || normalizeText(child.desc).includes(q)) {
+            results.push({ type: "subfolder", label: `${parent.title} › ${child.title}`, sub: child.path, icon: child.icon, action: () => openChild(parent.id, child.id) });
+          }
+          (child.files || []).forEach(f => {
+            if (normalizeText(f.name).includes(q) || normalizeText(f.path).includes(q)) {
+              results.push({ type: "file", fileType: f.type, label: f.name, sub: f.path.replace(BASE_DOC_URL, ''), icon: getFileIcon(f.type), href: f.path });
+            }
+          });
+        });
+      });
+
+      document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả "${query}" (${results.length})</span></div>`;
+
+      if (results.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, Điện, chân không, Blackout, câu 5...</p></div>`;
+        return;
+      }
+
+      let html = `<div class="file-list">`;
+      results.forEach((r, idx) => {
+        if (r.type === "file") {
+          html += `<a class="file-item ${r.fileType === 'incident' ? 'is-incident' : ''}" href="${r.href}" target="_blank" rel="noopener"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span class="card-arrow">Mở →</span></a>`;
+        } else {
+          html += `<div class="file-item" data-idx="${idx}"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span class="card-arrow">Mở →</span></div>`;
+        }
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      container.querySelectorAll("[data-idx]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = results[parseInt(el.getAttribute("data-idx"), 10)];
+          if (item && item.action) item.action();
+        });
+      });
+    }
+
+    render();
   </script>
 </body>
 </html>
