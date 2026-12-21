@@ -1,1028 +1,1222 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b2545" />
-  <title>Thư viện Kỹ thuật &amp; Vận hành • Nhiệt điện Mông Dương 1</title>
-  <style>
-    :root {
-      --bg: #eef2f7;
-      --grid: rgba(15, 52, 96, 0.045);
-      --surface: #ffffff;
-      --border: #d8e1ec;
-      --text: #0f2544;
-      --muted: #5a6f8c;
-      --primary: #0b57d0;
-      --primary-dark: #0842a0;
-      --primary-soft: #e8f0fe;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b2545">
+    <title>Hệ Thống Đào Tạo &amp; Mô Phỏng 3D • Nhiệt Điện Mông Dương 1</title>
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --grid: rgba(15, 52, 96, 0.045);
+            --surface: #ffffff;
+            --border: #d8e1ec;
+            --text: #0f2544;
+            --muted: #5a6f8c;
+            --primary: #0b57d0;
+            --primary-dark: #0842a0;
+            --primary-soft: #e8f0fe;
 
-      /* Màu định danh từng phân xưởng */
-      --lo: #ea580c;
-      --lo-soft: #fff1e6;
-      --may: #0284c7;
-      --may-soft: #e0f2fe;
-      --dien: #d97706;
-      --dien-soft: #fef3c7;
-      --banve: #059669;
-      --banve-soft: #d1fae5;
+            /* Màu định danh 3 nhóm */
+            --grp1: #0284c7;
+            --grp1-soft: #e0f2fe;
+            --grp2: #059669;
+            --grp2-soft: #d1fae5;
+            --grp3: #dc2626;
+            --grp3-soft: #fee2e2;
 
-      --radius: 16px;
-      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
-      --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.09);
-    }
+            --radius: 16px;
+            --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
+            --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.1);
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 22px 22px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
-    }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 22px 22px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-    /* HEADER / HERO */
-    header {
-      background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
-      color: #ffffff;
-      padding: 18px 16px 20px;
-      box-shadow: 0 4px 18px rgba(11, 37, 69, 0.18);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
 
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+        /* =========================================================
+           MÀN HÌNH KHÓA TU TIÊN (ĐỘ KIẾP) — GIỮ NGUYÊN GỐC
+           ========================================================= */
+        #cultivation-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 18%, #1e293b 0%, #0b1120 55%, #020617 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            transition: opacity 1.1s ease, filter 1.1s ease;
+            user-select: none;
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-    }
+        #cultivation-gate.ascending-sky {
+            background: radial-gradient(ellipse at 50% 25%, #fef08a 0%, #f59e0b 28%, #1e3a8a 70%, #0f172a 100%);
+            transition: background 1.2s ease, opacity 1.1s ease;
+        }
 
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #38bdf8, #0284c7);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.6px;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      flex-shrink: 0;
-    }
+        #cultivation-gate.unlocked {
+            opacity: 0;
+            pointer-events: none;
+        }
 
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.1px;
-      line-height: 1.25;
-    }
+        #cultivation-gate.screen-shake {
+            animation: gateShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
 
-    .brand p {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.78);
-      margin-top: 2px;
-    }
+        @keyframes gateShake {
+            10%, 90% { transform: translate3d(-4px, 2px, 0); }
+            20%, 80% { transform: translate3d(6px, -4px, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 4px, 0); }
+            40%, 60% { transform: translate3d(8px, -2px, 0); }
+        }
 
-    .search-box {
-      flex: 1 1 260px;
-      max-width: 360px;
-      position: relative;
-    }
+        #sky-flash {
+            position: absolute;
+            inset: 0;
+            background: #e0f2fe;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 6;
+            transition: opacity 0.08s ease-out;
+        }
 
-    .search-box input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px 0 40px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      font-size: 16px; /* Tránh iOS tự động zoom khi bấm vào ô tìm kiếm */
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      outline: none;
-      backdrop-filter: blur(8px);
-      transition: all 0.2s ease;
-    }
+        .mountain-scene {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
 
-    .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
-    }
+        .mist-layer {
+            position: absolute;
+            bottom: 18%;
+            left: -20%;
+            width: 140%;
+            height: 36%;
+            background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
+            filter: blur(22px);
+            z-index: 2;
+            animation: driftMist 18s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
 
-    .search-box input:focus {
-      background: #ffffff;
-      color: var(--text);
-      border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
-    }
+        .mist-layer.mist-2 {
+            bottom: 8%;
+            height: 28%;
+            background: radial-gradient(ellipse at center, rgba(203, 213, 225, 0.18) 0%, rgba(15, 23, 42, 0) 68%);
+            animation: driftMist 24s ease-in-out infinite alternate-reverse;
+        }
 
-    .search-box input:focus::placeholder {
-      color: var(--muted);
-    }
+        @keyframes driftMist {
+            0% { transform: translateX(-4%); }
+            100% { transform: translateX(4%); }
+        }
 
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      pointer-events: none;
-      opacity: 0.88;
-    }
+        #lightning-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
 
-    /* MAIN */
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-    }
+        .ascend-beam {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 240px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(254, 249, 195, 0.9) 0%, rgba(250, 204, 21, 0.55) 45%, rgba(250, 204, 21, 0) 100%);
+            filter: blur(12px);
+            z-index: 3;
+            opacity: 0;
+            transition: transform 0.7s ease-out, opacity 0.7s ease-out;
+            pointer-events: none;
+        }
 
-    /* THANH THỐNG KÊ NHANH TRÊN TRANG CHỦ */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+        #cultivation-gate.ascending-sky .ascend-beam {
+            transform: translateX(-50%) scaleX(1);
+            opacity: 1;
+        }
 
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-    }
+        .cultivator-stage {
+            position: absolute;
+            left: 50%;
+            bottom: 24%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 240px;
+            z-index: 4;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+        }
 
-    .stat-pill span {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 500;
-    }
+        .cultivator-wrapper {
+            position: relative;
+            width: 180px;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.4s ease;
+        }
 
-    .stat-pill strong {
-      font-size: 17px;
-      color: var(--text);
-      font-weight: 800;
-    }
+        .cultivator-wrapper.fly-up {
+            animation: ascendFlight 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
 
-    /* NAV BAR / BREADCRUMB */
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+        @keyframes ascendFlight {
+            0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 18px #facc15); }
+            25% { transform: translateY(-28px) scale(1.06); filter: drop-shadow(0 0 38px #fef08a); }
+            100% { transform: translateY(-115vh) scale(0.75); filter: drop-shadow(0 0 55px #ffffff); opacity: 0.2; }
+        }
 
-    .btn-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
+        .aura-ring {
+            position: absolute;
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 2px dashed rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 22px rgba(56, 189, 248, 0.25);
+            animation: spinAura 14s linear infinite;
+            top: 12px;
+        }
 
-    .btn-nav:hover, .btn-nav:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+        .cultivator-wrapper.fly-up .aura-ring {
+            border-color: rgba(254, 240, 138, 0.95);
+            box-shadow: 0 0 55px rgba(250, 204, 21, 0.95), inset 0 0 35px rgba(254, 249, 195, 0.8);
+            animation: spinAura 2.5s linear infinite;
+            transform: scale(1.25);
+        }
 
-    .breadcrumb {
-      font-size: 13.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 4px 2px;
-    }
+        @keyframes spinAura {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
 
-    .breadcrumb .crumb-link {
-      color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-    }
+        #cultivator-svg {
+            position: relative;
+            width: 165px;
+            height: 175px;
+            z-index: 2;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+            animation: breatheFloat 3.4s ease-in-out infinite;
+            transition: filter 0.2s ease;
+        }
 
-    .breadcrumb .active {
-      color: var(--text);
-      font-weight: 700;
-    }
+        @keyframes breatheFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+        .cultivator-wrapper.scorched #cultivator-svg {
+            animation: electrocuteJitter 0.12s linear 8;
+            filter: brightness(0.08) contrast(2.2) drop-shadow(0 0 12px #38bdf8);
+        }
 
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-    }
+        .cultivator-wrapper.scorched .aura-ring { opacity: 0; }
+        .cultivator-wrapper.scorched .scorched-eyes { opacity: 1 !important; }
+        .cultivator-wrapper.scorched .normal-face { opacity: 0 !important; }
+        .cultivator-wrapper.scorched .hair-spikes { opacity: 1 !important; }
 
-    /* GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 16px;
-    }
+        @keyframes electrocuteJitter {
+            0% { transform: translate(-3px, 2px); }
+            50% { transform: translate(3px, -2px); }
+            100% { transform: translate(-2px, -2px); }
+        }
 
-    /* CARD */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-      user-select: none;
-    }
+        .smoke-container {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 5px;
-      background: var(--primary);
-    }
+        .cultivator-wrapper.scorched .smoke-container { opacity: 1; }
 
-    .card.theme-lo::before { background: linear-gradient(90deg, #ea580c, #fb923c); }
-    .card.theme-may::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-    .card.theme-dien::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
-    .card.theme-banve::before { background: linear-gradient(90deg, #059669, #34d399); }
+        .smoke-puff {
+            position: absolute;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(30, 30, 30, 0.9) 0%, rgba(15, 15, 15, 0) 70%);
+            border-radius: 50%;
+            animation: riseSmoke 1.6s ease-out infinite;
+        }
 
-    @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: #b7c8de;
-      }
-    }
+        .smoke-puff:nth-child(1) { width: 42px; height: 42px; left: 32px; animation-delay: 0s; }
+        .smoke-puff:nth-child(2) { width: 52px; height: 52px; left: 16px; animation-delay: 0.35s; }
+        .smoke-puff:nth-child(3) { width: 46px; height: 46px; left: 48px; animation-delay: 0.7s; }
+        .smoke-puff:nth-child(4) { width: 38px; height: 38px; left: 26px; animation-delay: 1.05s; }
 
-    .card:active {
-      transform: scale(0.985);
-      box-shadow: var(--shadow-sm);
-    }
+        @keyframes riseSmoke {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.95; }
+            100% { transform: translateY(-95px) scale(1.8); opacity: 0; }
+        }
 
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
+        .gate-panel {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 28px;
+            width: min(92%, 410px);
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            border-top: 2px solid rgba(56, 189, 248, 0.65);
+            border-radius: 16px;
+            padding: 20px 22px 18px;
+            text-align: center;
+            color: #f8fafc;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
 
-    .icon-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
+        .gate-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e0f2fe;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+        }
 
-    .theme-lo .icon-badge { background: var(--lo-soft); }
-    .theme-may .icon-badge { background: var(--may-soft); }
-    .theme-dien .icon-badge { background: var(--dien-soft); }
-    .theme-banve .icon-badge { background: var(--banve-soft); }
+        .gate-subtitle {
+            margin: 5px 0 14px;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
 
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      letter-spacing: 0.2px;
-    }
+        .pass-row {
+            display: flex;
+            gap: 10px;
+        }
 
-    .status-ready {
-      background: #e6f4ea;
-      color: #137333;
-    }
+        .pass-input {
+            flex: 1;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(2, 6, 23, 0.75);
+            color: #f8fafc;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
 
-    .status-empty {
-      background: #f1f5f9;
-      color: #64748b;
-    }
+        .pass-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+        }
 
-    .card h2 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
+        .pass-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
 
-    .card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.48;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+        .pass-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+        .pass-btn:active { transform: translateY(1px); }
 
-    .card-meta {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+        .gate-status {
+            min-height: 22px;
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
 
-    .card-path {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      background: #f1f5f9;
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: #475569;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+        .gate-status.error { color: #f87171; text-shadow: 0 0 8px rgba(248, 113, 113, 0.45); }
+        .gate-status.success { color: #fde047; text-shadow: 0 0 10px rgba(250, 204, 21, 0.65); }
 
-    .card-arrow {
-      font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-    }
+        /* =========================================================
+           GIAO DIỆN CHÍNH MỚI (CÂN BẰNG, BẮT MẮT, TỐI ƯU DI ĐỘNG)
+           ========================================================= */
+        header {
+            background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
+            color: #ffffff;
+            padding: 16px;
+            box-shadow: 0 4px 18px rgba(11, 37, 69, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-    /* FILE LIST */
-    .file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
 
-    .file-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-    .file-item:hover, .file-item:active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #38bdf8, #0284c7);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+        }
 
-    .file-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
 
-    .file-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
+        .header-title p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
 
-    .file-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
 
-    .file-path {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+        .top-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            backdrop-filter: blur(6px);
+        }
 
-    /* EMPTY STATE */
-    .empty-state {
-      background: var(--surface);
-      border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-      box-shadow: var(--shadow-sm);
-    }
+        .top-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
-    .empty-state .big-icon {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
+        .relock-btn {
+            border-color: rgba(253, 224, 71, 0.5);
+            color: #fde047;
+            background: rgba(15, 23, 42, 0.45);
+        }
 
-    .empty-state h3 {
-      color: var(--text);
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
+        .relock-btn:hover { background: rgba(15, 23, 42, 0.72); }
 
-    .empty-state p {
-      font-size: 14px;
-      max-width: 460px;
-      margin: 0 auto;
-    }
+        /* MAIN */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 16px 40px;
+        }
 
-    .empty-state code {
-      background: var(--primary-soft);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
+        /* THANH TÌM KIẾM + LỌC NHANH */
+        .toolbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
 
-    footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      padding: 16px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
+        .search-box {
+            flex: 1 1 260px;
+            position: relative;
+        }
 
-    /* TỐI ƯU HIỂN THỊ TRÊN ĐIỆN THOẠI */
-    @media (max-width: 768px) {
-      .stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .card {
-        padding: 15px 14px;
-        gap: 9px;
-      }
-      .icon-badge {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-      }
-      .card h2 {
-        font-size: 16px;
-      }
-      .card p {
-        font-size: 12.5px;
-      }
-    }
+        .search-box input {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px 0 40px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-size: 16px;
+            background: #f8fafc;
+            color: var(--text);
+            outline: none;
+            transition: all 0.2s ease;
+        }
 
-    @media (max-width: 480px) {
-      header {
-        padding: 14px 14px 16px;
-      }
-      .header-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-      .search-box {
-        max-width: none;
-        flex: none;
-      }
-      .brand h1 {
-        font-size: 16.5px;
-      }
-      main {
-        padding: 14px 12px 32px;
-      }
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-      }
-      .card {
-        padding: 16px;
-      }
-      .card-top {
-        align-items: center;
-      }
-      .card p {
-        -webkit-line-clamp: 3;
-      }
-      .btn-nav {
-        height: 38px;
-        padding: 0 13px;
-      }
-    }
-  </style>
+        .search-box input:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.14);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .pill-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* LƯỚI 3 NHÓM */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 18px;
+            align-items: start;
+        }
+
+        .group-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .group-card:hover { box-shadow: var(--shadow-md); }
+
+        .group-head {
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .group-card.g-thietbi .group-head { border-top: 5px solid var(--grp1); background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); }
+        .group-card.g-vanhanh .group-head { border-top: 5px solid var(--grp2); background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); }
+        .group-card.g-suco .group-head { border-top: 5px solid var(--grp3); background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); }
+
+        .group-head-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .group-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .g-thietbi .group-icon { background: var(--grp1-soft); }
+        .g-vanhanh .group-icon { background: var(--grp2-soft); }
+        .g-suco .group-icon { background: var(--grp3-soft); }
+
+        .group-head h2 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .group-count {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .link-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 13px;
+            border-radius: 11px;
+            background: #f8fafc;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.16s ease;
+        }
+
+        .link-list a:hover, .link-list a:active {
+            background: var(--primary-soft);
+            border-color: #bfdbfe;
+            color: var(--primary-dark);
+            transform: translateX(2px);
+        }
+
+        .link-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .link-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .g-thietbi .link-dot { background: var(--grp1); }
+        .g-vanhanh .link-dot { background: var(--grp2); }
+        .g-suco .link-dot { background: var(--grp3); }
+
+        .badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-sim { background: #dbeafe; color: #1e40af; }
+        .badge-scada { background: #fef3c7; color: #92400e; }
+        .badge-dcs { background: #d1fae5; color: #065f46; }
+
+        .no-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: var(--surface);
+            border: 1.5px dashed var(--border);
+            padding: 36px 20px;
+            border-radius: var(--radius);
+            color: var(--muted);
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            color: var(--muted);
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+        }
+
+        /* TỐI ƯU DI ĐỘNG */
+        @media (max-width: 600px) {
+            .header-inner { flex-direction: column; align-items: stretch; }
+            .header-actions { justify-content: flex-start; }
+            .groups-grid { grid-template-columns: 1fr; gap: 14px; }
+            .toolbar { padding: 12px; }
+            .filter-pills { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+            .cultivator-stage { bottom: 28%; transform: translateX(-50%) scale(0.88); }
+            .gate-panel { margin-bottom: 18px; padding: 16px; }
+        }
+    </style>
 </head>
-<body>
+<body class="locked">
 
-  <header>
-    <div class="header-inner">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-icon">MD1</div>
-        <div>
-          <h1>Thư viện Kỹ thuật &amp; Vận hành</h1>
-          <p>Nhiệt điện Mông Dương 1 • Cổng tra cứu tài liệu</p>
+    <!-- =========================================================
+         MÀN HÌNH KHÓA TU TIÊN ĐỘ KIẾP (PASS: 222) — GIỮ NGUYÊN
+         ========================================================= -->
+    <div id="cultivation-gate">
+        <div id="sky-flash"></div>
+        <div class="ascend-beam"></div>
+
+        <svg class="mountain-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="stormCloud" cx="50%" cy="15%" r="55%">
+                    <stop offset="0%" stop-color="#334155" stop-opacity="0.85"/>
+                    <stop offset="55%" stop-color="#0f172a" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+                <linearGradient id="mtnMid1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+                <linearGradient id="mtnMid2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#152033"/>
+                    <stop offset="100%" stop-color="#090f1d"/>
+                </linearGradient>
+                <linearGradient id="mtnPeak" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1f2937"/>
+                    <stop offset="45%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#020617"/>
+                </linearGradient>
+                <linearGradient id="peakHighlight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#64748b" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="valleyFog" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#94a3b8" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <ellipse cx="720" cy="80" rx="820" ry="200" fill="url(#stormCloud)"/>
+            <path d="M-50,120 Q180,40 380,105 T820,95 T1260,110 T1520,85 L1520,0 L-50,0 Z" fill="#0b1120" opacity="0.72"/>
+            <path d="M0,580 L110,470 L215,520 L345,405 L480,490 L610,435 L735,480 L875,385 L1020,470 L1160,410 L1310,485 L1440,425 L1440,900 L0,900 Z" fill="url(#mtnFar)" opacity="0.65"/>
+            <rect x="0" y="470" width="1440" height="150" fill="url(#valleyFog)"/>
+            <path d="M0,650 L150,510 L290,575 L440,465 L575,555 L700,515 L845,565 L995,455 L1145,540 L1290,480 L1440,560 L1440,900 L0,900 Z" fill="url(#mtnMid1)" opacity="0.88"/>
+            <path d="M0,700 L185,545 L360,645 L510,595 L615,675 L825,675 L960,575 L1130,635 L1305,530 L1440,630 L1440,900 L0,900 Z" fill="url(#mtnMid2)"/>
+            <rect x="0" y="590" width="1440" height="170" fill="url(#valleyFog)"/>
+            <path d="M420,900 L525,755 L585,710 L628,668 L672,658 L768,658 L815,672 L865,715 L925,765 L1035,900 Z" fill="url(#mtnPeak)"/>
+            <path d="M628,668 L672,658 L720,660 L685,730 L625,780 L555,830 L585,710 Z" fill="url(#peakHighlight)"/>
+            <path d="M768,658 L815,672 L865,715 L805,745 L750,700 Z" fill="#090f1d" opacity="0.65"/>
+            <g transform="translate(565, 675)" fill="#060c18">
+                <path d="M40,40 Q18,22 2,16 Q-14,10 -24,20" stroke="#060c18" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="-24" cy="14" rx="22" ry="8"/>
+                <ellipse cx="-2" cy="8" rx="18" ry="7"/>
+                <ellipse cx="14" cy="18" rx="15" ry="6"/>
+            </g>
+        </svg>
+
+        <div class="mist-layer"></div>
+        <div class="mist-layer mist-2"></div>
+        <canvas id="lightning-canvas"></canvas>
+
+        <div class="cultivator-stage">
+            <div class="cultivator-wrapper" id="cultivatorWrapper">
+                <div class="aura-ring"></div>
+                <div class="smoke-container">
+                    <div class="smoke-puff"></div>
+                    <div class="smoke-puff"></div>
+                    <div class="smoke-puff"></div>
+                    <div class="smoke-puff"></div>
+                </div>
+                <svg id="cultivator-svg" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="robeMain" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="55%" stop-color="#bae6fd"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </linearGradient>
+                        <linearGradient id="robeInner" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e3a8a"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fde2c8"/>
+                            <stop offset="100%" stop-color="#f3c69f"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M62,120 Q30,108 18,130 Q36,138 56,142 Z" fill="#7dd3fc" opacity="0.85"/>
+                    <path d="M138,120 Q170,108 182,130 Q164,138 144,142 Z" fill="#7dd3fc" opacity="0.85"/>
+                    <g class="hair-spikes" style="opacity:0; transition: opacity 0.15s;">
+                        <path d="M74,48 L56,22 L80,38 L78,10 L96,34 L106,6 L112,35 L134,14 L122,40 L146,28 L126,52 Z" fill="#09090b"/>
+                    </g>
+                    <circle cx="100" cy="30" r="11" fill="#0f172a"/>
+                    <rect x="82" y="28" width="36" height="3.5" rx="2" fill="#facc15"/>
+                    <path d="M78,44 Q68,78 72,106 L128,106 Q132,78 122,44 Z" fill="#0f172a"/>
+                    <rect x="93" y="70" width="14" height="14" rx="4" fill="url(#skinTone)"/>
+                    <ellipse cx="100" cy="54" rx="18" ry="21" fill="url(#skinTone)"/>
+                    <path d="M81,52 Q84,32 100,32 Q116,32 119,52 Q110,41 100,43 Q90,41 81,52 Z" fill="#0f172a"/>
+                    <g class="normal-face">
+                        <path d="M90,54 Q94,57 97,54" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        <path d="M103,54 Q106,57 110,54" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        <path d="M97,64 Q100,66 103,64" stroke="#7c2d12" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <g class="scorched-eyes" style="opacity:0; transition: opacity 0.1s;">
+                        <circle cx="93" cy="54" r="4.2" fill="#ffffff"/>
+                        <circle cx="107" cy="54" r="4.2" fill="#ffffff"/>
+                        <circle cx="93" cy="54" r="1.4" fill="#000000"/>
+                        <circle cx="107" cy="54" r="1.4" fill="#000000"/>
+                        <ellipse cx="100" cy="65" rx="4" ry="2.5" fill="#ffffff"/>
+                    </g>
+                    <path d="M72,88 Q100,78 128,88 L142,146 L58,146 Z" fill="url(#robeMain)"/>
+                    <path d="M88,82 L100,108 L112,82 L105,80 L100,95 L95,80 Z" fill="url(#robeInner)"/>
+                    <path d="M88,82 L100,108 L112,82" stroke="#facc15" stroke-width="2" fill="none"/>
+                    <rect x="74" y="132" width="52" height="10" rx="3" fill="#1e3a8a"/>
+                    <circle cx="100" cy="137" r="4" fill="#facc15"/>
+                    <path d="M55,146 Q32,162 46,180 Q76,192 100,184 Q124,192 154,180 Q168,162 145,146 Z" fill="url(#robeMain)"/>
+                    <path d="M46,180 Q100,168 154,180 Q126,196 100,192 Q74,196 46,180 Z" fill="#1e3a8a"/>
+                    <path d="M62,158 Q100,174 138,158" stroke="#0284c7" stroke-width="2" fill="none" opacity="0.7"/>
+                    <path d="M72,94 Q54,122 58,152 L74,154 Q76,126 84,108 Z" fill="#e0f2fe"/>
+                    <path d="M128,94 Q146,122 142,152 L126,154 Q124,126 116,108 Z" fill="#e0f2fe"/>
+                    <circle cx="63" cy="154" r="6" fill="url(#skinTone)"/>
+                    <circle cx="137" cy="154" r="6" fill="url(#skinTone)"/>
+                    <circle cx="63" cy="150" r="3" fill="#38bdf8" opacity="0.85"/>
+                    <circle cx="137" cy="150" r="3" fill="#38bdf8" opacity="0.85"/>
+                </svg>
+            </div>
         </div>
-      </div>
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, 3D, bản vẽ..." oninput="handleSearch(this.value)" />
-      </div>
+
+        <div class="gate-panel">
+            <h2 class="gate-title">⚡ Cổng Tu Tiên Độ Kiếp ⚡</h2>
+            <p class="gate-subtitle">Thiên lôi đang giáng xuống — Nhập mật khẩu để phi thăng vào hệ thống</p>
+            <div class="pass-row">
+                <input type="password" id="gatePassInput" class="pass-input" placeholder="Nhập mật khẩu..." autocomplete="off">
+                <button type="button" id="gateSubmitBtn" class="pass-btn">Độ Kiếp</button>
+            </div>
+            <div id="gateStatus" class="gate-status">Sẵn sàng vượt thiên kiếp...</div>
+        </div>
     </div>
-  </header>
 
-  <main>
-    <div class="nav-bar" id="navBar"></div>
-    <div id="content"></div>
-  </main>
-
-  <footer>
-    Thư viện Lò – Máy – Điện – Bản vẽ &bull; Tối ưu cho máy tính &amp; điện thoại
-  </footer>
-
-  <script>
-    const REPO_DATA = [
-      {
-        id: "lo",
-        title: "Lò",
-        icon: "🔥",
-        theme: "theme-lo",
-        desc: "Tài liệu vận hành, xử lý sự cố và ôn thi phần Lò hơi CFB.",
-        path: "lo/",
-        children: [
-          {
-            id: "lo-truong",
-            title: "Lò trưởng",
-            icon: "👨‍🔧",
-            desc: "Quy trình, đề thi và tài liệu chuyên môn vị trí Lò trưởng.",
-            path: "lo/lo-truong/",
-            files: []
-          },
-          {
-            id: "lo-pho",
-            title: "Lò phó",
-            icon: "🧰",
-            desc: "Quy trình kiểm tra tại chỗ và tài liệu vị trí Lò phó.",
-            path: "lo/lo-pho/",
-            files: []
-          }
-        ]
-      },
-      {
-        id: "may",
-        title: "Máy",
-        icon: "⚙️",
-        theme: "theme-may",
-        desc: "Tuabin, hệ thống phụ, mô phỏng 3D, thi trắc nghiệm và an toàn.",
-        path: "may/",
-        children: [
-          {
-            id: "may-truong",
-            title: "Máy trưởng",
-            icon: "🎛️",
-            desc: "Quy trình vận hành Tuabin, logic bảo vệ và tài liệu Máy trưởng.",
-            path: "may/may-truong/",
-            files: []
-          },
-          {
-            id: "may-pho",
-            title: "Máy phó",
-            icon: "🛠️",
-            desc: "Kiểm tra thiết bị phụ, bình gia nhiệt, bơm cấp và tài liệu Máy phó.",
-            path: "may/may-pho/",
-            files: []
-          },
-          {
-            id: "tuan-hoan",
-            title: "Tuần hoàn",
-            icon: "💧",
-            desc: "Hệ thống nước tuần hoàn, CWP, cửa nhận nước và xử lý sự cố.",
-            path: "may/tuan-hoan/",
-            files: []
-          },
-          {
-            id: "mo-phong-3d",
-            title: "Mô phỏng 3D",
-            icon: "🧊",
-            desc: "Các mô hình mô phỏng 3D thiết bị, SCADA/DCS và quy trình.",
-            path: "may/mo-phong-3d/",
-            files: [
-              {
-                name: "Hệ thống Mô phỏng 3D (Chạy trực tiếp Web)",
-                path: "https://tutienmd.github.io/m-_ph-ng_3D/",
-                type: "html"
-              },
-              {
-                name: "Kho mã nguồn 3D trên GitHub (tutienmd/m-_ph-ng_3D)",
-                path: "https://github.com/tutienmd/m-_ph-ng_3D",
-                type: "link"
-              }
-            ]
-          },
-          {
-            id: "thi-trac-nghiem",
-            title: "Thi trắc nghiệm",
-            icon: "📝",
-            desc: "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn luyện phần Máy.",
-            path: "may/thi-trac-nghiem/",
-            files: []
-          },
-          {
-            id: "tai-lieu-an-toan",
-            title: "Tài liệu an toàn",
-            icon: "🦺",
-            desc: "Quy định an toàn lao động và xử lý tình huống khẩn cấp.",
-            path: "may/tai-lieu-an-toan/",
-            files: []
-          }
-        ]
-      },
-      {
-        id: "dien",
-        title: "Điện",
-        icon: "⚡",
-        theme: "theme-dien",
-        desc: "Chưa có tài liệu. Sẽ cập nhật hệ thống điện, máy phát và DCS sau.",
-        path: "dien/",
-        children: [],
-        files: []
-      },
-      {
-        id: "ban-ve",
-        title: "Bản vẽ",
-        icon: "📐",
-        theme: "theme-banve",
-        desc: "Tổng hợp bản vẽ kỹ thuật, sơ đồ P&ID và sơ đồ nguyên lý.",
-        path: "ban-ve/",
-        children: [
-          {
-            id: "ban-ve-lo",
-            title: "Bản vẽ Lò",
-            icon: "📄",
-            desc: "Bản vẽ P&ID và sơ đồ công nghệ hệ thống Lò hơi.",
-            path: "ban-ve/lo/",
-            files: []
-          },
-          {
-            id: "ban-ve-may",
-            title: "Bản vẽ Máy",
-            icon: "📄",
-            desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp và BOP.",
-            path: "ban-ve/may/",
-            files: []
-          },
-          {
-            id: "ban-ve-dien",
-            title: "Bản vẽ Điện",
-            icon: "📄",
-            desc: "Sơ đồ một sợi, bản vẽ tự dùng và hệ thống điện.",
-            path: "ban-ve/dien/",
-            files: []
-          }
-        ]
-      }
-    ];
-
-    let currentParent = null;
-    let currentChild = null;
-
-    function getFileIcon(type) {
-      if (type === "pdf") return "📕";
-      if (type === "img") return "🖼️";
-      if (type === "link") return "🔗";
-      return "🌐";
-    }
-
-    function countFilesInNode(node) {
-      let total = (node.files || []).length;
-      if (node.children) {
-        node.children.forEach(c => total += (c.files || []).length);
-      }
-      return total;
-    }
-
-    function getGlobalStats() {
-      let subFolders = 0;
-      let totalFiles = 0;
-      REPO_DATA.forEach(p => {
-        subFolders += (p.children || []).length;
-        totalFiles += countFilesInNode(p);
-      });
-      return { mainFolders: REPO_DATA.length, subFolders, totalFiles };
-    }
-
-    function goHome() {
-      currentParent = null;
-      currentChild = null;
-      document.getElementById("searchInput").value = "";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      render();
-    }
-
-    function openParent(id) {
-      currentParent = REPO_DATA.find(item => item.id === id) || null;
-      currentChild = null;
-      document.getElementById("searchInput").value = "";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      render();
-    }
-
-    function openChild(parentId, childId) {
-      currentParent = REPO_DATA.find(item => item.id === parentId) || null;
-      currentChild = currentParent ? (currentParent.children.find(c => c.id === childId) || null) : null;
-      document.getElementById("searchInput").value = "";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      render();
-    }
-
-    function goBack() {
-      if (currentChild) {
-        currentChild = null;
-      } else if (currentParent) {
-        currentParent = null;
-      }
-      render();
-    }
-
-    function renderNavBar() {
-      const nav = document.getElementById("navBar");
-      if (!currentParent) {
-        nav.innerHTML = `<div class="breadcrumb"><span class="active">🏠 Trang chủ</span></div>`;
-        return;
-      }
-
-      let crumbs = `<button class="btn-nav" onclick="goBack()">← Quay lại</button>`;
-      crumbs += `<button class="btn-nav" onclick="goHome()">🏠 Trang chủ</button>`;
-      crumbs += `<div class="breadcrumb"><span>/</span>`;
-      if (currentChild) {
-        crumbs += `<span class="crumb-link" onclick="openParent('${currentParent.id}')">${currentParent.title}</span>`;
-        crumbs += `<span>/</span><span class="active">${currentChild.title}</span>`;
-      } else {
-        crumbs += `<span class="active">${currentParent.title}</span>`;
-      }
-      crumbs += `</div>`;
-      nav.innerHTML = crumbs;
-    }
-
-    function render() {
-      renderNavBar();
-      const container = document.getElementById("content");
-
-      if (!currentParent) {
-        const stats = getGlobalStats();
-        let html = `
-          <div class="stats-bar">
-            <div class="stat-pill"><span>Mục chính</span><strong>${stats.mainFolders}</strong></div>
-            <div class="stat-pill"><span>Thư mục con</span><strong>${stats.subFolders}</strong></div>
-            <div class="stat-pill"><span>Tổng tài liệu</span><strong>${stats.totalFiles}</strong></div>
-            <div class="stat-pill"><span>Trạng thái</span><strong style="color:#059669;font-size:14px;">● Sẵn sàng</strong></div>
-          </div>
-          <div class="section-header">
-            <div class="section-title">Danh mục chính (${REPO_DATA.length})</div>
-          </div>
-          <div class="grid">
-        `;
-        REPO_DATA.forEach(folder => {
-          const subCount = folder.children ? folder.children.length : 0;
-          const fileCount = countFilesInNode(folder);
-          const isEmpty = subCount === 0 && fileCount === 0;
-          html += `
-            <div class="card ${folder.theme}" onclick="openParent('${folder.id}')">
-              <div class="card-top">
-                <div class="icon-badge">${folder.icon}</div>
-                <span class="status-badge ${isEmpty ? 'status-empty' : 'status-ready'}">
-                  ${isEmpty ? 'Chưa có tài liệu' : (subCount + ' mục con')}
-                </span>
-              </div>
-              <h2>${folder.title}</h2>
-              <p>${folder.desc}</p>
-              <div class="card-meta">
-                <span class="card-path">${folder.path}</span>
-                <span class="card-arrow">Mở →</span>
-              </div>
-            </div>
-          `;
-        });
-        html += `</div>`;
-        container.innerHTML = html;
-        return;
-      }
-
-      if (currentParent && !currentChild) {
-        if (currentParent.children && currentParent.children.length > 0) {
-          let html = `
-            <div class="section-header">
-              <div class="section-title">${currentParent.icon} ${currentParent.title} (${currentParent.children.length} mục con)</div>
-            </div>
-            <div class="grid">
-          `;
-          currentParent.children.forEach(sub => {
-            const fCount = (sub.files || []).length;
-            html += `
-              <div class="card ${currentParent.theme}" onclick="openChild('${currentParent.id}', '${sub.id}')">
-                <div class="card-top">
-                  <div class="icon-badge">${sub.icon}</div>
-                  <span class="status-badge ${fCount > 0 ? 'status-ready' : 'status-empty'}">
-                    ${fCount > 0 ? fCount + ' tài liệu' : 'Trống'}
-                  </span>
+    <!-- =========================================================
+         GIAO DIỆN CHÍNH MỚI — ĐẦY ĐỦ 3 NHÓM / 25 FILE MÔ PHỎNG
+         ========================================================= -->
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="brand-icon">3D</div>
+                <div class="header-title">
+                    <h1>Hệ Thống Đào Tạo &amp; Mô Phỏng 3D</h1>
+                    <p>Nhiệt điện Mông Dương 1 • Tổng hợp 25 tài liệu &amp; mô hình</p>
                 </div>
-                <h2>${sub.title}</h2>
-                <p>${sub.desc}</p>
-                <div class="card-meta">
-                  <span class="card-path">${sub.path}</span>
-                  <span class="card-arrow">Mở →</span>
-                </div>
-              </div>
-            `;
-          });
-          html += `</div>`;
-          container.innerHTML = html;
-        } else {
-          container.innerHTML = `
-            <div class="empty-state">
-              <div class="big-icon">${currentParent.icon}</div>
-              <h3>Thư mục "${currentParent.title}" hiện chưa có tài liệu</h3>
-              <p>Khi có tài liệu, bạn tải lên <code>${currentParent.path}</code> trên GitHub và khai báo vào <code>index.html</code>.</p>
             </div>
-          `;
-        }
-        return;
-      }
-
-      if (currentChild) {
-        const files = currentChild.files || [];
-        let html = `
-          <div class="section-header">
-            <div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title}</div>
-          </div>
-        `;
-        if (files.length === 0) {
-          html += `
-            <div class="empty-state">
-              <div class="big-icon">📂</div>
-              <h3>Chưa có tài liệu trong "${currentChild.title}"</h3>
-              <p>Hãy tải file lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm vào mảng <code>files</code> trong <code>index.html</code>.</p>
+            <div class="header-actions">
+                <a href="index.html" class="top-btn">⬅ Trang chủ</a>
+                <button type="button" id="relockBtn" class="top-btn relock-btn">⚡ Tu Tiên</button>
             </div>
-          `;
-        } else {
-          html += `<div class="file-list">`;
-          files.forEach(f => {
-            html += `
-              <a class="file-item" href="${f.path}" target="_blank" rel="noopener">
-                <div class="file-info">
-                  <div class="file-icon">${getFileIcon(f.type)}</div>
-                  <div style="min-width:0">
-                    <div class="file-name">${f.name}</div>
-                    <div class="file-path">${f.path}</div>
-                  </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm nhanh (VD: Doosan, BFP, Ovation, ZR630, CTCS)...">
+            </div>
+            <div class="filter-pills">
+                <button type="button" class="pill-btn active" data-filter="all">Tất cả (25)</button>
+                <button type="button" class="pill-btn" data-filter="thietbi">Thiết Bị (12)</button>
+                <button type="button" class="pill-btn" data-filter="vanhanh">Vận Hành (10)</button>
+                <button type="button" class="pill-btn" data-filter="suco">Sự Cố (3)</button>
+            </div>
+        </div>
+
+        <div class="groups-grid" id="groupsGrid">
+
+            <!-- NHÓM 1: THIẾT BỊ & HỆ THỐNG (12 FILE) -->
+            <section class="group-card g-thietbi" data-group="thietbi">
+                <div class="group-head">
+                    <div class="group-head-left">
+                        <div class="group-icon">⚙️</div>
+                        <h2>Thiết Bị &amp; Hệ Thống</h2>
+                    </div>
+                    <span class="group-count">12 file</span>
                 </div>
-                <span class="card-arrow">Mở →</span>
-              </a>
-            `;
-          });
-          html += `</div>`;
+                <ul class="link-list">
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/Doosan-TG.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Tổ máy Tuabin - Máy phát Doosan (TG)</span><span class="badge badge-sim">Mô phỏng</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/binhngung.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mô tả Bình ngưng</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/binhgianhiet.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mô tả Bình gia nhiệt</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/ZR630.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Máy nén khí ZR 630</span><span class="badge badge-sim">Mô phỏng</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/AtlasCopco_AIRNET1_ZR630_ZR700_Offline.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Hệ thống khí nén Atlas Copco AIRNET1 (ZR630 - ZR700)</span><span class="badge badge-sim">Mô phỏng</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/vale.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mô tả Van (Valve)</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/pump.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mô tả Bơm</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/scada_pump.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>SCADA Bơm</span><span class="badge badge-scada">SCADA</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/daubt.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Hệ thống Dầu bôi trơn</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/servo_van_eh.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Servo van EH</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/tang1.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Bố trí thiết bị Tầng 1</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/mdt1.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mặt bằng thiết bị MDT1</span></a></li>
+                </ul>
+            </section>
+
+            <!-- NHÓM 2: QUÁ TRÌNH VẬN HÀNH (10 FILE) -->
+            <section class="group-card g-vanhanh" data-group="vanhanh">
+                <div class="group-head">
+                    <div class="group-head-left">
+                        <div class="group-icon">📊</div>
+                        <h2>Quá Trình Vận Hành</h2>
+                    </div>
+                    <span class="group-count">10 file</span>
+                </div>
+                <ul class="link-list">
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/U2_BFP_Ovation_DCS_Simulator.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Mô phỏng Bơm cấp nước U2 (BFP - Ovation DCS)</span><span class="badge badge-dcs">DCS</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/AD1600-ZR630-SimOnly.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Vận hành Máy sấy khí AD1600 - ZR630</span><span class="badge badge-sim">Mô phỏng</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/khopthuyluc.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Khớp thủy lực</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/sss.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Khớp ly hợp SSS</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/bkk.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Vận hành bình khử khí</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/ctcs.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Hệ thống làm sạch bình ngưng (CTCS)</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/tb.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Vận hành tuabin</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/mp3.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Tài liệu vận hành</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/tuabinth.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Tài liệu Tuabin Tổng Hợp</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/bypassvh.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Vận hành hệ thống Bypass</span></a></li>
+                </ul>
+            </section>
+
+            <!-- NHÓM 3: MÔ PHỎNG SỰ CỐ (3 FILE) -->
+            <section class="group-card g-suco" data-group="suco">
+                <div class="group-head">
+                    <div class="group-head-left">
+                        <div class="group-icon">⚠️</div>
+                        <h2>Mô Phỏng Sự Cố</h2>
+                    </div>
+                    <span class="group-count">3 file</span>
+                </div>
+                <ul class="link-list">
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/anhhuongchankhong.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Ảnh hưởng của độ chân không</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/PTthaydoi.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Phương thức thay đổi</span></a></li>
+                    <li><a href="https://tutienmd.github.io/m-_ph-ng_3D/thuykichtuabin.html" target="_blank" rel="noopener"><span class="link-title"><span class="link-dot"></span>Thủy kích Tuabin</span></a></li>
+                </ul>
+            </section>
+
+            <div id="noResult" class="no-result">
+                🔎 Không tìm thấy tài liệu hoặc mô phỏng phù hợp với từ khóa của bạn.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Hệ thống tài liệu nội bộ • Vận hành an toàn - Hiệu quả
+    </footer>
+
+    <script>
+        /* =========================================================
+           LOGIC CỔNG TU TIÊN & HIỆU ỨNG DÃY TIA SÉT (GIỮ NGUYÊN)
+           ========================================================= */
+        const CORRECT_PASS = '222';
+        const gateEl = document.getElementById('cultivation-gate');
+        const skyFlash = document.getElementById('sky-flash');
+        const cultivatorWrapper = document.getElementById('cultivatorWrapper');
+        const passInput = document.getElementById('gatePassInput');
+        const submitBtn = document.getElementById('gateSubmitBtn');
+        const gateStatus = document.getElementById('gateStatus');
+        const relockBtn = document.getElementById('relockBtn');
+        const canvas = document.getElementById('lightning-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let bolts = [];
+        let particles = [];
+        let animFrameId = null;
+        let isGateActive = true;
+        let isAscending = false;
+        let isBusy = false;
+        let lastAutoStrike = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
-        container.innerHTML = html;
-      }
-    }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-    function handleSearch(query) {
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        render();
-        return;
-      }
-
-      const container = document.getElementById("content");
-      let results = [];
-
-      REPO_DATA.forEach(parent => {
-        if (parent.title.toLowerCase().includes(q) || parent.desc.toLowerCase().includes(q)) {
-          results.push({ type: "folder", label: parent.title, sub: parent.path, icon: parent.icon, action: () => openParent(parent.id) });
+        function getCultivatorHeadPos() {
+            const rect = cultivatorWrapper.getBoundingClientRect();
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.28 };
         }
-        (parent.children || []).forEach(child => {
-          if (child.title.toLowerCase().includes(q) || child.desc.toLowerCase().includes(q)) {
-            results.push({ type: "subfolder", label: `${parent.title} › ${child.title}`, sub: child.path, icon: child.icon, action: () => openChild(parent.id, child.id) });
-          }
-          (child.files || []).forEach(f => {
-            if (f.name.toLowerCase().includes(q) || f.path.toLowerCase().includes(q)) {
-              results.push({ type: "file", label: f.name, sub: f.path, icon: getFileIcon(f.type), href: f.path });
+
+        function createBolt(startX, startY, endX, endY, isDirect = false) {
+            const segments = [];
+            const steps = isDirect ? 18 : 13;
+            let currX = startX;
+            let currY = startY;
+            for (let i = 1; i <= steps; i++) {
+                const t = i / steps;
+                const jitter = isDirect ? 28 : 42;
+                const nextX = startX + (endX - startX) * t + (i === steps ? 0 : (Math.random() - 0.5) * jitter);
+                const nextY = startY + (endY - startY) * t;
+                segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY, width: isDirect ? 4.5 : 2.2 });
+                if (i > 1 && i < steps - 1 && Math.random() < (isDirect ? 0.55 : 0.4)) {
+                    const branchLen = (isDirect ? 65 : 48) * Math.random() + 18;
+                    const angle = (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6);
+                    segments.push({ x1: nextX, y1: nextY, x2: nextX + Math.sin(angle) * branchLen, y2: nextY + Math.cos(angle) * branchLen * 0.7, width: isDirect ? 2 : 1.1 });
+                }
+                currX = nextX;
+                currY = nextY;
             }
-          });
-        });
-      });
-
-      document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả "${query}" (${results.length})</span></div>`;
-
-      if (results.length === 0) {
-        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, Điện, Tuần hoàn, 3D, Thi trắc nghiệm, Bản vẽ...</p></div>`;
-        return;
-      }
-
-      let html = `<div class="file-list">`;
-      results.forEach((r, idx) => {
-        if (r.type === "file") {
-          html += `
-            <a class="file-item" href="${r.href}" target="_blank" rel="noopener">
-              <div class="file-info">
-                <div class="file-icon">${r.icon}</div>
-                <div style="min-width:0">
-                  <div class="file-name">${r.label}</div>
-                  <div class="file-path">${r.sub}</div>
-                </div>
-              </div>
-              <span class="card-arrow">Mở →</span>
-            </a>`;
-        } else {
-          html += `
-            <div class="file-item" style="cursor:pointer" data-idx="${idx}">
-              <div class="file-info">
-                <div class="file-icon">${r.icon}</div>
-                <div style="min-width:0">
-                  <div class="file-name">${r.label}</div>
-                  <div class="file-path">${r.sub}</div>
-                </div>
-              </div>
-              <span class="card-arrow">Mở →</span>
-            </div>`;
+            bolts.push({
+                segments,
+                alpha: 1,
+                decay: isDirect ? 0.032 : 0.065,
+                color: isDirect ? '#ffffff' : '#bae6fd',
+                glow: isDirect ? '#38bdf8' : '#0284c7',
+                isDirect
+            });
         }
-      });
-      html += `</div>`;
-      container.innerHTML = html;
 
-      container.querySelectorAll("[data-idx]").forEach(el => {
-        el.addEventListener("click", () => {
-          const item = results[parseInt(el.getAttribute("data-idx"), 10)];
-          if (item && item.action) item.action();
+        function spawnOverheadLightningRow() {
+            const head = getCultivatorHeadPos();
+            const count = 2 + Math.floor(Math.random() * 3);
+            const spread = Math.min(window.innerWidth * 0.42, 260);
+            for (let i = 0; i < count; i++) {
+                const offsetX = (Math.random() - 0.5) * spread * 2;
+                const startX = head.x + offsetX + (Math.random() - 0.5) * 60;
+                const endX = head.x + offsetX * 0.65;
+                const endY = Math.max(80, head.y - 18 - Math.random() * 55);
+                createBolt(startX, 0, endX, endY, false);
+            }
+            skyFlash.style.opacity = (0.08 + Math.random() * 0.1).toFixed(2);
+            setTimeout(() => { skyFlash.style.opacity = '0'; }, 75);
+        }
+
+        function spawnAscendParticles() {
+            const head = getCultivatorHeadPos();
+            for (let i = 0; i < 4; i++) {
+                particles.push({
+                    x: head.x + (Math.random() - 0.5) * 140,
+                    y: head.y + 80 + Math.random() * 60,
+                    vy: -(2.5 + Math.random() * 4.5),
+                    r: 1.5 + Math.random() * 3.5,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateGate(timestamp) {
+            if (!isGateActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (!isAscending && timestamp - lastAutoStrike > 320 + Math.random() * 420) {
+                spawnOverheadLightningRow();
+                lastAutoStrike = timestamp;
+            }
+            if (isAscending) spawnAscendParticles();
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, b.alpha);
+                ctx.lineCap = 'round';
+                ctx.shadowBlur = b.isDirect ? 28 : 14;
+                ctx.shadowColor = b.glow;
+                ctx.strokeStyle = b.color;
+                for (const s of b.segments) {
+                    ctx.beginPath();
+                    ctx.lineWidth = s.width;
+                    ctx.moveTo(s.x1, s.y1);
+                    ctx.lineTo(s.x2, s.y2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+                b.alpha -= b.decay;
+                if (b.alpha <= 0) bolts.splice(i, 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = '#fef08a';
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#facc15';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                p.y += p.vy;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+            animFrameId = requestAnimationFrame(animateGate);
+        }
+
+        animFrameId = requestAnimationFrame(animateGate);
+
+        function handlePassSubmit() {
+            if (isBusy || isAscending) return;
+            if (passInput.value.trim() === CORRECT_PASS) {
+                isAscending = true;
+                isBusy = true;
+                cultivatorWrapper.classList.remove('scorched');
+                gateStatus.className = 'gate-status success';
+                gateStatus.textContent = '✨ Độ kiếp thành công! Đang phi thăng vào hệ thống...';
+                gateEl.classList.add('ascending-sky');
+                cultivatorWrapper.classList.add('fly-up');
+                setTimeout(() => {
+                    gateEl.classList.add('unlocked');
+                    document.body.classList.remove('locked');
+                }, 1750);
+                setTimeout(() => {
+                    gateEl.style.display = 'none';
+                    isGateActive = false;
+                    if (animFrameId) cancelAnimationFrame(animFrameId);
+                }, 2850);
+            } else {
+                isBusy = true;
+                const head = getCultivatorHeadPos();
+                createBolt(head.x - 15, 0, head.x, head.y + 12, true);
+                createBolt(head.x + 18, 0, head.x, head.y + 12, true);
+                createBolt(head.x, 0, head.x, head.y + 16, true);
+                skyFlash.style.opacity = '0.85';
+                setTimeout(() => { skyFlash.style.opacity = '0'; }, 160);
+                gateEl.classList.remove('screen-shake');
+                void gateEl.offsetWidth;
+                gateEl.classList.add('screen-shake');
+                cultivatorWrapper.classList.add('scorched');
+                gateStatus.className = 'gate-status error';
+                gateStatus.textContent = '💥 Sai mật khẩu! Bị thiên lôi đánh đen thui, hãy thử lại!';
+                passInput.value = '';
+                setTimeout(() => {
+                    cultivatorWrapper.classList.remove('scorched');
+                    gateEl.classList.remove('screen-shake');
+                    gateStatus.className = 'gate-status';
+                    gateStatus.textContent = 'Đã hồi phục linh lực — Mời nhập lại mật khẩu...';
+                    isBusy = false;
+                    passInput.focus();
+                }, 2500);
+            }
+        }
+
+        submitBtn.addEventListener('click', handlePassSubmit);
+        passInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handlePassSubmit(); });
+
+        relockBtn.addEventListener('click', () => {
+            isGateActive = true;
+            isAscending = false;
+            isBusy = false;
+            bolts = [];
+            particles = [];
+            passInput.value = '';
+            gateStatus.className = 'gate-status';
+            gateStatus.textContent = 'Sẵn sàng vượt thiên kiếp...';
+            gateEl.style.display = 'flex';
+            gateEl.classList.remove('unlocked', 'ascending-sky', 'screen-shake');
+            cultivatorWrapper.classList.remove('fly-up', 'scorched');
+            document.body.classList.add('locked');
+            resizeCanvas();
+            animFrameId = requestAnimationFrame(animateGate);
+            setTimeout(() => passInput.focus(), 100);
         });
-      });
-    }
 
-    render();
-  </script>
+        /* =========================================================
+           TÌM KIẾM & LỌC THEO NHÓM
+           ========================================================= */
+        const searchInput = document.getElementById('searchInput');
+        const pillBtns = document.querySelectorAll('.pill-btn');
+        const groupCards = document.querySelectorAll('.group-card');
+        const noResult = document.getElementById('noResult');
+        let currentFilter = 'all';
+
+        function normalizeText(str) {
+            return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+        }
+
+        function applyFilters() {
+            const keyword = normalizeText(searchInput.value);
+            let totalVisibleGroups = 0;
+
+            groupCards.forEach(card => {
+                const groupName = card.getAttribute('data-group');
+                if (currentFilter !== 'all' && currentFilter !== groupName) {
+                    card.style.display = 'none';
+                    return;
+                }
+                const items = card.querySelectorAll('.link-list li');
+                let visibleItems = 0;
+                items.forEach(item => {
+                    const match = normalizeText(item.textContent).includes(keyword);
+                    item.style.display = match ? '' : 'none';
+                    if (match) visibleItems++;
+                });
+                if (visibleItems > 0) {
+                    card.style.display = '';
+                    totalVisibleGroups++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResult.style.display = totalVisibleGroups === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        pillBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pillBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
+    </script>
 </body>
 </html>
