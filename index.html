@@ -56,7 +56,7 @@
     }
 
     /* =====================================================================
-       GIAO DIỆN ĐĂNG NHẬP TU TIÊN - ĐỈNH THIÊN SƠN & CỬU LONG CHÂN THỰC
+       GIAO DIỆN ĐĂNG NHẬP TU TIÊN - ĐỈNH THIÊN SƠN & CỬU LONG NGŨ TRẢO
        ===================================================================== */
     #login-overlay {
       position: fixed;
@@ -87,7 +87,6 @@
       40%, 60% { transform: translate3d(9px, -3px, 0); }
     }
 
-    /* Canvas vẽ mây mù + 9 con rồng Trung Hoa + tia sét Thiên Lôi */
     #txCanvas {
       position: absolute;
       inset: 0;
@@ -97,7 +96,6 @@
       pointer-events: none;
     }
 
-    /* Dãy núi Thiên Sơn trùng điệp 4 lớp */
     .tx-mountains-bg {
       position: absolute;
       bottom: 0;
@@ -162,19 +160,19 @@
 
     .tx-stage {
       position: relative;
-      width: 320px;
-      height: 270px;
+      width: 340px;
+      height: 290px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      margin-bottom: 4px;
     }
 
-    /* Hào quang vàng kim sau lưng khi Cửu Long nhập thể */
     .tx-halo {
       position: absolute;
-      bottom: 48px;
+      bottom: 62px;
       left: 50%;
-      transform: translateX(-50%) scale(0.35);
+      transform: translateX(-50%) scale(0.32);
       width: 240px;
       height: 240px;
       border-radius: 50%;
@@ -182,7 +180,7 @@
         rgba(255, 255, 230, 1) 0%,
         rgba(253, 224, 71, 0.85) 30%,
         rgba(245, 158, 11, 0.45) 58%,
-        rgba(92, 225, 230, 0.12) 75%,
+        rgba(92, 225, 230, 0.14) 75%,
         transparent 85%);
       opacity: 0;
       z-index: 3;
@@ -201,7 +199,7 @@
 
     .tx-halo-ring {
       position: absolute;
-      bottom: 58px;
+      bottom: 72px;
       left: 50%;
       transform: translateX(-50%);
       width: 220px;
@@ -224,11 +222,11 @@
 
     .tx-peak-rock {
       position: absolute;
-      bottom: -8px;
+      bottom: -4px;
       left: 50%;
       transform: translateX(-50%);
-      width: 320px;
-      height: 94px;
+      width: 330px;
+      height: 98px;
       z-index: 5;
       pointer-events: none;
     }
@@ -236,7 +234,8 @@
     .tx-character {
       position: relative;
       z-index: 6;
-      margin-bottom: 42px;
+      margin-bottom: 52px;
+      transform-origin: center center;
       transition: filter 0.25s ease;
       animation: meditateFloat 3.6s ease-in-out infinite;
     }
@@ -265,7 +264,7 @@
 
     .tx-smoke {
       position: absolute;
-      bottom: 135px;
+      bottom: 150px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 32px;
@@ -280,6 +279,15 @@
       0% { opacity: 0; transform: translate(-50%, 15px) scale(0.6); }
       35% { opacity: 0.9; }
       100% { opacity: 0; transform: translate(-50%, -65px) scale(1.65); }
+    }
+
+    @media (max-width: 520px) {
+      .tx-stage { width: 300px; height: 255px; }
+      .tx-character svg { width: 165px; height: 170px; }
+      .tx-character { margin-bottom: 46px; }
+      .tx-peak-rock { width: 285px; height: 86px; }
+      .tx-halo { bottom: 52px; width: 205px; height: 205px; }
+      .tx-halo-ring { bottom: 60px; width: 185px; height: 185px; }
     }
 
     .tx-login-card {
@@ -457,13 +465,11 @@
 
   <!-- ================= GIAO DIỆN ĐĂNG NHẬP ĐỈNH THIÊN SƠN ================= -->
   <div id="login-overlay">
-    <!-- Dãy núi trùng điệp 4 lớp & rừng cây thông -->
     <svg class="tx-mountains-bg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M0 300 L150 185 L290 255 L460 115 L630 245 L820 100 L1010 230 L1210 118 L1360 220 L1440 175 L1440 540 L0 540 Z" fill="#132e3c" opacity="0.62"/>
       <rect x="0" y="180" width="1440" height="160" fill="url(#mistGrad)"/>
       <path d="M0 370 L180 235 L340 325 L540 195 L720 320 L920 215 L1100 340 L1280 210 L1440 295 L1440 540 L0 540 Z" fill="#0c202a" opacity="0.88"/>
       <path d="M0 445 L130 355 L260 420 L420 345 L600 430 L760 378 L940 445 L1130 335 L1310 420 L1440 358 L1440 540 L0 540 Z" fill="#061218"/>
-      <!-- Cây thông cổ thụ hai bên sườn núi -->
       <g fill="#040b0f">
         <path d="M32 435 L54 360 L76 435 Z M44 395 L54 335 L64 395 Z"/>
         <path d="M90 455 L118 355 L146 455 Z M105 405 L118 325 L131 405 Z"/>
@@ -481,64 +487,101 @@
       </defs>
     </svg>
 
-    <!-- Canvas động: 9 con rồng Trung Hoa chân thực + tia sét liên tục -->
     <canvas id="txCanvas"></canvas>
-
-    <!-- Chớp sáng màn hình -->
     <div class="tx-flash" id="txFlash"></div>
 
-    <!-- Tiêu đề -->
     <div class="tx-header">
       <h2>CỬU LONG ĐỘ KIẾP • ĐỈNH THIÊN SƠN</h2>
       <p id="txSubtitle">Thư viện Kỹ thuật &amp; Mô phỏng 3D • Nhiệt điện Mông Dương 1</p>
     </div>
 
-    <!-- Nhân vật ngồi xếp bằng trên đỉnh đá + Ô đăng nhập -->
     <div class="tx-scene">
       <div class="tx-stage">
         <div class="tx-halo" id="txHalo"></div>
         <div class="tx-halo-ring" id="txHaloRing"></div>
         <div class="tx-smoke" id="txSmoke">💨</div>
 
-        <!-- Nhân vật SVG tu tiên xếp bằng -->
         <div class="tx-character" id="txChar">
-          <svg width="190" height="195" viewBox="0 0 220 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M65 110 C25 85, 18 145, 42 182" stroke="#5ce1e6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
-            <path d="M155 110 C195 85, 202 145, 178 182" stroke="#5ce1e6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
-            <path d="M84 55 C60 88, 56 142, 74 176 L92 172 L94 78 Z" fill="#1c1410"/>
-            <path d="M136 55 C160 88, 164 142, 146 176 L128 172 L126 78 Z" fill="#1c1410"/>
-            <ellipse cx="110" cy="36" rx="14" ry="12" fill="#1c1410"/>
-            <path d="M98 34 L122 34 L118 20 L102 20 Z" fill="#d4af37" stroke="#fef3c7" stroke-width="1"/>
-            <line x1="88" y1="27" x2="132" y2="27" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
-            <rect x="103" y="82" width="14" height="16" rx="4" fill="#eecab2"/>
-            <path d="M89 56 C89 40, 131 40, 131 56 C131 76, 120 88, 110 88 C100 88, 89 76, 89 56 Z" fill="#f5d7c4"/>
-            <ellipse cx="88" cy="64" rx="4" ry="7" fill="#eecab2"/>
-            <ellipse cx="132" cy="64" rx="4" ry="7" fill="#eecab2"/>
-            <path d="M95 57 Q101 54 106 57" stroke="#2c1e16" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M114 57 Q119 54 125 57" stroke="#2c1e16" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M96 64 Q101 67 106 64" stroke="#3b271c" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M114 64 Q119 67 124 64" stroke="#3b271c" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M106 77 Q110 79 114 77" stroke="#b87a68" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M110 92 L64 114 L46 168 L82 174 L110 166 L138 174 L174 168 L156 114 Z" fill="#edf6f7" stroke="#4f959a" stroke-width="2"/>
-            <path d="M96 93 L110 132 L124 93" stroke="#1b6770" stroke-width="9" stroke-linejoin="round"/>
-            <path d="M96 93 L110 132 L124 93" stroke="#f6d379" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M84 136 Q110 144 136 136" stroke="#c8963e" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="110" cy="140" r="6" fill="#fef3c7" stroke="#a67c2e" stroke-width="1.5"/>
-            <path d="M52 178 C46 162, 85 152, 118 164 C146 174, 168 184, 152 194 C132 204, 64 198, 52 178 Z" fill="#d3e6e8" stroke="#438388" stroke-width="2"/>
-            <path d="M168 178 C174 162, 135 152, 102 164 C74 174, 52 184, 68 194 C88 204, 156 198, 168 178 Z" fill="#e2f0f2" stroke="#438388" stroke-width="2"/>
-            <path d="M92 152 Q110 162 128 152" stroke="#eecab2" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="110" cy="145" r="11" fill="url(#coreOrb)"/>
+          <svg width="200" height="205" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
+              <linearGradient id="robeMain" x1="120" y1="95" x2="120" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f7fcfc"/>
+                <stop offset="55%" stop-color="#dcecef"/>
+                <stop offset="100%" stop-color="#b4d5db"/>
+              </linearGradient>
+              <linearGradient id="robeShade" x1="120" y1="150" x2="120" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#eef7f8"/>
+                <stop offset="100%" stop-color="#9dc3ca"/>
+              </linearGradient>
+              <linearGradient id="tealTrim" x1="90" y1="95" x2="150" y2="155" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#227c85"/>
+                <stop offset="100%" stop-color="#0f4750"/>
+              </linearGradient>
+              <linearGradient id="skinTone" x1="120" y1="42" x2="120" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fce3d2"/>
+                <stop offset="100%" stop-color="#e8bfa6"/>
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="120" y1="22" x2="120" y2="195" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2a1d17"/>
+                <stop offset="100%" stop-color="#110c0a"/>
+              </linearGradient>
+              <linearGradient id="goldBand" x1="85" y1="142" x2="155" y2="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a67c2e"/>
+                <stop offset="50%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#a67c2e"/>
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7ee8f0" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+              </linearGradient>
               <radialGradient id="coreOrb" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="50%" stop-color="#fde047"/>
+                <stop offset="35%" stop-color="#fef08a"/>
+                <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.65"/>
                 <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
               </radialGradient>
             </defs>
+
+            <path d="M84 114 C46 92, 22 118, 28 152 C32 174, 48 186, 56 196" stroke="url(#ribbonGrad)" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M156 114 C194 92, 218 118, 212 152 C208 174, 192 186, 184 196" stroke="url(#ribbonGrad)" stroke-width="5.5" stroke-linecap="round"/>
+
+            <path d="M92 52 C74 72, 64 112, 68 154 C70 174, 78 188, 86 194 C90 172, 92 132, 98 92 Z" fill="url(#hairGrad)"/>
+            <path d="M148 52 C166 72, 176 112, 172 154 C170 174, 162 188, 154 194 C150 172, 148 132, 142 92 Z" fill="url(#hairGrad)"/>
+
+            <path d="M104 42 C104 28, 136 28, 136 42 Z" fill="#1e1511"/>
+            <path d="M107 35 C107 24, 113 18, 120 18 C127 18, 133 24, 133 35 Z" fill="url(#goldBand)" stroke="#fef3c7" stroke-width="0.9"/>
+            <line x1="94" y1="27" x2="146" y2="27" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+
+            <path d="M112 84 C112 96, 110 100, 108 102 L132 102 C130 100, 128 96, 128 84 Z" fill="url(#skinTone)"/>
+            <path d="M96 60 C96 42, 144 42, 144 60 C144 79, 132 93, 120 93 C108 93, 96 79, 96 60 Z" fill="url(#skinTone)"/>
+            <ellipse cx="95" cy="67" rx="4.2" ry="7.2" fill="#ecc4aa"/>
+            <ellipse cx="145" cy="67" rx="4.2" ry="7.2" fill="#ecc4aa"/>
+
+            <path d="M103 59 C108 56, 112 56.5, 116 59" stroke="#2c1e16" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M124 59 C128 56.5, 132 56, 137 59" stroke="#2c1e16" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M104 66.5 C108 69.5, 112 69.5, 116 66.5" stroke="#3b271c" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M124 66.5 C128 69.5, 132 69.5, 136 66.5" stroke="#3b271c" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M116 80 C118.5 82, 121.5 82, 124 80" stroke="#b97b68" stroke-width="1.4" stroke-linecap="round"/>
+
+            <path d="M120 96 C100 98, 76 108, 66 126 C56 144, 48 168, 52 184 C64 190, 82 186, 94 180 L120 176 L146 180 C158 186, 176 190, 188 184 C192 168, 184 144, 174 126 C164 108, 140 98, 120 96 Z" fill="url(#robeMain)" stroke="#589ba2" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M76 126 C72 146, 76 164, 88 172" stroke="#8cb8c0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M164 126 C168 146, 164 164, 152 172" stroke="#8cb8c0" stroke-width="1.6" stroke-linecap="round"/>
+
+            <path d="M105 97 C110 116, 114 130, 120 142 C126 130, 130 116, 135 97" stroke="url(#tealTrim)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M105 97 C110 116, 114 130, 120 142 C126 130, 130 116, 135 97" stroke="#f6d379" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <path d="M90 144 C108 152, 132 152, 150 144" stroke="url(#goldBand)" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="120" cy="148" r="6" fill="#fef3c7" stroke="#a67c2e" stroke-width="1.4"/>
+
+            <path d="M52 188 C46 170, 78 160, 120 172 C154 182, 182 186, 178 198 C172 212, 66 210, 52 188 Z" fill="url(#robeShade)" stroke="#4c8c92" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M188 188 C194 170, 162 160, 120 172 C86 182, 58 186, 62 198 C68 212, 174 210, 188 188 Z" fill="url(#robeMain)" stroke="#4c8c92" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M84 196 C106 204, 134 204, 156 196" stroke="#85b2b9" stroke-width="1.4" stroke-linecap="round"/>
+
+            <path d="M98 160 C108 168, 132 168, 142 160" stroke="url(#skinTone)" stroke-width="8.5" stroke-linecap="round"/>
+            <circle cx="120" cy="153" r="16" fill="url(#coreOrb)"/>
           </svg>
         </div>
 
-        <!-- Đỉnh đá Thiên Sơn & trận pháp bát quái -->
         <svg class="tx-peak-rock" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="160" cy="22" rx="108" ry="16" stroke="#5ce1e6" stroke-width="2" fill="rgba(92,225,230,0.12)"/>
           <ellipse cx="160" cy="22" rx="76" ry="10" stroke="#f6d379" stroke-width="1.2" stroke-dasharray="6 4"/>
@@ -553,7 +596,6 @@
         </svg>
       </div>
 
-      <!-- Hộp nhập mật khẩu -->
       <div class="tx-login-card">
         <label for="txPassword">⚡ Nhập Khẩu Quyết Đột Phá</label>
         <form onsubmit="handleTxLogin(event)">
@@ -596,7 +638,7 @@
 
   <script>
     /* =====================================================================
-       ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (CHÂN LONG) + SÉT ĐÁNH LIÊN TỤC
+       ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (NGŨ TRẢO) + HẠT LINH KHÍ + SÉT
        ===================================================================== */
     const VALID_PASSWORDS = ["md1", "111", "123456"];
     const canvas = document.getElementById("txCanvas");
@@ -609,31 +651,78 @@
       H = canvas.height = window.innerHeight;
     });
 
-    let sceneMode = "idle"; // 'idle' | 'converge'
+    let sceneMode = "idle";
     let convergeProgress = 0;
 
-    // 9 con rồng Trung Hoa: phối Kim Long (vàng kim) và Thanh Long (xanh ngọc)
+    function getCharacterCenter() {
+      const charEl = document.getElementById("txChar");
+      if (!charEl) return { x: W / 2, y: H - 220 };
+      const rect = charEl.getBoundingClientRect();
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height * 0.56
+      };
+    }
+
+    function lerpAngle(a, b, t) {
+      let diff = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      return a + diff * t;
+    }
+
     const dragons = Array.from({ length: 9 }, (_, i) => {
       const isGold = i % 2 === 0;
+      const isHighTier = i < 5;
       return {
         angle: (i / 9) * Math.PI * 2,
-        radiusX: 165 + (i % 3) * 95,
-        radiusY: 70 + (i % 2) * 52,
-        centerYRatio: 0.22 + (i % 3) * 0.08,
-        speed: (0.0075 + (i % 4) * 0.0022) * (i % 2 === 0 ? 1 : -1),
-        phase: i * 1.35,
-        scale: 0.68 + (i % 3) * 0.14,
+        radiusX: isHighTier ? (200 + (i % 3) * 90) : (150 + (i % 2) * 85),
+        radiusY: isHighTier ? (48 + (i % 2) * 26) : (36 + (i % 2) * 24),
+        centerYRatio: isHighTier ? (0.23 + (i % 2) * 0.06) : (0.43 + (i % 2) * 0.05),
+        speed: (isHighTier ? 0.0075 : 0.009) * (isGold ? 1 : -1),
+        phase: i * 1.4,
+        scale: isHighTier ? (0.72 + (i % 2) * 0.14) : (0.58 + (i % 2) * 0.12),
         primaryColor: isGold ? "#f5c451" : "#38bdf8",
         darkColor: isGold ? "#8a5a10" : "#0e5874",
         bellyColor: isGold ? "#fef3c7" : "#e0f2fe",
         maneColor: isGold ? "#f97316" : "#22d3ee",
         startX: 0,
         startY: 0,
-        history: [] // Lưu lịch sử vị trí để thân rồng uốn lượn chân thực
+        smoothAngle: undefined,
+        history: []
       };
     });
 
-    // Vẽ tia sét phân nhánh chân thực
+    let dragonSparks = [];
+    function spawnDragonSpark(x, y, color) {
+      if (dragonSparks.length > 160) return;
+      dragonSparks.push({
+        x: x + (Math.random() - 0.5) * 14,
+        y: y + (Math.random() - 0.5) * 14,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6 - 0.3,
+        r: 1.0 + Math.random() * 1.9,
+        life: 1,
+        color
+      });
+    }
+
+    function updateAndDrawSparks() {
+      dragonSparks = dragonSparks.filter(sp => sp.life > 0);
+      dragonSparks.forEach(sp => {
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.025;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.life * 0.85);
+        ctx.fillStyle = sp.color;
+        ctx.shadowColor = sp.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
     let bolts = [];
     function spawnBolt(targetX, targetY, isDirect = false) {
       const startX = isDirect ? targetX + (Math.random() - 0.5) * 50 : Math.random() * W;
@@ -646,7 +735,6 @@
         const nx = startX + (targetX - startX) * t + (Math.random() - 0.5) * (isDirect ? 42 : 68);
         const ny = endY * t;
         segs.push({ x1: cx, y1: cy, x2: nx, y2: ny });
-        // Nhánh phụ
         if (Math.random() < 0.45) {
           segs.push({
             x1: nx, y1: ny,
@@ -659,157 +747,357 @@
       bolts.push({ segs, life: 1, width: isDirect ? 5.2 : 2.3, direct: isDirect });
     }
 
-    // Hàm vẽ chi tiết 1 con Rồng Trung Hoa (Đầu có sừng hươu, râu dài, bờm, vảy, 4 chân móng vuốt)
     function drawChineseDragon(d, time) {
-      const targetX = W / 2;
-      const targetY = H - 200;
-
+      const target = getCharacterCenter();
       let hx, hy;
+
       if (sceneMode === "idle") {
         d.angle += d.speed;
-        hx = W / 2 + Math.cos(d.angle) * Math.min(d.radiusX, W * 0.43);
-        hy = H * d.centerYRatio + Math.sin(d.angle * 1.5 + d.phase) * d.radiusY;
+        const maxRX = Math.min(d.radiusX, W * 0.44);
+        hx = W / 2 + Math.cos(d.angle) * maxRX;
+        hy = H * d.centerYRatio
+           + Math.sin(d.angle * 1.6 + d.phase) * d.radiusY
+           + Math.sin(time * 0.0045 + d.phase) * 14;
         d.startX = hx;
         d.startY = hy;
       } else {
         const ease = Math.min(1, convergeProgress);
-        hx = d.startX + (targetX - d.startX) * ease * ease;
-        hy = d.startY + (targetY - d.startY) * ease * ease;
+        const smooth = ease * ease * (3 - 2 * ease);
+        hx = d.startX + (target.x - d.startX) * smooth;
+        hy = d.startY + (target.y - d.startY) * smooth;
       }
 
       d.history.unshift({ x: hx, y: hy });
-      const maxLen = 28;
+      const maxLen = 48;
       if (d.history.length > maxLen) d.history.pop();
       if (sceneMode === "converge" && convergeProgress >= 1) return;
-      if (d.history.length < 4) return;
+      if (d.history.length < 8) return;
+
+      if (Math.random() < 0.4) {
+        const tailPt = d.history[d.history.length - 1];
+        spawnDragonSpark(tailPt.x, tailPt.y, d.bellyColor);
+      }
+
+      const leftPts = [];
+      const rightPts = [];
+      const bellyPts = [];
+      const tangents = [];
+
+      for (let i = 0; i < d.history.length; i++) {
+        const p = d.history[i];
+        const prev = d.history[Math.max(0, i - 1)];
+        const next = d.history[Math.min(d.history.length - 1, i + 1)];
+        const tangent = Math.atan2(prev.y - next.y, prev.x - next.x);
+        const normal = tangent + Math.PI / 2;
+        tangents.push(tangent);
+
+        const t = 1 - i / d.history.length;
+        const halfW = (1.1 + Math.sin(Math.pow(t, 0.72) * Math.PI * 0.94) * 9.4) * d.scale;
+
+        leftPts.push({ x: p.x + Math.cos(normal) * halfW, y: p.y + Math.sin(normal) * halfW });
+        rightPts.push({ x: p.x - Math.cos(normal) * halfW, y: p.y - Math.sin(normal) * halfW });
+        bellyPts.push({ x: p.x - Math.cos(normal) * (halfW * 0.36), y: p.y - Math.sin(normal) * (halfW * 0.36) });
+      }
+
+      const head = d.history[0];
+      const neck = d.history[3];
+      const rawAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
+      d.smoothAngle = d.smoothAngle === undefined ? rawAngle : lerpAngle(d.smoothAngle, rawAngle, 0.22);
+      const facingLeft = Math.cos(d.smoothAngle) < 0;
+      const flipY = facingLeft ? -1 : 1;
+      const speedStretch = sceneMode === "converge" ? 1.45 : 1.0;
 
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Vẽ thân rồng từ đuôi lên đầu (tạo lớp vảy, bụng sáng, vây lưng và chân)
-      for (let i = d.history.length - 1; i >= 1; i--) {
-        const p = d.history[i];
-        const prev = d.history[i - 1];
-        const angle = Math.atan2(prev.y - p.y, prev.x - p.x);
-        const t = 1 - i / d.history.length; // 0 = đuôi, 1 = đầu
-        const radius = (2.2 + Math.sin(t * Math.PI * 0.9) * 8.5) * d.scale;
-
-        // Vẽ 2 cặp chân có móng vuốt ở đốt 7 và đốt 17
-        if (i === 7 || i === 17) {
-          const legLen = 14 * d.scale;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(angle);
-          ctx.strokeStyle = d.darkColor;
-          ctx.lineWidth = 3 * d.scale;
-          // Chân trước/sau
-          ctx.beginPath();
-          ctx.moveTo(0, radius * 0.5);
-          ctx.lineTo(-4 * d.scale, legLen);
-          ctx.lineTo(-9 * d.scale, legLen + 3 * d.scale);
-          ctx.moveTo(-4 * d.scale, legLen);
-          ctx.lineTo(-1 * d.scale, legLen + 4 * d.scale);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Vây lưng nhọn chạy dọc sống lưng
-        if (i % 2 === 0 && i < d.history.length - 2) {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(angle);
-          ctx.fillStyle = d.maneColor;
-          ctx.beginPath();
-          ctx.moveTo(0, -radius * 0.6);
-          ctx.lineTo(-5 * d.scale, -radius * 1.8);
-          ctx.lineTo(4 * d.scale, -radius * 0.6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Đốt thân chính (vảy rồng)
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = d.primaryColor;
-        ctx.shadowColor = d.primaryColor;
-        ctx.shadowBlur = 8;
-        ctx.fill();
-
-        // Viền bụng sáng phía dưới
-        ctx.beginPath();
-        ctx.arc(p.x, p.y + radius * 0.28, radius * 0.58, 0, Math.PI * 2);
-        ctx.fillStyle = d.bellyColor;
-        ctx.shadowBlur = 0;
-        ctx.fill();
-      }
-
-      // 2. Vẽ đầu Rồng Trung Hoa (Sừng hươu, bờm lửa, râu dài, mắt phát sáng)
-      const head = d.history[0];
-      const neck = d.history[2];
-      const headAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
-
+      // 1. Hào quang tiên khí mờ quanh thân
       ctx.save();
-      ctx.translate(head.x, head.y);
-      ctx.rotate(headAngle);
-      const s = d.scale;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.beginPath();
+      ctx.moveTo(d.history[0].x, d.history[0].y);
+      for (let i = 1; i < d.history.length - 1; i += 2) {
+        ctx.lineTo(d.history[i].x, d.history[i].y);
+      }
+      ctx.strokeStyle = d.primaryColor;
+      ctx.globalAlpha = 0.14;
+      ctx.lineWidth = 24 * d.scale;
+      ctx.stroke();
+      ctx.restore();
 
-      // Bờm rồng bay phía sau đầu
+      // 2. 4 chân (cặp xa tối hơn, cặp gần sáng rõ - đủ Ngũ Trảo)
+      [11, 29].forEach((idx, legPair) => {
+        if (idx >= d.history.length - 3) return;
+        const p = d.history[idx];
+        const ang = tangents[idx];
+        const s = d.scale;
+        const stride = Math.sin(time * 0.008 + d.phase + legPair * Math.PI) * 0.24;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(ang + stride);
+        ctx.scale(1, flipY);
+
+        ctx.save();
+        ctx.translate(-3 * s, -2 * s);
+        ctx.globalAlpha = 0.58;
+        ctx.fillStyle = d.darkColor;
+        ctx.beginPath();
+        ctx.moveTo(2 * s, 2 * s);
+        ctx.quadraticCurveTo(-2 * s, 9 * s, -6 * s, 11 * s);
+        ctx.lineTo(-9 * s, 16 * s);
+        ctx.lineTo(-5 * s, 16 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = d.primaryColor;
+        ctx.beginPath();
+        ctx.ellipse(1 * s, 3 * s, 5.5 * s, 4 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = d.darkColor;
+        ctx.beginPath();
+        ctx.moveTo(2 * s, 3 * s);
+        ctx.quadraticCurveTo(-2 * s, 11 * s, -7 * s, 13 * s);
+        ctx.lineTo(-10 * s, 18 * s);
+        ctx.lineTo(-5 * s, 19 * s);
+        ctx.quadraticCurveTo(3 * s, 12 * s, 4 * s, 4 * s);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = d.maneColor;
+        ctx.lineWidth = 1.6 * s;
+        ctx.beginPath();
+        ctx.moveTo(-6 * s, 13 * s);
+        ctx.quadraticCurveTo(-13 * s, 11 * s, -17 * s * speedStretch, 14 * s);
+        ctx.moveTo(-5 * s, 15 * s);
+        ctx.quadraticCurveTo(-11 * s, 15 * s, -14 * s * speedStretch, 18 * s);
+        ctx.stroke();
+
+        ctx.strokeStyle = d.bellyColor;
+        ctx.lineWidth = 1.3 * s;
+        for (let c = -2; c <= 2; c++) {
+          ctx.beginPath();
+          ctx.moveTo(-7 * s, 18 * s);
+          ctx.quadraticCurveTo((-9 + c * 2.1) * s, 22 * s, (-10 + c * 2.9) * s, 24.5 * s);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // 3. Chùm lông lửa ở chóp đuôi
+      const tail = d.history[d.history.length - 1];
+      const tailAng = tangents[d.history.length - 1];
+      ctx.save();
+      ctx.translate(tail.x, tail.y);
+      ctx.rotate(tailAng + Math.PI);
+      const ts = d.scale;
       ctx.fillStyle = d.maneColor;
       ctx.shadowColor = d.maneColor;
-      ctx.shadowBlur = 10;
+      ctx.shadowBlur = 12;
       ctx.beginPath();
-      ctx.moveTo(-4 * s, -8 * s);
-      ctx.lineTo(-18 * s, -15 * s);
-      ctx.lineTo(-12 * s, -3 * s);
-      ctx.lineTo(-20 * s, 4 * s);
-      ctx.lineTo(-10 * s, 9 * s);
-      ctx.lineTo(-2 * s, 6 * s);
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(10 * ts, -10 * ts, 25 * ts * speedStretch, -5 * ts);
+      ctx.quadraticCurveTo(14 * ts, 0, 29 * ts * speedStretch, 2 * ts);
+      ctx.quadraticCurveTo(12 * ts, 9 * ts, 20 * ts * speedStretch, 10 * ts);
+      ctx.quadraticCurveTo(7 * ts, 5 * ts, 0, 0);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
 
-      // Sừng hươu phân nhánh (đặc trưng rồng Trung Hoa)
-      ctx.strokeStyle = d.bellyColor;
-      ctx.lineWidth = 2.4 * s;
-      ctx.shadowBlur = 6;
+      // 4. Thân rồng liền mạch có Gradient 3D
+      const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+      bodyGrad.addColorStop(0, d.bellyColor);
+      bodyGrad.addColorStop(0.18, d.primaryColor);
+      bodyGrad.addColorStop(0.82, d.primaryColor);
+      bodyGrad.addColorStop(1, d.darkColor);
+
       ctx.beginPath();
-      ctx.moveTo(-3 * s, -5 * s);
-      ctx.lineTo(-14 * s, -19 * s);
-      ctx.lineTo(-20 * s, -22 * s);
-      ctx.moveTo(-11 * s, -15 * s);
-      ctx.lineTo(-6 * s, -23 * s);
+      ctx.moveTo(leftPts[0].x, leftPts[0].y);
+      for (let i = 1; i < leftPts.length - 1; i++) {
+        const mx = (leftPts[i].x + leftPts[i + 1].x) / 2;
+        const my = (leftPts[i].y + leftPts[i + 1].y) / 2;
+        ctx.quadraticCurveTo(leftPts[i].x, leftPts[i].y, mx, my);
+      }
+      for (let i = rightPts.length - 1; i > 0; i--) {
+        const mx = (rightPts[i].x + rightPts[i - 1].x) / 2;
+        const my = (rightPts[i].y + rightPts[i - 1].y) / 2;
+        ctx.quadraticCurveTo(rightPts[i].x, rightPts[i].y, mx, my);
+      }
+      ctx.closePath();
+      ctx.fillStyle = bodyGrad;
+      ctx.shadowColor = d.primaryColor;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+
+      // 5. Dải bụng sáng & ngấn bụng xếp lớp
+      ctx.beginPath();
+      ctx.moveTo(bellyPts[0].x, bellyPts[0].y);
+      for (let i = 1; i < bellyPts.length - 1; i++) {
+        const mx = (bellyPts[i].x + bellyPts[i + 1].x) / 2;
+        const my = (bellyPts[i].y + bellyPts[i + 1].y) / 2;
+        ctx.quadraticCurveTo(bellyPts[i].x, bellyPts[i].y, mx, my);
+      }
+      ctx.strokeStyle = d.bellyColor;
+      ctx.lineWidth = 4.6 * d.scale;
+      ctx.shadowBlur = 0;
       ctx.stroke();
 
-      // Khối đầu và mõm dài
-      ctx.fillStyle = d.primaryColor;
+      // Vảy lưng hình bán nguyệt + điểm phản quang bắt sáng
+      for (let i = 4; i < d.history.length - 5; i += 3) {
+        const p = d.history[i];
+        const bp = bellyPts[i];
+        const ang = tangents[i];
+        const r = (1 - i / d.history.length) * 6.4 * d.scale;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(ang);
+        ctx.strokeStyle = d.darkColor;
+        ctx.globalAlpha = 0.58;
+        ctx.lineWidth = 1.15 * d.scale;
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.25, Math.max(1.5, r * 0.72), -Math.PI * 0.58, Math.PI * 0.58);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.globalAlpha = 0.45 + Math.sin(time * 0.006 + i) * 0.25;
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.55, Math.max(0.7, 1.1 * d.scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(bp.x, bp.y);
+        ctx.rotate(ang);
+        ctx.strokeStyle = d.darkColor;
+        ctx.globalAlpha = 0.36;
+        ctx.lineWidth = 0.9 * d.scale;
+        ctx.beginPath();
+        ctx.moveTo(-1.6 * d.scale, -2.5 * d.scale);
+        ctx.lineTo(1.6 * d.scale, 2.5 * d.scale);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+
+      // 6. Dải vây lưng kép
+      for (let i = 3; i < d.history.length - 5; i += 3) {
+        const p = d.history[i];
+        const ang = tangents[i];
+        const sFin = (1 - i / d.history.length) * d.scale;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(ang);
+        ctx.scale(1, flipY);
+
+        ctx.strokeStyle = d.maneColor;
+        ctx.lineWidth = 2.0 * d.scale;
+        ctx.beginPath();
+        ctx.moveTo(0, -4.5 * sFin);
+        ctx.quadraticCurveTo(-5.5 * sFin, -14 * sFin, -11.5 * sFin * speedStretch, -10 * sFin);
+        ctx.stroke();
+
+        ctx.strokeStyle = d.bellyColor;
+        ctx.lineWidth = 1.1 * d.scale;
+        ctx.beginPath();
+        ctx.moveTo(-2 * sFin, -4 * sFin);
+        ctx.quadraticCurveTo(-6 * sFin, -9.5 * sFin, -9 * sFin * speedStretch, -7 * sFin);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. Đầu Rồng Trung Hoa (tự lật trục Y tránh bị lộn ngược)
+      ctx.save();
+      ctx.translate(head.x, head.y);
+      ctx.rotate(d.smoothAngle);
+      ctx.scale(1, flipY);
+      const s = d.scale;
+
+      ctx.fillStyle = d.maneColor;
+      ctx.shadowColor = d.maneColor;
+      ctx.shadowBlur = 13;
       ctx.beginPath();
-      ctx.moveTo(-6 * s, -8 * s);
-      ctx.lineTo(14 * s, -4 * s);
-      ctx.lineTo(19 * s, 1 * s);
-      ctx.lineTo(13 * s, 6 * s);
-      ctx.lineTo(-6 * s, 8 * s);
+      ctx.moveTo(-4 * s, -8 * s);
+      ctx.quadraticCurveTo(-18 * s, -21 * s, -27 * s * speedStretch, -12 * s);
+      ctx.quadraticCurveTo(-16 * s, -4 * s, -27 * s * speedStretch, 2 * s);
+      ctx.quadraticCurveTo(-16 * s, 13 * s, -5 * s, 8 * s);
       ctx.closePath();
       ctx.fill();
 
-      // Mắt rồng phát sáng
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#fde047";
-      ctx.shadowBlur = 10;
+      ctx.strokeStyle = d.bellyColor;
+      ctx.lineWidth = 2.2 * s;
+      ctx.shadowBlur = 6;
       ctx.beginPath();
-      ctx.arc(4 * s, -2.5 * s, 2.2 * s, 0, Math.PI * 2);
+      ctx.moveTo(-4 * s, -5 * s);
+      ctx.quadraticCurveTo(-11 * s, -18 * s, -24 * s, -23 * s);
+      ctx.moveTo(-11 * s, -14 * s);
+      ctx.quadraticCurveTo(-9 * s, -21 * s, -6 * s, -25 * s);
+      ctx.moveTo(-17 * s, -19 * s);
+      ctx.lineTo(-17 * s, -26 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = d.darkColor;
+      ctx.beginPath();
+      ctx.moveTo(-5 * s, 4 * s);
+      ctx.quadraticCurveTo(6 * s, 10 * s, 16 * s, 4 * s);
+      ctx.lineTo(13 * s, 2 * s);
+      ctx.lineTo(-5 * s, 2 * s);
+      ctx.closePath();
       ctx.fill();
 
-      // Râu rồng dài uốn lượn
-      const whiskerWave = Math.sin(time * 0.01 + d.phase) * 5 * s;
       ctx.strokeStyle = d.bellyColor;
-      ctx.lineWidth = 1.6 * s;
-      ctx.shadowBlur = 4;
+      ctx.lineWidth = 1.2 * s;
       ctx.beginPath();
-      ctx.moveTo(15 * s, 1 * s);
-      ctx.quadraticCurveTo(22 * s, -10 * s + whiskerWave, 30 * s, -4 * s + whiskerWave);
-      ctx.moveTo(15 * s, 3 * s);
-      ctx.quadraticCurveTo(22 * s, 12 * s - whiskerWave, 29 * s, 8 * s - whiskerWave);
+      ctx.moveTo(9 * s, 6.5 * s);
+      ctx.quadraticCurveTo(6 * s, 12 * s, 2 * s, 13 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.moveTo(11 * s, 2.5 * s); ctx.lineTo(12.5 * s, 6 * s); ctx.lineTo(14 * s, 2.5 * s);
+      ctx.moveTo(7 * s, 3 * s); ctx.lineTo(8.2 * s, 5.5 * s); ctx.lineTo(9.4 * s, 3 * s);
+      ctx.fill();
+
+      ctx.fillStyle = d.primaryColor;
+      ctx.shadowColor = d.primaryColor;
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      ctx.moveTo(-8 * s, -8 * s);
+      ctx.quadraticCurveTo(4 * s, -11 * s, 12 * s, -5 * s);
+      ctx.quadraticCurveTo(18 * s, -4 * s, 21 * s, 0.5 * s);
+      ctx.quadraticCurveTo(14 * s, 4 * s, -6 * s, 4.5 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = d.darkColor;
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.ellipse(16.5 * s, -1.2 * s, 1.3 * s, 0.9 * s, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fef08a";
+      ctx.shadowColor = "#fde047";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.ellipse(4.5 * s, -3.2 * s, 2.6 * s, 1.8 * s, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#1f1404";
+      ctx.shadowBlur = 0;
+      ctx.fillRect(4.2 * s, -4.6 * s, 0.9 * s, 2.8 * s);
+
+      const wWave = Math.sin(time * 0.009 + d.phase) * 6 * s;
+      ctx.strokeStyle = d.bellyColor;
+      ctx.lineWidth = 1.5 * s;
+      ctx.shadowColor = d.bellyColor;
+      ctx.shadowBlur = 5;
+      ctx.beginPath();
+      ctx.moveTo(16 * s, 0.2 * s);
+      ctx.bezierCurveTo(23 * s, -13 * s + wWave, 29 * s, 3 * s - wWave, 37 * s * speedStretch, -5 * s + wWave);
+      ctx.moveTo(16 * s, 2.2 * s);
+      ctx.bezierCurveTo(23 * s, 13 * s - wWave, 28 * s, 0 * s + wWave, 35 * s * speedStretch, 9 * s - wWave);
       ctx.stroke();
 
       ctx.restore();
@@ -828,6 +1116,7 @@
       }
 
       dragons.forEach(d => drawChineseDragon(d, time));
+      updateAndDrawSparks();
 
       bolts = bolts.filter(b => b.life > 0);
       bolts.forEach(b => {
@@ -898,8 +1187,9 @@
         void overlay.offsetWidth;
         overlay.classList.add("shake");
 
-        spawnBolt(W / 2, H - 170, true);
-        setTimeout(() => spawnBolt(W / 2, H - 170, true), 110);
+        const target = getCharacterCenter();
+        spawnBolt(target.x, target.y, true);
+        setTimeout(() => spawnBolt(target.x, target.y, true), 110);
         triggerFlash(false, 200);
 
         charEl.classList.add("charred");
