@@ -573,6 +573,8 @@
   <script>
     const SIM_3D_URL = "https://tutienmd.github.io/m-_ph-ng_3D/";
     const BASE_DOC_URL = "https://tutienmd.github.io/onluyenbac3may/";
+    // Đường dẫn gốc chứa 6 file bản vẽ P&ID (đổi tên repo nếu bạn lưu ở repo khác)
+    const BASE_PID_URL = "https://tutienmd.github.io/onluyenbac3may/";
 
     const MAY_PHO_FILES = [
       { name: "Tổng hợp toàn bộ đáp án chuyên môn Máy phó", path: BASE_DOC_URL + "tonghopmp.html", type: "pin" },
@@ -683,8 +685,8 @@
             desc: "P&ID Lò hơi CFB (PID-02) và Thiết bị phụ Tro xỉ, Than & Đá vôi (PID-04).",
             path: "ban-ve/lo/",
             files: [
-              { name: "PID-02 • LÒ HƠI — Mảng Lò hơi CFB (Bao hơi, quá nhiệt, khói gió, cyclone)", path: "PID_LoHoi_MongDuong1_Offline.html", type: "pid" },
-              { name: "PID-04 • TBP 2 — Tro xỉ, Than & Đá vôi (Lọc bụi tĩnh điện)", path: "PID_TBP_2_TroXi_Than_DaVoi_Offline.html", type: "pid" }
+              { name: "PID-02 • LÒ HƠI — Mảng Lò hơi CFB (Bao hơi, quá nhiệt, khói gió, cyclone)", path: BASE_PID_URL + "PID_LoHoi_MongDuong1_Offline.html", type: "pid" },
+              { name: "PID-04 • TBP 2 — Tro xỉ, Than & Đá vôi (Lọc bụi tĩnh điện)", path: BASE_PID_URL + "PID_TBP_2_TroXi_Than_DaVoi_Offline.html", type: "pid" }
             ]
           },
           {
@@ -694,10 +696,10 @@
             desc: "P&ID Tuabin (PID-01) và Thiết bị phụ Hệ thống chung, BOP, Xử lý nước.",
             path: "ban-ve/may/",
             files: [
-              { name: "PID-01 • TUABIN — Mảng Tuabin & Thiết bị phụ (Hơi chính, dầu, nước ngưng, nước cấp)", path: "PID_Tuabin_MongDuong1_Offline.html", type: "pid" },
-              { name: "PID-03 • TBP 1 — Thiết bị phụ: Hệ thống chung toàn nhà máy", path: "PID_TBP_1_HeThongChung_Offline.html", type: "pid" },
-              { name: "PID-05 • TBP 3 — BOP, Bơm, Lò phụ, Khí nén & EDG", path: "PID_TBP_3_BOP_Bom_LoPhu_KhiNen_EDG_Offline.html", type: "pid" },
-              { name: "PID-06 • TBP 4 — Xử lý nước, Hóa chất & Logic điều khiển", path: "PID_TBP_4_XuLyNuoc_HoaChat_Logic_Offline.html", type: "pid" }
+              { name: "PID-01 • TUABIN — Mảng Tuabin & Thiết bị phụ (Hơi chính, dầu, nước ngưng, nước cấp)", path: BASE_PID_URL + "PID_Tuabin_MongDuong1_Offline.html", type: "pid" },
+              { name: "PID-03 • TBP 1 — Thiết bị phụ: Hệ thống chung toàn nhà máy", path: BASE_PID_URL + "PID_TBP_1_HeThongChung_Offline.html", type: "pid" },
+              { name: "PID-05 • TBP 3 — BOP, Bơm, Lò phụ, Khí nén & EDG", path: BASE_PID_URL + "PID_TBP_3_BOP_Bom_LoPhu_KhiNen_EDG_Offline.html", type: "pid" },
+              { name: "PID-06 • TBP 4 — Xử lý nước, Hóa chất & Logic điều khiển", path: BASE_PID_URL + "PID_TBP_4_XuLyNuoc_HoaChat_Logic_Offline.html", type: "pid" }
             ]
           },
           {
@@ -707,7 +709,7 @@
             desc: "Sơ đồ khối DCS Ovation, Mark VIe và hệ thống làm mát máy phát (PID-07).",
             path: "ban-ve/dien/",
             files: [
-              { name: "PID-07 • ĐIỆN & DCS — Hệ thống Điện, Đo lường & Bảo vệ (Chờ cập nhật)", path: "PID_Dien_DCS_MongDuong1_Offline.html", type: "pending" }
+              { name: "PID-07 • ĐIỆN & DCS — Hệ thống Điện, Đo lường & Bảo vệ (Chờ cập nhật)", path: BASE_PID_URL + "PID_Dien_DCS_MongDuong1_Offline.html", type: "pending" }
             ]
           }
         ]
@@ -729,6 +731,10 @@
 
     function normalizeText(str) {
       return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
+    }
+
+    function displayPath(fullPath) {
+      return fullPath.replace(BASE_DOC_URL, "").replace(BASE_PID_URL, "");
     }
 
     function countFilesInNode(node) {
@@ -936,7 +942,7 @@
                     <div class="file-icon">${getFileIcon(f.type)}</div>
                     <div style="min-width:0">
                       <div class="file-name">${f.name}</div>
-                      <div class="file-path">${f.path}</div>
+                      <div class="file-path">${displayPath(f.path)}</div>
                     </div>
                   </div>
                   <span style="font-size:12px;font-weight:700;color:#64748b;white-space:nowrap;">Chờ cập nhật</span>
@@ -949,7 +955,7 @@
                     <div class="file-icon">${getFileIcon(f.type)}</div>
                     <div style="min-width:0">
                       <div class="file-name">${f.name}</div>
-                      <div class="file-path">${f.path.replace(BASE_DOC_URL, '')}</div>
+                      <div class="file-path">${displayPath(f.path)}</div>
                     </div>
                   </div>
                   <span class="card-arrow">Mở →</span>
@@ -978,7 +984,7 @@
           }
           (child.files || []).forEach(f => {
             if (normalizeText(f.name).includes(q) || normalizeText(f.path).includes(q)) {
-              results.push({ type: "file", fileType: f.type, label: f.name, sub: f.path.replace(BASE_DOC_URL, ''), icon: getFileIcon(f.type), href: f.path });
+              results.push({ type: "file", fileType: f.type, label: f.name, sub: displayPath(f.path), icon: getFileIcon(f.type), href: f.path });
             }
           });
         });
