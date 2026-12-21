@@ -480,6 +480,17 @@
     .file-item.is-incident:hover { background: #ffebee; border-color: #d32f2f; }
     .file-item.is-incident .file-name { color: #b71c1c; }
 
+    .file-item.is-pending {
+      opacity: 0.72;
+      background: #f8fafc;
+      border-style: dashed;
+      cursor: default;
+    }
+    .file-item.is-pending:hover {
+      background: #f8fafc;
+      border-color: var(--border);
+    }
+
     .file-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .file-icon {
       width: 40px; height: 40px; border-radius: 10px;
@@ -545,7 +556,7 @@
       </div>
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, 3D, Blackout, câu 5..." oninput="handleSearch(this.value)" />
+        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, 3D, P&ID, Blackout, câu 5..." oninput="handleSearch(this.value)" />
       </div>
     </div>
   </header>
@@ -556,7 +567,7 @@
   </main>
 
   <footer>
-    Cổng tra cứu tài liệu &amp; Mô phỏng 3D • Nhiệt điện Mông Dương 1
+    Cổng tra cứu tài liệu, Bản vẽ P&amp;ID &amp; Mô phỏng 3D • Nhiệt điện Mông Dương 1
   </footer>
 
   <script>
@@ -662,12 +673,43 @@
         title: "Bản vẽ",
         icon: "📐",
         theme: "theme-banve",
-        desc: "Tổng hợp bản vẽ kỹ thuật, sơ đồ P&ID và sơ đồ nguyên lý.",
+        desc: "Hệ thống 7 phân hệ bản vẽ P&ID Lò hơi, Tuabin, Thiết bị phụ & Điện DCS.",
         path: "ban-ve/",
         children: [
-          { id: "ban-ve-lo", title: "Bản vẽ Lò", icon: "📄", desc: "Bản vẽ P&ID và sơ đồ công nghệ hệ thống Lò hơi.", path: "ban-ve/lo/", files: [] },
-          { id: "ban-ve-may", title: "Bản vẽ Máy", icon: "📄", desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp và BOP.", path: "ban-ve/may/", files: [] },
-          { id: "ban-ve-dien", title: "Bản vẽ Điện", icon: "📄", desc: "Sơ đồ một sợi, bản vẽ tự dùng và hệ thống điện.", path: "ban-ve/dien/", files: [] }
+          {
+            id: "ban-ve-lo",
+            title: "Bản vẽ Lò",
+            icon: "🔥",
+            desc: "P&ID Lò hơi CFB (PID-02) và Thiết bị phụ Tro xỉ, Than & Đá vôi (PID-04).",
+            path: "ban-ve/lo/",
+            files: [
+              { name: "PID-02 • LÒ HƠI — Mảng Lò hơi CFB (Bao hơi, quá nhiệt, khói gió, cyclone)", path: "PID_LoHoi_MongDuong1_Offline.html", type: "pid" },
+              { name: "PID-04 • TBP 2 — Tro xỉ, Than & Đá vôi (Lọc bụi tĩnh điện)", path: "PID_TBP_2_TroXi_Than_DaVoi_Offline.html", type: "pid" }
+            ]
+          },
+          {
+            id: "ban-ve-may",
+            title: "Bản vẽ Máy",
+            icon: "⚙️",
+            desc: "P&ID Tuabin (PID-01) và Thiết bị phụ Hệ thống chung, BOP, Xử lý nước.",
+            path: "ban-ve/may/",
+            files: [
+              { name: "PID-01 • TUABIN — Mảng Tuabin & Thiết bị phụ (Hơi chính, dầu, nước ngưng, nước cấp)", path: "PID_Tuabin_MongDuong1_Offline.html", type: "pid" },
+              { name: "PID-03 • TBP 1 — Thiết bị phụ: Hệ thống chung toàn nhà máy", path: "PID_TBP_1_HeThongChung_Offline.html", type: "pid" },
+              { name: "PID-05 • TBP 3 — BOP, Bơm, Lò phụ, Khí nén & EDG", path: "PID_TBP_3_BOP_Bom_LoPhu_KhiNen_EDG_Offline.html", type: "pid" },
+              { name: "PID-06 • TBP 4 — Xử lý nước, Hóa chất & Logic điều khiển", path: "PID_TBP_4_XuLyNuoc_HoaChat_Logic_Offline.html", type: "pid" }
+            ]
+          },
+          {
+            id: "ban-ve-dien",
+            title: "Bản vẽ Điện",
+            icon: "⚡",
+            desc: "Sơ đồ khối DCS Ovation, Mark VIe và hệ thống làm mát máy phát (PID-07).",
+            path: "ban-ve/dien/",
+            files: [
+              { name: "PID-07 • ĐIỆN & DCS — Hệ thống Điện, Đo lường & Bảo vệ (Chờ cập nhật)", path: "PID_Dien_DCS_MongDuong1_Offline.html", type: "pending" }
+            ]
+          }
         ]
       }
     ];
@@ -680,6 +722,8 @@
       if (type === "img") return "🖼️";
       if (type === "pin") return "📌";
       if (type === "incident") return "🏭";
+      if (type === "pid") return "📐";
+      if (type === "pending") return "⏳";
       return "📄";
     }
 
@@ -802,7 +846,7 @@
             <div class="hero-3d-info">
               <span class="hero-3d-badge">🧊 MÔ PHỎNG 3D TRỰC TUYẾN</span>
               <h2>Chạy Mô phỏng 3D thiết bị ngay trên trình duyệt</h2>
-              <p>Tích hợp trực tiếp mô hình 3D tương tác và đầy đủ <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
+              <p>Tích hợp trực tiếp mô hình 3D tương tác, <strong>7 bản vẽ P&amp;ID</strong> và đầy đủ <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
             </div>
             <div class="hero-3d-actions">
               <button class="btn-hero btn-hero-light" onclick="openChild('may','mo-phong-3d')">▶ Chạy 3D ngay</button>
@@ -885,18 +929,33 @@
         } else {
           html += `<div class="file-list">`;
           files.forEach(f => {
-            html += `
-              <a class="file-item ${f.type === 'incident' ? 'is-incident' : ''}" href="${f.path}" target="_blank" rel="noopener">
-                <div class="file-info">
-                  <div class="file-icon">${getFileIcon(f.type)}</div>
-                  <div style="min-width:0">
-                    <div class="file-name">${f.name}</div>
-                    <div class="file-path">${f.path.replace(BASE_DOC_URL, '')}</div>
+            if (f.type === 'pending') {
+              html += `
+                <div class="file-item is-pending" title="Bản vẽ đang được cập nhật">
+                  <div class="file-info">
+                    <div class="file-icon">${getFileIcon(f.type)}</div>
+                    <div style="min-width:0">
+                      <div class="file-name">${f.name}</div>
+                      <div class="file-path">${f.path}</div>
+                    </div>
                   </div>
+                  <span style="font-size:12px;font-weight:700;color:#64748b;white-space:nowrap;">Chờ cập nhật</span>
                 </div>
-                <span class="card-arrow">Mở →</span>
-              </a>
-            `;
+              `;
+            } else {
+              html += `
+                <a class="file-item ${f.type === 'incident' ? 'is-incident' : ''}" href="${f.path}" target="_blank" rel="noopener">
+                  <div class="file-info">
+                    <div class="file-icon">${getFileIcon(f.type)}</div>
+                    <div style="min-width:0">
+                      <div class="file-name">${f.name}</div>
+                      <div class="file-path">${f.path.replace(BASE_DOC_URL, '')}</div>
+                    </div>
+                  </div>
+                  <span class="card-arrow">Mở →</span>
+                </a>
+              `;
+            }
           });
           html += `</div>`;
         }
@@ -928,14 +987,18 @@
       document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả "${query}" (${results.length})</span></div>`;
 
       if (results.length === 0) {
-        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, Điện, chân không, Blackout, câu 5...</p></div>`;
+        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, Điện, P&ID, Tuabin, Blackout, câu 5...</p></div>`;
         return;
       }
 
       let html = `<div class="file-list">`;
       results.forEach((r, idx) => {
         if (r.type === "file") {
-          html += `<a class="file-item ${r.fileType === 'incident' ? 'is-incident' : ''}" href="${r.href}" target="_blank" rel="noopener"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span class="card-arrow">Mở →</span></a>`;
+          if (r.fileType === "pending") {
+            html += `<div class="file-item is-pending"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span style="font-size:12px;font-weight:700;color:#64748b;">Chờ cập nhật</span></div>`;
+          } else {
+            html += `<a class="file-item ${r.fileType === 'incident' ? 'is-incident' : ''}" href="${r.href}" target="_blank" rel="noopener"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span class="card-arrow">Mở →</span></a>`;
+          }
         } else {
           html += `<div class="file-item" data-idx="${idx}"><div class="file-info"><div class="file-icon">${r.icon}</div><div style="min-width:0"><div class="file-name">${r.label}</div><div class="file-path">${r.sub}</div></div></div><span class="card-arrow">Mở →</span></div>`;
         }
