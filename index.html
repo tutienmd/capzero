@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện Tài liệu & Bản vẽ • Nhiệt điện Mông Dương 1</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --grid: rgba(15, 60, 120, 0.06);
+      --card: #ffffff;
+      --border: #d5dfec;
+      --text: #0f2544;
+      --muted: #5a6f8c;
+      --accent: #0057b8;
+      --accent-soft: #e6f0fb;
+      --lo: #d9531e;
+      --lo-soft: #fdeee7;
+      --may: #0070c0;
+      --may-soft: #e6f3fc;
+      --dien: #b8860b;
+      --dien-soft: #fcf5e0;
+      --banve: #1f7a5c;
+      --banve-soft: #e7f6f0;
+      --shadow: 0 4px 14px rgba(15, 37, 68, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 37, 68, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Breadcrumb / Back bar */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-nav:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb span.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+
+    .card.theme-lo::before { background: var(--lo); }
+    .card.theme-may::before { background: var(--may); }
+    .card.theme-dien::before { background: var(--dien); }
+    .card.theme-banve::before { background: var(--banve); }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(15, 37, 68, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: var(--accent-soft);
+    }
+
+    .theme-lo .icon-badge { background: var(--lo-soft); }
+    .theme-may .icon-badge { background: var(--may-soft); }
+    .theme-dien .icon-badge { background: var(--dien-soft); }
+    .theme-banve .icon-badge { background: var(--banve-soft); }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .status-ready {
+      background: #e6f4ea;
+      color: #1e7e34;
+    }
+
+    .status-empty {
+      background: #f1f3f5;
+      color: #6c757d;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* File list inside subfolder */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.15s;
+    }
+
+    .file-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-icon {
+      font-size: 20px;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .file-path {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state .big-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state code {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .search-box { max-width: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">MD1</div>
+        <div>
+          <h1>Thư viện Kỹ thuật &amp; Vận hành</h1>
+          <p>Nhiệt điện Mông Dương 1 • GitHub Pages Portal</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm folder, tài liệu, bản vẽ..." oninput="handleSearch(this.value)" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="nav-bar" id="navBar"></div>
+    <div id="content"></div>
+  </main>
+
+  <footer>
+    Cổng lưu trữ tài liệu Lò – Máy – Điện – Bản vẽ &bull; Chạy tốt offline &amp; trên điện thoại
+  </footer>
+
+  <script>
+    /**
+     * CẤU HÌNH DỮ LIỆU THƯ MỤC & TÀI LIỆU
+     * Khi bạn tải file mới lên GitHub, chỉ cần thêm dòng vào mảng `files` của folder tương ứng:
+     * { name: "Tên hiển thị", path: "duong-dan/file.html", type: "html" | "pdf" | "img" }
+     */
+    const REPO_DATA = [
+      {
+        id: "lo",
+        title: "Lò",
+        icon: "🔥",
+        theme: "theme-lo",
+        desc: "Tài liệu vận hành, xử lý sự cố và ôn thi phần Lò hơi CFB.",
+        path: "lo/",
+        children: [
+          {
+            id: "lo-truong",
+            title: "Lò trưởng",
+            icon: "👨‍🔧",
+            desc: "Quy trình, đề thi và tài liệu chuyên môn vị trí Lò trưởng.",
+            path: "lo/lo-truong/",
+            files: [
+              // Ví dụ khi thêm file:
+              // { name: "Đề thi Lò trưởng bậc 3", path: "lo/lo-truong/de-thi-lo-truong.html", type: "html" }
+            ]
+          },
+          {
+            id: "lo-pho",
+            title: "Lò phó",
+            icon: "🧰",
+            desc: "Quy trình kiểm tra tại chỗ và tài liệu vị trí Lò phó.",
+            path: "lo/lo-pho/",
+            files: []
+          }
+        ]
+      },
+      {
+        id: "may",
+        title: "Máy",
+        icon: "⚙️",
+        theme: "theme-may",
+        desc: "Tài liệu Tuabin, hệ thống phụ và ôn thi phần Máy.",
+        path: "may/",
+        children: [
+          {
+            id: "may-truong",
+            title: "Máy trưởng",
+            icon: "🎛️",
+            desc: "Quy trình vận hành Tuabin, logic bảo vệ và tài liệu Máy trưởng.",
+            path: "may/may-truong/",
+            files: []
+          },
+          {
+            id: "may-pho",
+            title: "Máy phó",
+            icon: "🛠️",
+            desc: "Kiểm tra thiết bị phụ, bình gia nhiệt, bơm cấp và tài liệu Máy phó.",
+            path: "may/may-pho/",
+            files: []
+          },
+          {
+            id: "tuan-hoan",
+            title: "Tuần hoàn",
+            icon: "💧",
+            desc: "Hệ thống nước tuần hoàn, CWP, cửa nhận nước và xử lý sự cố.",
+            path: "may/tuan-hoan/",
+            files: []
+          }
+        ]
+      },
+      {
+        id: "dien",
+        title: "Điện",
+        icon: "⚡",
+        theme: "theme-dien",
+        desc: "Chưa có tài liệu. Sẽ cập nhật hệ thống điện, máy phát và DCS sau.",
+        path: "dien/",
+        children: [],
+        files: []
+      },
+      {
+        id: "ban-ve",
+        title: "Bản vẽ",
+        icon: "📐",
+        theme: "theme-banve",
+        desc: "Tổng hợp bản vẽ kỹ thuật, sơ đồ P&ID và sơ đồ nguyên lý.",
+        path: "ban-ve/",
+        children: [
+          {
+            id: "ban-ve-lo",
+            title: "Bản vẽ Lò",
+            icon: "📄",
+            desc: "Bản vẽ P&ID và sơ đồ công nghệ hệ thống Lò hơi.",
+            path: "ban-ve/lo/",
+            files: []
+          },
+          {
+            id: "ban-ve-may",
+            title: "Bản vẽ Máy",
+            icon: "📄",
+            desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp, tuần hoàn và BOP.",
+            path: "ban-ve/may/",
+            files: []
+          },
+          {
+            id: "ban-ve-dien",
+            title: "Bản vẽ Điện",
+            icon: "📄",
+            desc: "Sơ đồ một sợi, bản vẽ tự dùng và hệ thống điện.",
+            path: "ban-ve/dien/",
+            files: []
+          }
+        ]
+      }
+    ];
+
+    let currentParent = null; // folder lớn đang mở
+    let currentChild = null;  // folder con đang mở
+
+    function getFileIcon(type) {
+      if (type === "pdf") return "📕";
+      if (type === "img") return "🖼️";
+      return "🌐";
+    }
+
+    function countFilesInNode(node) {
+      let total = (node.files || []).length;
+      if (node.children) {
+        node.children.forEach(c => total += (c.files || []).length);
+      }
+      return total;
+    }
+
+    function goHome() {
+      currentParent = null;
+      currentChild = null;
+      document.getElementById("searchInput").value = "";
+      render();
+    }
+
+    function openParent(id) {
+      currentParent = REPO_DATA.find(item => item.id === id) || null;
+      currentChild = null;
+      document.getElementById("searchInput").value = "";
+      render();
+    }
+
+    function openChild(parentId, childId) {
+      currentParent = REPO_DATA.find(item => item.id === parentId) || null;
+      currentChild = currentParent ? (currentParent.children.find(c => c.id === childId) || null) : null;
+      document.getElementById("searchInput").value = "";
+      render();
+    }
+
+    function goBack() {
+      if (currentChild) {
+        currentChild = null;
+      } else if (currentParent) {
+        currentParent = null;
+      }
+      render();
+    }
+
+    function renderNavBar() {
+      const nav = document.getElementById("navBar");
+      if (!currentParent) {
+        nav.innerHTML = `<div class="breadcrumb"><span class="active">🏠 Trang chủ</span></div>`;
+        return;
+      }
+
+      let crumbs = `<button class="btn-nav" onclick="goBack()">← Quay lại</button>`;
+      crumbs += `<button class="btn-nav" onclick="goHome()">🏠 Trang chủ</button>`;
+      crumbs += `<div class="breadcrumb">`;
+      crumbs += `<span>/</span>`;
+      if (currentChild) {
+        crumbs += `<span style="cursor:pointer;color:var(--accent)" onclick="openParent('${currentParent.id}')">${currentParent.title}</span>`;
+        crumbs += `<span>/</span><span class="active">${currentChild.title}</span>`;
+      } else {
+        crumbs += `<span class="active">${currentParent.title}</span>`;
+      }
+      crumbs += `</div>`;
+      nav.innerHTML = crumbs;
+    }
+
+    function render() {
+      renderNavBar();
+      const container = document.getElementById("content");
+
+      // 1. TRANG CHỦ: Hiển thị 4 folder lớn
+      if (!currentParent) {
+        let html = `<div class="section-title">Danh mục thư mục chính (${REPO_DATA.length})</div>`;
+        html += `<div class="grid">`;
+        REPO_DATA.forEach(folder => {
+          const subCount = folder.children ? folder.children.length : 0;
+          const fileCount = countFilesInNode(folder);
+          const isEmpty = subCount === 0 && fileCount === 0;
+          html += `
+            <div class="card ${folder.theme}" onclick="openParent('${folder.id}')">
+              <div class="card-top">
+                <div class="icon-badge">${folder.icon}</div>
+                <span class="status-badge ${isEmpty ? 'status-empty' : 'status-ready'}">
+                  ${isEmpty ? 'Chưa có tài liệu' : (subCount + ' mục con')}
+                </span>
+              </div>
+              <h2>${folder.title}</h2>
+              <p>${folder.desc}</p>
+              <div class="card-meta">
+                <span>📁 ${folder.path}</span>
+                <span>${fileCount} tài liệu →</span>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        return;
+      }
+
+      // 2. MỞ FOLDER LỚN (có folder con)
+      if (currentParent && !currentChild) {
+        if (currentParent.children && currentParent.children.length > 0) {
+          let html = `<div class="section-title">${currentParent.icon} Thư mục ${currentParent.title}</div>`;
+          html += `<div class="grid">`;
+          currentParent.children.forEach(sub => {
+            const fCount = (sub.files || []).length;
+            html += `
+              <div class="card ${currentParent.theme}" onclick="openChild('${currentParent.id}', '${sub.id}')">
+                <div class="card-top">
+                  <div class="icon-badge">${sub.icon}</div>
+                  <span class="status-badge ${fCount > 0 ? 'status-ready' : 'status-empty'}">
+                    ${fCount > 0 ? fCount + ' tài liệu' : 'Trống'}
+                  </span>
+                </div>
+                <h2>${sub.title}</h2>
+                <p>${sub.desc}</p>
+                <div class="card-meta">
+                  <span>📁 ${sub.path}</span>
+                  <span>Mở →</span>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          container.innerHTML = html;
+        } else {
+          // Folder Điện (để nguyên chưa có tài liệu)
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="big-icon">${currentParent.icon}</div>
+              <h3>Thư mục "${currentParent.title}" hiện chưa có tài liệu</h3>
+              <p>Bạn có thể tải file lên đường dẫn <code>${currentParent.path}</code> trên GitHub rồi khai báo vào file <code>index.html</code> sau.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // 3. MỞ FOLDER CON (hiển thị danh sách file)
+      if (currentChild) {
+        const files = currentChild.files || [];
+        let html = `<div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title}</div>`;
+        if (files.length === 0) {
+          html += `
+            <div class="empty-state">
+              <div class="big-icon">📂</div>
+              <h3>Chưa có tài liệu trong "${currentChild.title}"</h3>
+              <p>Khi có file, hãy tải lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm đường dẫn vào mảng <code>files</code> trong <code>index.html</code>.</p>
+            </div>
+          `;
+        } else {
+          html += `<div class="file-list">`;
+          files.forEach(f => {
+            html += `
+              <a class="file-item" href="${f.path}" target="_blank" rel="noopener">
+                <div class="file-info">
+                  <div class="file-icon">${getFileIcon(f.type)}</div>
+                  <div>
+                    <div class="file-name">${f.name}</div>
+                    <div class="file-path">${f.path}</div>
+                  </div>
+                </div>
+                <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở →</span>
+              </a>
+            `;
+          });
+          html += `</div>`;
+        }
+        container.innerHTML = html;
+      }
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        render();
+        return;
+      }
+
+      const container = document.getElementById("content");
+      let results = [];
+
+      REPO_DATA.forEach(parent => {
+        if (parent.title.toLowerCase().includes(q) || parent.desc.toLowerCase().includes(q)) {
+          results.push({ type: "folder", label: parent.title, sub: parent.path, icon: parent.icon, action: () => openParent(parent.id) });
+        }
+        (parent.children || []).forEach(child => {
+          if (child.title.toLowerCase().includes(q) || child.desc.toLowerCase().includes(q)) {
+            results.push({ type: "subfolder", label: `${parent.title} › ${child.title}`, sub: child.path, icon: child.icon, action: () => openChild(parent.id, child.id) });
+          }
+          (child.files || []).forEach(f => {
+            if (f.name.toLowerCase().includes(q) || f.path.toLowerCase().includes(q)) {
+              results.push({ type: "file", label: f.name, sub: f.path, icon: getFileIcon(f.type), href: f.path });
+            }
+          });
+        });
+      });
+
+      document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả cho "${query}" (${results.length})</span></div>`;
+
+      if (results.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả phù hợp</h3><p>Hãy thử từ khóa khác như: Lò, Máy, Điện, Tuần hoàn, Bản vẽ...</p></div>`;
+        return;
+      }
+
+      let html = `<div class="file-list">`;
+      results.forEach((r, idx) => {
+        if (r.type === "file") {
+          html += `
+            <a class="file-item" href="${r.href}" target="_blank" rel="noopener">
+              <div class="file-info">
+                <div class="file-icon">${r.icon}</div>
+                <div>
+                  <div class="file-name">${r.label}</div>
+                  <div class="file-path">${r.sub}</div>
+                </div>
+              </div>
+              <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở →</span>
+            </a>`;
+        } else {
+          html += `
+            <div class="file-item" style="cursor:pointer" data-idx="${idx}">
+              <div class="file-info">
+                <div class="file-icon">${r.icon}</div>
+                <div>
+                  <div class="file-name">${r.label}</div>
+                  <div class="file-path">${r.sub}</div>
+                </div>
+              </div>
+              <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở thư mục →</span>
+            </div>`;
+        }
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-idx]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = results[parseInt(el.getAttribute("data-idx"), 10)];
+          if (item && item.action) item.action();
+        });
+      });
+    }
+
+    // Khởi tạo giao diện
+    render();
+  </script>
+</body>
+</html>
