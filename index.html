@@ -2,61 +2,76 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thư viện Tài liệu &amp; Bản vẽ • Nhiệt điện Mông Dương 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b2545" />
+  <title>Thư viện Kỹ thuật &amp; Vận hành • Nhiệt điện Mông Dương 1</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --grid: rgba(15, 60, 120, 0.06);
-      --card: #ffffff;
-      --border: #d5dfec;
+      --bg: #eef2f7;
+      --grid: rgba(15, 52, 96, 0.045);
+      --surface: #ffffff;
+      --border: #d8e1ec;
       --text: #0f2544;
       --muted: #5a6f8c;
-      --accent: #0057b8;
-      --accent-soft: #e6f0fb;
-      --lo: #d9531e;
-      --lo-soft: #fdeee7;
-      --may: #0070c0;
-      --may-soft: #e6f3fc;
-      --dien: #b8860b;
-      --dien-soft: #fcf5e0;
-      --banve: #1f7a5c;
-      --banve-soft: #e7f6f0;
-      --shadow: 0 4px 14px rgba(15, 37, 68, 0.06);
+      --primary: #0b57d0;
+      --primary-dark: #0842a0;
+      --primary-soft: #e8f0fe;
+
+      /* Màu định danh từng phân xưởng */
+      --lo: #ea580c;
+      --lo-soft: #fff1e6;
+      --may: #0284c7;
+      --may-soft: #e0f2fe;
+      --dien: #d97706;
+      --dien-soft: #fef3c7;
+      --banve: #059669;
+      --banve-soft: #d1fae5;
+
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
+      --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.09);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--text);
       background-color: var(--bg);
       background-image:
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-size: 22px 22px;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       line-height: 1.5;
     }
 
+    /* HEADER / HERO */
     header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
+      color: #ffffff;
+      padding: 18px 16px 20px;
+      box-shadow: 0 4px 18px rgba(11, 37, 69, 0.18);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(15, 37, 68, 0.04);
     }
 
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 18px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -64,178 +79,256 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      user-select: none;
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
     }
 
     .brand h1 {
       font-size: 18px;
       font-weight: 700;
-      color: var(--text);
+      letter-spacing: 0.1px;
+      line-height: 1.25;
     }
 
     .brand p {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
     }
 
     .search-box {
-      flex: 1 1 240px;
-      max-width: 340px;
+      flex: 1 1 260px;
+      max-width: 360px;
       position: relative;
     }
 
     .search-box input {
       width: 100%;
-      padding: 9px 14px 9px 36px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--text);
+      height: 42px;
+      padding: 0 14px 0 40px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      font-size: 16px; /* Tránh iOS tự động zoom khi bấm vào ô tìm kiếm */
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .search-box input:focus {
-      border-color: var(--accent);
-      background: #fff;
+      background: #ffffff;
+      color: var(--text);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
     }
 
-    .search-box::before {
-      content: "🔍";
+    .search-box input:focus::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
       position: absolute;
-      left: 11px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 13px;
-      opacity: 0.7;
+      font-size: 15px;
+      pointer-events: none;
+      opacity: 0.88;
     }
 
+    /* MAIN */
     main {
+      flex: 1;
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 18px 16px 40px;
     }
 
+    /* THANH THỐNG KÊ NHANH TRÊN TRANG CHỦ */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .stat-pill strong {
+      font-size: 17px;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    /* NAV BAR / BREADCRUMB */
     .nav-bar {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .btn-nav {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
-      border-radius: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
     }
 
-    .btn-nav:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
+    .btn-nav:hover, .btn-nav:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .breadcrumb {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      padding: 4px 2px;
     }
 
-    .breadcrumb span.active {
-      color: var(--text);
+    .breadcrumb .crumb-link {
+      color: var(--primary);
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .breadcrumb .active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: var(--muted);
-      margin-bottom: 12px;
     }
 
+    /* GRID CÂN BẰNG: 2 CỘT TRÊN PC/TABLET HOẶC 4 CỘT ĐỀU NHAU */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 16px;
     }
 
+    /* CARD */
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       position: relative;
       overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      user-select: none;
     }
 
     .card::before {
       content: "";
       position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 4px;
-      background: var(--accent);
+      left: 0; right: 0; top: 0;
+      height: 5px;
+      background: var(--primary);
     }
 
-    .card.theme-lo::before { background: var(--lo); }
-    .card.theme-may::before { background: var(--may); }
-    .card.theme-dien::before { background: var(--dien); }
-    .card.theme-banve::before { background: var(--banve); }
+    .card.theme-lo::before { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .card.theme-may::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .card.theme-dien::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .card.theme-banve::before { background: linear-gradient(90deg, #059669, #34d399); }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(15, 37, 68, 0.1);
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: #b7c8de;
+      }
+    }
+
+    .card:active {
+      transform: scale(0.985);
+      box-shadow: var(--shadow-sm);
     }
 
     .card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      background: var(--accent-soft);
+      font-size: 24px;
+      flex-shrink: 0;
     }
 
     .theme-lo .icon-badge { background: var(--lo-soft); }
@@ -246,44 +339,70 @@
     .status-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
     }
 
     .status-ready {
       background: #e6f4ea;
-      color: #1e7e34;
+      color: #137333;
     }
 
     .status-empty {
-      background: #f1f3f5;
-      color: #6c757d;
+      background: #f1f5f9;
+      color: #64748b;
     }
 
     .card h2 {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.3;
     }
 
     .card p {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-meta {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #475569;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-arrow {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* FILE LIST */
     .file-list {
       display: flex;
       flex-direction: column;
@@ -291,85 +410,171 @@
     }
 
     .file-item {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       text-decoration: none;
       color: var(--text);
-      transition: 0.15s;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
     }
 
-    .file-item:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .file-item:hover, .file-item:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .file-info {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .file-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
       font-size: 20px;
+      flex-shrink: 0;
     }
 
     .file-name {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .file-path {
       font-size: 12px;
       color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    /* EMPTY STATE */
     .empty-state {
-      background: #fff;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 36px 20px;
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 40px 20px;
       text-align: center;
       color: var(--muted);
+      box-shadow: var(--shadow-sm);
     }
 
     .empty-state .big-icon {
-      font-size: 36px;
+      font-size: 42px;
       margin-bottom: 10px;
     }
 
     .empty-state h3 {
       color: var(--text);
-      font-size: 16px;
+      font-size: 17px;
       margin-bottom: 6px;
     }
 
+    .empty-state p {
+      font-size: 14px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
     .empty-state code {
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 12px;
-      color: var(--accent);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
     }
 
     footer {
       text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      padding: 18px;
+      padding: 16px;
       border-top: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
     }
 
-    @media (max-width: 600px) {
-      .header-inner { flex-direction: column; align-items: stretch; }
-      .search-box { max-width: none; }
-      .grid { grid-template-columns: 1fr; }
+    /* TỐI ƯU HIỂN THỊ TRÊN ĐIỆN THOẠI */
+    @media (max-width: 768px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .card {
+        padding: 15px 14px;
+        gap: 9px;
+      }
+      .icon-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+      }
+      .card h2 {
+        font-size: 16px;
+      }
+      .card p {
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 14px 14px 16px;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .search-box {
+        max-width: none;
+        flex: none;
+      }
+      .brand h1 {
+        font-size: 16.5px;
+      }
+      main {
+        padding: 14px 12px 32px;
+      }
+      /* Điện thoại nhỏ hiển thị 1 cột ngang gọn gàng dễ bấm bằng 1 ngón tay */
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .card-top {
+        align-items: center;
+      }
+      .card p {
+        -webkit-line-clamp: 3;
+      }
+      .btn-nav {
+        height: 38px;
+        padding: 0 13px;
+      }
     }
   </style>
 </head>
@@ -381,11 +586,12 @@
         <div class="brand-icon">MD1</div>
         <div>
           <h1>Thư viện Kỹ thuật &amp; Vận hành</h1>
-          <p>Nhiệt điện Mông Dương 1 • GitHub Pages Portal</p>
+          <p>Nhiệt điện Mông Dương 1 • Cổng tra cứu tài liệu</p>
         </div>
       </div>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Tìm folder, tài liệu, bản vẽ..." oninput="handleSearch(this.value)" />
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, 3D, bản vẽ..." oninput="handleSearch(this.value)" />
       </div>
     </div>
   </header>
@@ -396,7 +602,7 @@
   </main>
 
   <footer>
-    Cổng lưu trữ tài liệu Lò – Máy – Điện – Bản vẽ &bull; Chạy tốt offline &amp; trên điện thoại
+    Thư viện Lò – Máy – Điện – Bản vẽ &bull; Tối ưu cho máy tính &amp; điện thoại
   </footer>
 
   <script>
@@ -432,7 +638,7 @@
         title: "Máy",
         icon: "⚙️",
         theme: "theme-may",
-        desc: "Tài liệu Tuabin, hệ thống phụ, mô phỏng 3D, thi trắc nghiệm và an toàn.",
+        desc: "Tuabin, hệ thống phụ, mô phỏng 3D, thi trắc nghiệm và an toàn.",
         path: "may/",
         children: [
           {
@@ -463,7 +669,7 @@
             id: "mo-phong-3d",
             title: "Mô phỏng 3D",
             icon: "🧊",
-            desc: "Các mô hình mô phỏng 3D thiết bị, SCADA/DCS và quy trình vận hành.",
+            desc: "Các mô hình mô phỏng 3D thiết bị, SCADA/DCS và quy trình.",
             path: "may/mo-phong-3d/",
             files: []
           },
@@ -479,7 +685,7 @@
             id: "tai-lieu-an-toan",
             title: "Tài liệu an toàn",
             icon: "🦺",
-            desc: "Quy trình, quy định an toàn lao động và xử lý tình huống khẩn cấp.",
+            desc: "Quy định an toàn lao động và xử lý tình huống khẩn cấp.",
             path: "may/tai-lieu-an-toan/",
             files: []
           }
@@ -515,7 +721,7 @@
             id: "ban-ve-may",
             title: "Bản vẽ Máy",
             icon: "📄",
-            desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp, tuần hoàn và BOP.",
+            desc: "Bản vẽ P&ID Tuabin, nước ngưng, nước cấp và BOP.",
             path: "ban-ve/may/",
             files: []
           },
@@ -548,10 +754,21 @@
       return total;
     }
 
+    function getGlobalStats() {
+      let subFolders = 0;
+      let totalFiles = 0;
+      REPO_DATA.forEach(p => {
+        subFolders += (p.children || []).length;
+        totalFiles += countFilesInNode(p);
+      });
+      return { mainFolders: REPO_DATA.length, subFolders, totalFiles };
+    }
+
     function goHome() {
       currentParent = null;
       currentChild = null;
       document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
       render();
     }
 
@@ -559,6 +776,7 @@
       currentParent = REPO_DATA.find(item => item.id === id) || null;
       currentChild = null;
       document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
       render();
     }
 
@@ -566,6 +784,7 @@
       currentParent = REPO_DATA.find(item => item.id === parentId) || null;
       currentChild = currentParent ? (currentParent.children.find(c => c.id === childId) || null) : null;
       document.getElementById("searchInput").value = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
       render();
     }
 
@@ -587,10 +806,9 @@
 
       let crumbs = `<button class="btn-nav" onclick="goBack()">← Quay lại</button>`;
       crumbs += `<button class="btn-nav" onclick="goHome()">🏠 Trang chủ</button>`;
-      crumbs += `<div class="breadcrumb">`;
-      crumbs += `<span>/</span>`;
+      crumbs += `<div class="breadcrumb"><span>/</span>`;
       if (currentChild) {
-        crumbs += `<span style="cursor:pointer;color:var(--accent)" onclick="openParent('${currentParent.id}')">${currentParent.title}</span>`;
+        crumbs += `<span class="crumb-link" onclick="openParent('${currentParent.id}')">${currentParent.title}</span>`;
         crumbs += `<span>/</span><span class="active">${currentChild.title}</span>`;
       } else {
         crumbs += `<span class="active">${currentParent.title}</span>`;
@@ -604,8 +822,19 @@
       const container = document.getElementById("content");
 
       if (!currentParent) {
-        let html = `<div class="section-title">Danh mục thư mục chính (${REPO_DATA.length})</div>`;
-        html += `<div class="grid">`;
+        const stats = getGlobalStats();
+        let html = `
+          <div class="stats-bar">
+            <div class="stat-pill"><span>Mục chính</span><strong>${stats.mainFolders}</strong></div>
+            <div class="stat-pill"><span>Thư mục con</span><strong>${stats.subFolders}</strong></div>
+            <div class="stat-pill"><span>Tổng tài liệu</span><strong>${stats.totalFiles}</strong></div>
+            <div class="stat-pill"><span>Trạng thái</span><strong style="color:#059669;font-size:14px;">● Sẵn sàng</strong></div>
+          </div>
+          <div class="section-header">
+            <div class="section-title">Danh mục chính (${REPO_DATA.length})</div>
+          </div>
+          <div class="grid">
+        `;
         REPO_DATA.forEach(folder => {
           const subCount = folder.children ? folder.children.length : 0;
           const fileCount = countFilesInNode(folder);
@@ -621,8 +850,8 @@
               <h2>${folder.title}</h2>
               <p>${folder.desc}</p>
               <div class="card-meta">
-                <span>📁 ${folder.path}</span>
-                <span>${fileCount} tài liệu →</span>
+                <span class="card-path">${folder.path}</span>
+                <span class="card-arrow">Mở →</span>
               </div>
             </div>
           `;
@@ -634,8 +863,12 @@
 
       if (currentParent && !currentChild) {
         if (currentParent.children && currentParent.children.length > 0) {
-          let html = `<div class="section-title">${currentParent.icon} Thư mục ${currentParent.title} (${currentParent.children.length} mục con)</div>`;
-          html += `<div class="grid">`;
+          let html = `
+            <div class="section-header">
+              <div class="section-title">${currentParent.icon} ${currentParent.title} (${currentParent.children.length} mục con)</div>
+            </div>
+            <div class="grid">
+          `;
           currentParent.children.forEach(sub => {
             const fCount = (sub.files || []).length;
             html += `
@@ -649,8 +882,8 @@
                 <h2>${sub.title}</h2>
                 <p>${sub.desc}</p>
                 <div class="card-meta">
-                  <span>📁 ${sub.path}</span>
-                  <span>Mở →</span>
+                  <span class="card-path">${sub.path}</span>
+                  <span class="card-arrow">Mở →</span>
                 </div>
               </div>
             `;
@@ -662,7 +895,7 @@
             <div class="empty-state">
               <div class="big-icon">${currentParent.icon}</div>
               <h3>Thư mục "${currentParent.title}" hiện chưa có tài liệu</h3>
-              <p>Bạn có thể tải file lên đường dẫn <code>${currentParent.path}</code> trên GitHub rồi khai báo vào file <code>index.html</code> sau.</p>
+              <p>Khi có tài liệu, bạn tải lên <code>${currentParent.path}</code> trên GitHub và khai báo vào <code>index.html</code>.</p>
             </div>
           `;
         }
@@ -671,13 +904,17 @@
 
       if (currentChild) {
         const files = currentChild.files || [];
-        let html = `<div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title}</div>`;
+        let html = `
+          <div class="section-header">
+            <div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title}</div>
+          </div>
+        `;
         if (files.length === 0) {
           html += `
             <div class="empty-state">
               <div class="big-icon">📂</div>
               <h3>Chưa có tài liệu trong "${currentChild.title}"</h3>
-              <p>Khi có file, hãy tải lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm đường dẫn vào mảng <code>files</code> trong <code>index.html</code>.</p>
+              <p>Hãy tải file lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm vào mảng <code>files</code> trong <code>index.html</code>.</p>
             </div>
           `;
         } else {
@@ -687,12 +924,12 @@
               <a class="file-item" href="${f.path}" target="_blank" rel="noopener">
                 <div class="file-info">
                   <div class="file-icon">${getFileIcon(f.type)}</div>
-                  <div>
+                  <div style="min-width:0">
                     <div class="file-name">${f.name}</div>
                     <div class="file-path">${f.path}</div>
                   </div>
                 </div>
-                <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở →</span>
+                <span class="card-arrow">Mở →</span>
               </a>
             `;
           });
@@ -728,10 +965,10 @@
         });
       });
 
-      document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả cho "${query}" (${results.length})</span></div>`;
+      document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả "${query}" (${results.length})</span></div>`;
 
       if (results.length === 0) {
-        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả phù hợp</h3><p>Hãy thử từ khóa khác như: Lò, Máy, Điện, Tuần hoàn, Mô phỏng 3D, Thi trắc nghiệm, Bản vẽ...</p></div>`;
+        container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, Điện, Tuần hoàn, 3D, Thi trắc nghiệm, Bản vẽ...</p></div>`;
         return;
       }
 
@@ -742,24 +979,24 @@
             <a class="file-item" href="${r.href}" target="_blank" rel="noopener">
               <div class="file-info">
                 <div class="file-icon">${r.icon}</div>
-                <div>
+                <div style="min-width:0">
                   <div class="file-name">${r.label}</div>
                   <div class="file-path">${r.sub}</div>
                 </div>
               </div>
-              <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở →</span>
+              <span class="card-arrow">Mở →</span>
             </a>`;
         } else {
           html += `
             <div class="file-item" style="cursor:pointer" data-idx="${idx}">
               <div class="file-info">
                 <div class="file-icon">${r.icon}</div>
-                <div>
+                <div style="min-width:0">
                   <div class="file-name">${r.label}</div>
                   <div class="file-path">${r.sub}</div>
                 </div>
               </div>
-              <span style="color:var(--accent);font-weight:600;font-size:13px;">Mở thư mục →</span>
+              <span class="card-arrow">Mở →</span>
             </div>`;
         }
       });
