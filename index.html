@@ -255,11 +255,6 @@
     }
     .btn-hero:active { transform: scale(0.97); }
     .btn-hero-light { background: #ffffff; color: #0b2545; }
-    .btn-hero-ghost {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
 
     /* LAYOUT 2 CỘT TRANG CHỦ */
     .home-layout {
@@ -566,11 +561,8 @@
 
   <script>
     const SIM_3D_URL = "https://tutienmd.github.io/m-_ph-ng_3D/";
-    const SIM_3D_REPO = "https://github.com/tutienmd/m-_ph-ng_3D";
-    // Đường dẫn gốc chứa các file bài học Máy trưởng & Máy phó
     const BASE_DOC_URL = "https://tutienmd.github.io/onluyenbac3may/";
 
-    // Tạo tự động 23 câu hỏi Máy phó (cau1.html .. cau23.html)
     const MAY_PHO_FILES = [
       { name: "Tổng hợp toàn bộ đáp án chuyên môn Máy phó", path: BASE_DOC_URL + "tonghopmp.html", type: "pin" },
       ...Array.from({ length: 23 }, (_, i) => ({
@@ -648,8 +640,7 @@
             path: "may/mo-phong-3d/",
             is3DViewer: true,
             files: [
-              { name: "Hệ thống Mô phỏng 3D (Mở toàn màn hình / tab mới)", path: SIM_3D_URL, type: "html" },
-              { name: "Kho mã nguồn 3D trên GitHub (tutienmd/m-_ph-ng_3D)", path: SIM_3D_REPO, type: "link" }
+              { name: "Hệ thống Mô phỏng 3D (Mở toàn màn hình / tab mới)", path: SIM_3D_URL, type: "html" }
             ]
           },
           { id: "thi-trac-nghiem", title: "Thi trắc nghiệm", icon: "📝", desc: "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn luyện phần Máy.", path: "may/thi-trac-nghiem/", files: [] },
@@ -687,7 +678,6 @@
     function getFileIcon(type) {
       if (type === "pdf") return "📕";
       if (type === "img") return "🖼️";
-      if (type === "link") return "🔗";
       if (type === "pin") return "📌";
       if (type === "incident") return "🏭";
       return "📄";
@@ -782,7 +772,6 @@
       renderNavBar();
       const container = document.getElementById("content");
 
-      // 1. TRANG CHỦ
       if (!currentParent) {
         let cardsHtml = `<div class="grid">`;
         REPO_DATA.forEach(folder => {
@@ -813,11 +802,10 @@
             <div class="hero-3d-info">
               <span class="hero-3d-badge">🧊 MÔ PHỎNG 3D TRỰC TUYẾN</span>
               <h2>Chạy Mô phỏng 3D thiết bị ngay trên trình duyệt</h2>
-              <p>Tích hợp trực tiếp kho <strong>tutienmd/m-_ph-ng_3D</strong> và đầy đủ <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
+              <p>Tích hợp trực tiếp mô hình 3D tương tác và đầy đủ <strong>45 tài liệu Máy trưởng / Máy phó</strong>.</p>
             </div>
             <div class="hero-3d-actions">
               <button class="btn-hero btn-hero-light" onclick="openChild('may','mo-phong-3d')">▶ Chạy 3D ngay</button>
-              <a class="btn-hero btn-hero-ghost" href="${SIM_3D_REPO}" target="_blank" rel="noopener">📂 GitHub 3D</a>
             </div>
           </div>
 
@@ -832,7 +820,6 @@
         return;
       }
 
-      // 2. MỞ FOLDER LỚN
       if (currentParent && !currentChild) {
         if (currentParent.children && currentParent.children.length > 0) {
           let html = `<div class="section-title">${currentParent.icon} ${currentParent.title} (${currentParent.children.length} mục con)</div><div class="grid">`;
@@ -862,14 +849,13 @@
             <div class="empty-state">
               <div class="big-icon">${currentParent.icon}</div>
               <h3>Thư mục "${currentParent.title}" hiện chưa có tài liệu</h3>
-              <p>Khi có tài liệu, bạn tải lên <code>${currentParent.path}</code> trên GitHub và khai báo vào <code>index.html</code>.</p>
+              <p>Khi có tài liệu, bạn tải lên <code>${currentParent.path}</code> và khai báo vào <code>index.html</code>.</p>
             </div>
           `;
         }
         return;
       }
 
-      // 3. MỞ FOLDER CON
       if (currentChild) {
         let html = `<div class="section-title">${currentChild.icon} ${currentParent.title} &rsaquo; ${currentChild.title} (${(currentChild.files || []).length} mục)</div>`;
 
@@ -877,10 +863,9 @@
           html += `
             <div class="viewer-3d-wrap">
               <div class="viewer-3d-bar">
-                <span>🧊 <strong>Đang chạy trực tiếp:</strong> tutienmd.github.io/m-_ph-ng_3D/</span>
+                <span>🧊 <strong>Đang chạy trực tiếp:</strong> Mô phỏng 3D thiết bị</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <a class="btn-nav btn-primary" style="text-decoration:none;height:32px;font-size:12.5px" href="${SIM_3D_URL}" target="_blank" rel="noopener">⤢ Toàn màn hình</a>
-                  <a class="btn-nav" style="text-decoration:none;height:32px;font-size:12.5px" href="${SIM_3D_REPO}" target="_blank" rel="noopener">Mã nguồn GitHub</a>
                 </div>
               </div>
               <iframe class="viewer-3d-frame" src="${SIM_3D_URL}" title="Mô phỏng 3D Nhiệt điện Mông Dương 1" allowfullscreen></iframe>
@@ -894,7 +879,7 @@
             <div class="empty-state">
               <div class="big-icon">📂</div>
               <h3>Chưa có tài liệu trong "${currentChild.title}"</h3>
-              <p>Hãy tải file lên thư mục <code>${currentChild.path}</code> trên GitHub và thêm vào mảng <code>files</code> trong <code>index.html</code>.</p>
+              <p>Hãy tải file lên thư mục <code>${currentChild.path}</code> và thêm vào mảng <code>files</code> trong <code>index.html</code>.</p>
             </div>
           `;
         } else {
