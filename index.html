@@ -29,6 +29,13 @@
       --radius: 16px;
       --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
       --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.09);
+
+      /* Biến màu Tu Tiên */
+      --tx-gold: #f5d076;
+      --tx-gold-dark: #b68a35;
+      --tx-teal: #11343a;
+      --tx-teal-border: #3d7d82;
+      --tx-cyan: #5ce1e6;
     }
 
     * {
@@ -52,6 +59,453 @@
       line-height: 1.5;
     }
 
+    /* =====================================================================
+       GIAO DIỆN ĐĂNG NHẬP TU TIÊN (OVERLAY)
+       ===================================================================== */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(28, 78, 86, 0.72) 0%, rgba(7, 20, 26, 0.96) 75%),
+        linear-gradient(180deg, #0d1f26 0%, #1b3d42 40%, #091318 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #login-overlay.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Hiệu ứng rung lắc màn hình khi bị sét đánh */
+    #login-overlay.shake {
+      animation: screenShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-4px, 2px, 0); }
+      20%, 80% { transform: translate3d(6px, -3px, 0); }
+      30%, 50%, 70% { transform: translate3d(-8px, 4px, 0); }
+      40%, 60% { transform: translate3d(8px, -2px, 0); }
+    }
+
+    /* Nền mây & sấm sét */
+    .tx-sky-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .tx-sky-flash.active {
+      animation: lightningFlash 0.6s ease-out;
+    }
+    @keyframes lightningFlash {
+      0% { opacity: 0.95; }
+      15% { opacity: 0.1; }
+      25% { opacity: 0.85; }
+      45% { opacity: 0.15; }
+      100% { opacity: 0; }
+    }
+
+    /* Màn sáng vàng khi Thăng Thiên */
+    .tx-ascend-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #fff8d6 0%, #f5d076 45%, rgba(255,255,255,0) 80%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.8s ease;
+    }
+    .tx-ascend-flash.active {
+      opacity: 0.95;
+    }
+
+    .tx-wrapper {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header Tên Nhân Vật phía trên */
+    .tx-top-header {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 15;
+      width: 90%;
+      max-width: 500px;
+    }
+    .tx-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fef3c7;
+      text-shadow: 0 0 14px rgba(245, 208, 118, 0.8), 0 2px 4px #000;
+      text-transform: uppercase;
+    }
+    .tx-title-sub {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: var(--tx-cyan);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .tx-realm-bar {
+      margin: 10px auto 0;
+      background: rgba(9, 25, 30, 0.85);
+      border: 1.5px solid var(--tx-gold);
+      border-radius: 999px;
+      padding: 4px 12px;
+      box-shadow: 0 0 15px rgba(245, 208, 118, 0.3);
+    }
+    .tx-realm-text {
+      font-size: 11px;
+      color: var(--tx-gold);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+    .tx-progress-track {
+      width: 100%;
+      height: 7px;
+      background: #0d2228;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .tx-progress-fill {
+      width: 98.5%;
+      height: 100%;
+      background: linear-gradient(90deg, #b68a35, #f5d076, #fff7d6);
+      box-shadow: 0 0 8px #f5d076;
+      transition: width 0.6s ease, background 0.3s;
+    }
+    .tx-progress-fill.burned {
+      width: 12%;
+      background: linear-gradient(90deg, #4b5563, #111827);
+      box-shadow: none;
+    }
+
+    /* Hai bảng thông tin Thuộc Tính & Công Pháp */
+    .tx-panel {
+      background: linear-gradient(180deg, rgba(13, 39, 44, 0.88) 0%, rgba(7, 22, 26, 0.92) 100%);
+      border: 1.5px solid var(--tx-gold-dark);
+      border-radius: 12px;
+      padding: 16px;
+      color: #e2f1f2;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 18px rgba(92, 225, 230, 0.08);
+      position: relative;
+      backdrop-filter: blur(6px);
+    }
+    .tx-panel::before, .tx-panel::after {
+      content: "";
+      position: absolute;
+      width: 10px; height: 10px;
+      border: 2px solid var(--tx-gold);
+    }
+    .tx-panel::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .tx-panel::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    .tx-panel-title {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--tx-gold);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 208, 118, 0.35);
+      text-transform: uppercase;
+    }
+    .tx-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .tx-stat-row span:first-child { color: #9ec5c9; }
+    .tx-stat-row span:last-child { color: #fff; font-weight: 700; }
+
+    .tx-skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(245, 208, 118, 0.22);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .tx-skill-icon {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #27585e, #0e2428);
+      border: 1px solid var(--tx-gold-dark);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .tx-skill-name { font-size: 12px; font-weight: 700; color: #fef3c7; line-height: 1.25; }
+    .tx-skill-sub { font-size: 10.5px; color: #7eb8bd; }
+
+    /* Khu vực trung tâm: Nhân vật + Trận pháp + Form Đăng nhập */
+    .tx-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 75px;
+      position: relative;
+    }
+
+    .tx-stage {
+      position: relative;
+      width: 260px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hào quang vàng phía sau (Chỉ bật rực rỡ khi nhập đúng) */
+    .tx-halo {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 170, 0.95) 0%, rgba(245, 208, 118, 0.55) 35%, rgba(92, 225, 230, 0.25) 60%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tx-halo.active {
+      opacity: 1;
+      transform: scale(1.75);
+      animation: haloPulse 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes haloPulse {
+      from { filter: brightness(1) drop-shadow(0 0 20px #f5d076); }
+      to { filter: brightness(1.35) drop-shadow(0 0 55px #fde047); }
+    }
+
+    .tx-halo-ring {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px dashed rgba(245, 208, 118, 0.9);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .tx-halo-ring.active {
+      opacity: 1;
+      animation: spinSlow 4s linear infinite;
+    }
+
+    /* Trận pháp bát quái dưới chân */
+    .tx-array {
+      position: absolute;
+      bottom: 6px;
+      width: 220px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--tx-cyan);
+      box-shadow: 0 0 22px rgba(92, 225, 230, 0.55), inset 0 0 18px rgba(92, 225, 230, 0.4);
+      background: radial-gradient(ellipse at center, rgba(92, 225, 230, 0.25) 0%, transparent 70%);
+      transform: rotateX(55deg);
+      z-index: 2;
+      animation: arrayGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes arrayGlow {
+      from { box-shadow: 0 0 14px rgba(92, 225, 230, 0.4), inset 0 0 12px rgba(92, 225, 230, 0.25); }
+      to { box-shadow: 0 0 30px rgba(92, 225, 230, 0.8), inset 0 0 22px rgba(92, 225, 230, 0.5); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Nhân vật SVG Tu Tiên */
+    .tx-character-wrap {
+      position: relative;
+      z-index: 5;
+      transition: filter 0.2s ease, transform 0.3s ease;
+      animation: floatMeditation 3.4s ease-in-out infinite;
+    }
+    @keyframes floatMeditation {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Trạng thái cháy đen thui khi bị sét đánh */
+    .tx-character-wrap.charred {
+      filter: brightness(0.18) contrast(1.8) grayscale(0.85) drop-shadow(0 0 12px rgba(0,0,0,0.9));
+      animation: electrocuted 0.12s linear infinite;
+    }
+    @keyframes electrocuted {
+      0% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -2px); }
+      100% { transform: translate(-1px, -1px); }
+    }
+
+    /* Trạng thái Thăng Thiên bay lên trời */
+    .tx-character-wrap.ascend {
+      filter: brightness(1.35) drop-shadow(0 0 25px #fde047) drop-shadow(0 0 50px #f5d076);
+      animation: ascendUp 1.6s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+    }
+    @keyframes ascendUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      30% { transform: translateY(-20px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(-480px) scale(0.75); opacity: 0; }
+    }
+
+    /* Khói đen bốc lên khi bị sét đánh */
+    .tx-smoke {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .tx-smoke.active {
+      animation: smokeRise 1.6s ease-out infinite;
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.6); }
+      30% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(-50%, -65px) scale(1.6); }
+    }
+
+    /* Tia sét SVG đánh từ trên trời xuống */
+    .tx-lightning-bolt {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 360px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tx-lightning-bolt.active {
+      animation: boltStrike 0.55s ease-out;
+    }
+    @keyframes boltStrike {
+      0%, 20%, 40% { opacity: 1; filter: drop-shadow(0 0 18px #fff) drop-shadow(0 0 35px #38bdf8); }
+      10%, 30%, 100% { opacity: 0; }
+    }
+
+    /* Hộp nhập mật khẩu đăng nhập */
+    .tx-login-box {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(9, 27, 32, 0.92);
+      border: 1.5px solid var(--tx-gold);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(245, 208, 118, 0.2);
+      text-align: center;
+      margin-top: 8px;
+      z-index: 12;
+    }
+    .tx-login-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tx-gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tx-input-group {
+      display: flex;
+      gap: 8px;
+    }
+    .tx-input {
+      flex: 1;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--tx-teal-border);
+      background: #061418;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .tx-input:focus {
+      border-color: var(--tx-gold);
+      box-shadow: 0 0 10px rgba(245, 208, 118, 0.4);
+    }
+    .tx-btn-submit {
+      height: 42px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f5d076 0%, #c8963e 100%);
+      color: #1f1404;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(245, 208, 118, 0.45);
+      transition: transform 0.15s, filter 0.15s;
+      white-space: nowrap;
+    }
+    .tx-btn-submit:hover { filter: brightness(1.1); }
+    .tx-btn-submit:active { transform: scale(0.96); }
+
+    .tx-status-msg {
+      min-height: 22px;
+      margin-top: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9ec5c9;
+    }
+    .tx-status-msg.error { color: #f87171; text-shadow: 0 0 8px rgba(248, 113, 113, 0.5); }
+    .tx-status-msg.success { color: #fde047; text-shadow: 0 0 10px rgba(253, 224, 71, 0.7); }
+
+    .tx-hint {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 900px) {
+      .tx-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+      .tx-panel { display: none; }
+      .tx-center { margin-top: 90px; }
+    }
+
+    /* =====================================================================
+       CSS GỐC CỦA REPO NHIỆT ĐIỆN MÔNG DƯƠNG 1
+       ===================================================================== */
     header {
       background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
       color: #ffffff;
@@ -536,6 +990,139 @@
 </head>
 <body>
 
+  <!-- ================= GIAO DIỆN ĐĂNG NHẬP TU TIÊN ================= -->
+  <div id="login-overlay">
+    <div class="tx-sky-flash" id="skyFlash"></div>
+    <div class="tx-ascend-flash" id="ascendFlash"></div>
+
+    <div class="tx-top-header">
+      <div class="tx-name">MỘ DẬT PHONG</div>
+      <div class="tx-title-sub">CỬU THIÊN CHÂN NHÂN • MÔNG DƯƠNG 1</div>
+      <div class="tx-realm-bar">
+        <div class="tx-realm-text" id="realmText">CẢNH GIỚI: NGUYÊN ANH KỲ - TẦNG 9</div>
+        <div class="tx-progress-track">
+          <div class="tx-progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tx-wrapper">
+      <!-- Bảng trái: Thuộc tính -->
+      <div class="tx-panel">
+        <div class="tx-panel-title">Thuộc Tính</div>
+        <div class="tx-stat-row"><span>Chiến Lực</span><span>9,842,500</span></div>
+        <div class="tx-stat-row"><span>Linh Căn</span><span>Thiên Lôi Linh Căn</span></div>
+        <div class="tx-stat-row"><span>Tu Vi</span><span>1,284,500 / 1,300,000</span></div>
+        <div class="tx-stat-row"><span>Thọ Nguyên</span><span>542 / 2500 Năm</span></div>
+        <div class="tx-stat-row"><span>Linh Lực</span><span>98,200</span></div>
+        <div class="tx-stat-row"><span>Thần Thức</span><span>74,500</span></div>
+        <div class="tx-stat-row"><span>Căn Cốt</span><span>Cực Phẩm</span></div>
+        <div class="tx-stat-row"><span>Ngộ Tính</span><span>Tiên Thiên</span></div>
+      </div>
+
+      <!-- Trung tâm: Nhân vật + Độ kiếp / Thăng thiên + Mật khẩu -->
+      <div class="tx-center">
+        <div class="tx-stage">
+          <!-- Tia sét đánh xuống -->
+          <svg class="tx-lightning-bolt" id="lightningBolt" viewBox="0 0 120 320" fill="none">
+            <path d="M68 0 L38 95 L66 105 L28 210 L62 215 L45 315 L92 185 L58 178 L98 78 L66 72 Z" fill="#e0f2fe" stroke="#ffffff" stroke-width="3"/>
+          </svg>
+
+          <!-- Hào quang vàng kim khi nhập đúng -->
+          <div class="tx-halo" id="haloBg"></div>
+          <div class="tx-halo-ring" id="haloRing"></div>
+
+          <!-- Khói đen khi bị sét đánh -->
+          <div class="tx-smoke" id="smoke1">💨</div>
+
+          <!-- Trận pháp bát quái -->
+          <div class="tx-array"></div>
+
+          <!-- Nhân vật tu tiên SVG -->
+          <div class="tx-character-wrap" id="txCharacter">
+            <svg width="175" height="190" viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tóc dài bay phía sau -->
+              <path d="M72 68 C45 95, 38 145, 58 175 C70 155, 76 115, 80 80 Z" fill="#2c1e16"/>
+              <path d="M128 68 C155 95, 162 145, 142 175 C130 155, 124 115, 120 80 Z" fill="#2c1e16"/>
+              <!-- Búi tóc & Kim quan -->
+              <ellipse cx="100" cy="40" rx="14" ry="12" fill="#2c1e16"/>
+              <rect x="92" y="25" width="16" height="12" rx="3" fill="#d4af37" stroke="#fef3c7" stroke-width="1"/>
+              <!-- Khuôn mặt -->
+              <path d="M80 62 C80 46, 120 46, 120 62 C120 82, 108 92, 100 92 C92 92, 80 82, 80 62 Z" fill="#f5d7c4"/>
+              <!-- Mắt nhắm tọa thiền -->
+              <path d="M87 68 Q92 71 96 68" stroke="#3b271c" stroke-width="2" stroke-linecap="round"/>
+              <path d="M104 68 Q108 71 113 68" stroke="#3b271c" stroke-width="2" stroke-linecap="round"/>
+              <!-- Áo choàng trắng ngọc -->
+              <path d="M100 92 L52 122 L38 172 L78 165 L100 178 L122 165 L162 172 L148 122 Z" fill="#f0f7f8" stroke="#5ca4a9" stroke-width="2"/>
+              <!-- Cổ áo xanh ngọc + viền vàng -->
+              <path d="M88 92 L100 128 L112 92" stroke="#1e6f78" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M88 92 L100 128 L112 92" stroke="#f5d076" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Chân xếp bằng -->
+              <ellipse cx="100" cy="168" rx="48" ry="18" fill="#dbeeef" stroke="#4a8c91" stroke-width="2"/>
+              <!-- Tay thủ ấn tụ khí -->
+              <circle cx="100" cy="136" r="14" fill="url(#orbGrad)"/>
+              <circle cx="100" cy="136" r="22" stroke="#f5d076" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+              <defs>
+                <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="50%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Khung nhập mật khẩu -->
+        <div class="tx-login-box">
+          <label class="tx-login-label" for="txPassword">⚡ Nhập Khẩu Quyết Đột Phá</label>
+          <form onsubmit="handleTxLogin(event)">
+            <div class="tx-input-group">
+              <input type="password" id="txPassword" class="tx-input" placeholder="Nhập mật khẩu..." autocomplete="off" />
+              <button type="submit" class="tx-btn-submit">Đột Phá</button>
+            </div>
+          </form>
+          <div class="tx-status-msg" id="txStatusMsg">Đang tọa thiền tích tụ linh lực...</div>
+          <div class="tx-hint">(Khẩu quyết mặc định: <strong>md1</strong>)</div>
+        </div>
+      </div>
+
+      <!-- Bảng phải: Công pháp & Pháp bảo -->
+      <div class="tx-panel">
+        <div class="tx-panel-title">Công Pháp &amp; Pháp Bảo</div>
+        <div class="tx-skill-item">
+          <div class="tx-skill-icon">📜</div>
+          <div>
+            <div class="tx-skill-name">Thái Thượng Quy Nguyên Quyết</div>
+            <div class="tx-skill-sub">Lv 32 ★</div>
+          </div>
+        </div>
+        <div class="tx-skill-item">
+          <div class="tx-skill-icon">🌀</div>
+          <div>
+            <div class="tx-skill-name">Cửu Chuyển Thần Thông</div>
+            <div class="tx-skill-sub">Lv 32 ★</div>
+          </div>
+        </div>
+        <div class="tx-skill-item">
+          <div class="tx-skill-icon">⚔️</div>
+          <div>
+            <div class="tx-skill-name">Vạn Kiếm Quy Tông</div>
+            <div class="tx-skill-sub">Lv 30 ★</div>
+          </div>
+        </div>
+        <div class="tx-skill-item">
+          <div class="tx-skill-icon">🗡️</div>
+          <div>
+            <div class="tx-skill-name">Trấn Thiên Tiên Kiếm</div>
+            <div class="tx-skill-sub">Pháp Bảo • Cấp S</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ================= KẾT THÚC GIAO DIỆN ĐĂNG NHẬP ================= -->
+
   <header>
     <div class="header-inner">
       <div class="brand" onclick="goHome()">
@@ -562,6 +1149,75 @@
   </footer>
 
   <script>
+    /* =====================================================================
+       LOGIC ĐĂNG NHẬP TU TIÊN (SÉT ĐÁNH & THĂNG THIÊN)
+       ===================================================================== */
+    const VALID_PASSWORDS = ["md1", "123456", "tutien"]; // Đổi mật khẩu tại đây
+
+    function handleTxLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById("txPassword");
+      const val = input.value.trim().toLowerCase();
+      const overlay = document.getElementById("login-overlay");
+      const skyFlash = document.getElementById("skyFlash");
+      const ascendFlash = document.getElementById("ascendFlash");
+      const bolt = document.getElementById("lightningBolt");
+      const charWrap = document.getElementById("txCharacter");
+      const haloBg = document.getElementById("haloBg");
+      const haloRing = document.getElementById("haloRing");
+      const smoke = document.getElementById("smoke1");
+      const msg = document.getElementById("txStatusMsg");
+      const realmText = document.getElementById("realmText");
+      const progressFill = document.getElementById("progressFill");
+
+      // Reset animation cũ
+      overlay.classList.remove("shake");
+      skyFlash.classList.remove("active");
+      bolt.classList.remove("active");
+      void overlay.offsetWidth; // trigger reflow
+
+      if (VALID_PASSWORDS.includes(val)) {
+        // === NHẬP ĐÚNG: HÀO QUANG + THĂNG THIÊN ===
+        charWrap.classList.remove("charred");
+        smoke.classList.remove("active");
+        progressFill.classList.remove("burned");
+        progressFill.style.width = "100%";
+
+        realmText.textContent = "ĐỘT PHÁ THÀNH CÔNG • PHI THĂNG TIÊN GIỚI!";
+        msg.className = "tx-status-msg success";
+        msg.textContent = "✨ Hào quang vạn trượng! Đang phi thăng vào Thư viện MD1...";
+
+        haloBg.classList.add("active");
+        haloRing.classList.add("active");
+        charWrap.classList.add("ascend");
+
+        setTimeout(() => {
+          ascendFlash.classList.add("active");
+        }, 700);
+
+        setTimeout(() => {
+          overlay.classList.add("unlocked");
+        }, 1500);
+      } else {
+        // === NHẬP SAI: SÉT ĐÁNH ĐEN THUI ===
+        overlay.classList.add("shake");
+        skyFlash.classList.add("active");
+        bolt.classList.add("active");
+        charWrap.classList.add("charred");
+        smoke.classList.add("active");
+        progressFill.classList.add("burned");
+
+        realmText.textContent = "ĐỘ KIẾP THẤT BẠI • BỊ THIÊN LÔI ĐÁNH TRÚNG!";
+        msg.className = "tx-status-msg error";
+        msg.textContent = "⚡ Sai khẩu quyết! Đã bị sét đánh đen thui!";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    /* =====================================================================
+       LOGIC REPO GỐC CỦA BẠN
+       ===================================================================== */
     const SIM_3D_URL = "https://tutienmd.github.io/m-_ph-ng_3D/";
     const BASE_DOC_URL = "https://tutienmd.github.io/onluyenbac3may/";
     const BASE_PID_URL = "https://tutienmd.github.io/ban-ve/";
