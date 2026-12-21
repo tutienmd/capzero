@@ -31,7 +31,6 @@
       --shadow-md: 0 10px 26px rgba(11, 37, 69, 0.09);
 
       --tx-gold: #f6d379;
-      --tx-gold-dark: #a67c2e;
       --tx-cyan: #5ce1e6;
     }
 
@@ -57,13 +56,13 @@
     }
 
     /* =====================================================================
-       GIAO DIỆN ĐĂNG NHẬP TU TIÊN - ĐỈNH THIÊN SƠN & CỬU LONG ĐỘ KIẾP
+       GIAO DIỆN ĐĂNG NHẬP TU TIÊN - ĐỈNH THIÊN SƠN & CỬU LONG CHÂN THỰC
        ===================================================================== */
     #login-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(180deg, #050d17 0%, #0d2233 38%, #163a45 72%, #07131a 100%);
+      background: linear-gradient(180deg, #040b14 0%, #0b1e2e 36%, #133540 68%, #061118 100%);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -88,7 +87,7 @@
       40%, 60% { transform: translate3d(9px, -3px, 0); }
     }
 
-    /* Canvas vẽ 9 con rồng + sét liên tục + mây */
+    /* Canvas vẽ mây mù + 9 con rồng Trung Hoa + tia sét Thiên Lôi */
     #txCanvas {
       position: absolute;
       inset: 0;
@@ -98,18 +97,17 @@
       pointer-events: none;
     }
 
-    /* Lớp dãy núi Thiên Sơn trùng điệp phía sau */
+    /* Dãy núi Thiên Sơn trùng điệp 4 lớp */
     .tx-mountains-bg {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 62vh;
+      height: 64vh;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Chớp sáng bầu trời khi sét đánh hoặc thăng thiên */
     .tx-flash {
       position: absolute;
       inset: 0;
@@ -117,26 +115,25 @@
       opacity: 0;
       z-index: 40;
       pointer-events: none;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.14s ease;
     }
     .tx-flash.gold {
-      background: radial-gradient(circle at 50% 55%, #ffffff 0%, #fde047 40%, #f59e0b 80%);
+      background: radial-gradient(circle at 50% 55%, #ffffff 0%, #fde047 38%, #f59e0b 78%);
     }
 
-    /* Tiêu đề phía trên */
     .tx-header {
       position: absolute;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
       z-index: 20;
       width: 92%;
-      max-width: 560px;
+      max-width: 600px;
       pointer-events: none;
     }
     .tx-header h2 {
-      font-size: clamp(20px, 4vw, 28px);
+      font-size: clamp(19px, 4vw, 27px);
       font-weight: 900;
       letter-spacing: 3px;
       color: #fef3c7;
@@ -147,12 +144,11 @@
       font-size: 12px;
       letter-spacing: 2px;
       color: var(--tx-cyan);
-      text-shadow: 0 0 10px rgba(92, 225, 230, 0.65);
+      text-shadow: 0 0 10px rgba(92, 225, 230, 0.7);
       text-transform: uppercase;
       margin-top: 2px;
     }
 
-    /* Khu vực đỉnh Thiên Sơn & Nhân vật */
     .tx-scene {
       position: relative;
       z-index: 10;
@@ -161,22 +157,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 22px;
+      padding-bottom: 20px;
     }
 
     .tx-stage {
       position: relative;
-      width: 300px;
+      width: 320px;
       height: 270px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
 
-    /* Hào quang vàng kim sau lưng khi 9 rồng nhập thể */
+    /* Hào quang vàng kim sau lưng khi Cửu Long nhập thể */
     .tx-halo {
       position: absolute;
-      bottom: 45px;
+      bottom: 48px;
       left: 50%;
       transform: translateX(-50%) scale(0.35);
       width: 240px;
@@ -184,9 +180,9 @@
       border-radius: 50%;
       background: radial-gradient(circle,
         rgba(255, 255, 230, 1) 0%,
-        rgba(253, 224, 71, 0.85) 32%,
+        rgba(253, 224, 71, 0.85) 30%,
         rgba(245, 158, 11, 0.45) 58%,
-        rgba(92, 225, 230, 0.15) 75%,
+        rgba(92, 225, 230, 0.12) 75%,
         transparent 85%);
       opacity: 0;
       z-index: 3;
@@ -195,50 +191,48 @@
     }
     .tx-halo.active {
       opacity: 1;
-      transform: translateX(-50%) scale(1.85);
-      animation: haloPulse 0.9s ease-in-out infinite alternate;
+      transform: translateX(-50%) scale(1.9);
+      animation: haloPulse 0.85s ease-in-out infinite alternate;
     }
     @keyframes haloPulse {
       from { filter: brightness(1) drop-shadow(0 0 25px #fde047); }
-      to { filter: brightness(1.35) drop-shadow(0 0 65px #f59e0b); }
+      to { filter: brightness(1.38) drop-shadow(0 0 65px #f59e0b); }
     }
 
     .tx-halo-ring {
       position: absolute;
-      bottom: 55px;
+      bottom: 58px;
       left: 50%;
       transform: translateX(-50%);
-      width: 215px;
-      height: 215px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       border: 3px dashed rgba(253, 224, 71, 0.95);
-      box-shadow: 0 0 22px rgba(253, 224, 71, 0.7);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.75);
       opacity: 0;
       z-index: 4;
       pointer-events: none;
     }
     .tx-halo-ring.active {
       opacity: 1;
-      animation: spinRing 3.5s linear infinite;
+      animation: spinRing 3.2s linear infinite;
     }
     @keyframes spinRing {
       from { transform: translateX(-50%) rotate(0deg); }
       to { transform: translateX(-50%) rotate(360deg); }
     }
 
-    /* Đỉnh đá Thiên Sơn nơi nhân vật ngồi */
     .tx-peak-rock {
       position: absolute;
       bottom: -8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 310px;
-      height: 92px;
+      width: 320px;
+      height: 94px;
       z-index: 5;
       pointer-events: none;
     }
 
-    /* Nhân vật ngồi xếp bằng */
     .tx-character {
       position: relative;
       z-index: 6;
@@ -269,7 +263,6 @@
       100% { transform: translateY(-560px) scale(0.65); opacity: 0; }
     }
 
-    /* Khói đen khi bị sét đánh */
     .tx-smoke {
       position: absolute;
       bottom: 135px;
@@ -289,16 +282,15 @@
       100% { opacity: 0; transform: translate(-50%, -65px) scale(1.65); }
     }
 
-    /* Khung nhập mật khẩu gọn, sang trọng */
     .tx-login-card {
       width: 92%;
-      max-width: 360px;
-      background: rgba(6, 20, 28, 0.84);
+      max-width: 365px;
+      background: rgba(6, 20, 28, 0.86);
       border: 1.5px solid var(--tx-gold);
       border-radius: 14px;
-      padding: 15px 16px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 22px rgba(246, 211, 121, 0.18);
+      padding: 14px 16px;
+      backdrop-filter: blur(9px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.68), 0 0 22px rgba(246, 211, 121, 0.2);
       text-align: center;
       position: relative;
       z-index: 20;
@@ -312,47 +304,25 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-    .tx-input-row {
-      display: flex;
-      gap: 8px;
-    }
+    .tx-input-row { display: flex; gap: 8px; }
     .tx-input-row input {
-      flex: 1;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 9px;
-      border: 1px solid #356e78;
-      background: rgba(4, 13, 18, 0.9);
-      color: #ffffff;
-      font-size: 15px;
-      outline: none;
+      flex: 1; height: 42px; padding: 0 14px;
+      border-radius: 9px; border: 1px solid #356e78;
+      background: rgba(4, 13, 18, 0.92); color: #ffffff;
+      font-size: 15px; outline: none;
     }
     .tx-input-row input:focus {
       border-color: var(--tx-gold);
       box-shadow: 0 0 10px rgba(246, 211, 121, 0.45);
     }
     .tx-input-row button {
-      height: 42px;
-      padding: 0 18px;
-      border: none;
-      border-radius: 9px;
+      height: 42px; padding: 0 18px; border: none; border-radius: 9px;
       background: linear-gradient(135deg, #fde047 0%, #c8963e 100%);
-      color: #1f1404;
-      font-weight: 800;
-      font-size: 13.5px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 15px rgba(246, 211, 121, 0.4);
+      color: #1f1404; font-weight: 800; font-size: 13.5px; cursor: pointer;
+      white-space: nowrap; box-shadow: 0 0 15px rgba(246, 211, 121, 0.4);
     }
     .tx-input-row button:active { transform: scale(0.96); }
-
-    .tx-status {
-      min-height: 20px;
-      margin-top: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #9ec5c9;
-    }
+    .tx-status { min-height: 20px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #9ec5c9; }
     .tx-status.error { color: #f87171; }
     .tx-status.success { color: #fde047; }
     .tx-hint { font-size: 11px; color: rgba(255,255,255,0.48); margin-top: 3px; }
@@ -362,22 +332,11 @@
        ===================================================================== */
     header {
       background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5ca3 100%);
-      color: #ffffff;
-      padding: 16px;
+      color: #ffffff; padding: 16px;
       box-shadow: 0 4px 18px rgba(11, 37, 69, 0.18);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
     }
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
     .brand-icon {
       width: 44px; height: 44px; border-radius: 12px;
@@ -398,22 +357,13 @@
       transition: all 0.2s ease;
     }
     .search-box input::placeholder { color: rgba(255, 255, 255, 0.72); }
-    .search-box input:focus {
-      background: #ffffff; color: var(--text); border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
-    }
+    .search-box input:focus { background: #ffffff; color: var(--text); border-color: #ffffff; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
     .search-box input:focus::placeholder { color: var(--muted); }
     .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
 
     main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
     .nav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .btn-nav {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-size: 13.5px; font-weight: 600;
-      cursor: pointer; box-shadow: var(--shadow-sm); transition: all 0.15s ease;
-    }
+    .btn-nav { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm); transition: all 0.15s ease; }
     .btn-nav:hover, .btn-nav:active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
     .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn-primary:hover, .btn-primary:active { background: var(--primary-dark); color: #ffffff; }
@@ -421,31 +371,14 @@
     .breadcrumb .crumb-link { color: var(--primary); font-weight: 600; cursor: pointer; }
     .breadcrumb .active { color: var(--text); font-weight: 700; }
 
-    .hero-3d {
-      background: linear-gradient(125deg, #0b2545 0%, #0284c7 100%);
-      color: #ffffff; border-radius: 18px; padding: 20px 22px; margin-bottom: 20px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; flex-wrap: wrap; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
-    }
-    .hero-3d::after {
-      content: "3D"; position: absolute; right: 16px; bottom: -26px;
-      font-size: 120px; font-weight: 900; color: rgba(255, 255, 255, 0.08);
-      pointer-events: none; line-height: 1;
-    }
+    .hero-3d { background: linear-gradient(125deg, #0b2545 0%, #0284c7 100%); color: #ffffff; border-radius: 18px; padding: 20px 22px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+    .hero-3d::after { content: "3D"; position: absolute; right: 16px; bottom: -26px; font-size: 120px; font-weight: 900; color: rgba(255, 255, 255, 0.08); pointer-events: none; line-height: 1; }
     .hero-3d-info { max-width: 620px; position: relative; z-index: 1; }
-    .hero-3d-badge {
-      display: inline-block; background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px; border-radius: 999px; font-size: 11.5px;
-      font-weight: 700; margin-bottom: 8px; letter-spacing: 0.4px;
-    }
+    .hero-3d-badge { display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.4px; }
     .hero-3d h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .hero-3d p { font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
     .hero-3d-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-    .btn-hero {
-      padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
-      border: none; cursor: pointer; display: inline-flex; align-items: center;
-      gap: 7px; text-decoration: none; transition: transform 0.15s ease;
-    }
+    .btn-hero { padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; transition: transform 0.15s ease; }
     .btn-hero:active { transform: scale(0.97); }
     .btn-hero-light { background: #ffffff; color: #0b2545; }
 
@@ -463,12 +396,7 @@
 
     .section-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
-      display: flex; flex-direction: column; gap: 11px; position: relative;
-      overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer; display: flex; flex-direction: column; gap: 11px; position: relative; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--primary); }
     .card.theme-lo::before { background: linear-gradient(90deg, #ea580c, #fb923c); }
     .card.theme-may::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
@@ -529,35 +457,31 @@
 
   <!-- ================= GIAO DIỆN ĐĂNG NHẬP ĐỈNH THIÊN SƠN ================= -->
   <div id="login-overlay">
-    <!-- Dãy núi trùng điệp & cây cối phía sau -->
-    <svg class="tx-mountains-bg" viewBox="0 0 1440 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Dãy núi xa mờ trong sương -->
-      <path d="M0 320 L140 210 L260 280 L430 140 L600 260 L780 120 L950 250 L1140 130 L1320 240 L1440 190 L1440 520 L0 520 Z" fill="#132e3c" opacity="0.68"/>
-      <!-- Lớp sương mù giữa -->
-      <rect x="0" y="210" width="1440" height="140" fill="url(#mistGrad)"/>
-      <!-- Dãy núi trung cảnh -->
-      <path d="M0 380 L180 250 L320 340 L510 210 L690 330 L880 230 L1060 350 L1250 220 L1440 310 L1440 520 L0 520 Z" fill="#0d222c" opacity="0.88"/>
-      <!-- Rặng núi gần & cây thông trập trùng -->
-      <path d="M0 440 L120 360 L250 420 L400 350 L580 430 L740 380 L920 440 L1110 340 L1290 420 L1440 360 L1440 520 L0 520 Z" fill="#071319"/>
-      <!-- Rừng cây thông bên trái & phải -->
-      <g fill="#050e13">
-        <path d="M40 435 L58 375 L76 435 Z M52 405 L58 355 L64 405 Z"/>
-        <path d="M95 450 L118 370 L141 450 Z M108 415 L118 345 L128 415 Z"/>
-        <path d="M165 440 L182 390 L199 440 Z"/>
-        <path d="M1230 445 L1252 372 L1274 445 Z M1242 410 L1252 348 L1262 410 Z"/>
-        <path d="M1300 455 L1328 365 L1356 455 Z M1314 415 L1328 340 L1342 415 Z"/>
-        <path d="M1370 445 L1392 385 L1414 445 Z"/>
+    <!-- Dãy núi trùng điệp 4 lớp & rừng cây thông -->
+    <svg class="tx-mountains-bg" viewBox="0 0 1440 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 300 L150 185 L290 255 L460 115 L630 245 L820 100 L1010 230 L1210 118 L1360 220 L1440 175 L1440 540 L0 540 Z" fill="#132e3c" opacity="0.62"/>
+      <rect x="0" y="180" width="1440" height="160" fill="url(#mistGrad)"/>
+      <path d="M0 370 L180 235 L340 325 L540 195 L720 320 L920 215 L1100 340 L1280 210 L1440 295 L1440 540 L0 540 Z" fill="#0c202a" opacity="0.88"/>
+      <path d="M0 445 L130 355 L260 420 L420 345 L600 430 L760 378 L940 445 L1130 335 L1310 420 L1440 358 L1440 540 L0 540 Z" fill="#061218"/>
+      <!-- Cây thông cổ thụ hai bên sườn núi -->
+      <g fill="#040b0f">
+        <path d="M32 435 L54 360 L76 435 Z M44 395 L54 335 L64 395 Z"/>
+        <path d="M90 455 L118 355 L146 455 Z M105 405 L118 325 L131 405 Z"/>
+        <path d="M168 440 L188 380 L208 440 Z"/>
+        <path d="M1225 445 L1250 362 L1275 445 Z M1238 400 L1250 332 L1262 400 Z"/>
+        <path d="M1298 460 L1330 355 L1362 460 Z M1314 405 L1330 325 L1346 405 Z"/>
+        <path d="M1374 445 L1398 378 L1422 445 Z"/>
       </g>
       <defs>
         <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.14"/>
-          <stop offset="100%" stop-color="#0d222c" stop-opacity="0.4"/>
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#0c202a" stop-opacity="0.45"/>
         </linearGradient>
       </defs>
     </svg>
 
-    <!-- Canvas động: 9 con rồng bay lượn + tia sét liên tục -->
+    <!-- Canvas động: 9 con rồng Trung Hoa chân thực + tia sét liên tục -->
     <canvas id="txCanvas"></canvas>
 
     <!-- Chớp sáng màn hình -->
@@ -576,46 +500,32 @@
         <div class="tx-halo-ring" id="txHaloRing"></div>
         <div class="tx-smoke" id="txSmoke">💨</div>
 
-        <!-- Nhân vật SVG tu tiên xếp bằng chân thật -->
+        <!-- Nhân vật SVG tu tiên xếp bằng -->
         <div class="tx-character" id="txChar">
           <svg width="190" height="195" viewBox="0 0 220 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Dải lụa tiên khí bay phía sau -->
             <path d="M65 110 C25 85, 18 145, 42 182" stroke="#5ce1e6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
             <path d="M155 110 C195 85, 202 145, 178 182" stroke="#5ce1e6" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
-            <!-- Tóc dài buông xõa -->
             <path d="M84 55 C60 88, 56 142, 74 176 L92 172 L94 78 Z" fill="#1c1410"/>
             <path d="M136 55 C160 88, 164 142, 146 176 L128 172 L126 78 Z" fill="#1c1410"/>
-            <!-- Búi tóc & Kim quan -->
             <ellipse cx="110" cy="36" rx="14" ry="12" fill="#1c1410"/>
             <path d="M98 34 L122 34 L118 20 L102 20 Z" fill="#d4af37" stroke="#fef3c7" stroke-width="1"/>
             <line x1="88" y1="27" x2="132" y2="27" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
-            <!-- Cổ & Mặt -->
             <rect x="103" y="82" width="14" height="16" rx="4" fill="#eecab2"/>
             <path d="M89 56 C89 40, 131 40, 131 56 C131 76, 120 88, 110 88 C100 88, 89 76, 89 56 Z" fill="#f5d7c4"/>
-            <!-- Tai -->
             <ellipse cx="88" cy="64" rx="4" ry="7" fill="#eecab2"/>
             <ellipse cx="132" cy="64" rx="4" ry="7" fill="#eecab2"/>
-            <!-- Lông mày & Mắt nhắm tọa thiền -->
             <path d="M95 57 Q101 54 106 57" stroke="#2c1e16" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M114 57 Q119 54 125 57" stroke="#2c1e16" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M96 64 Q101 67 106 64" stroke="#3b271c" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M114 64 Q119 67 124 64" stroke="#3b271c" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Miệng thanh thản -->
             <path d="M106 77 Q110 79 114 77" stroke="#b87a68" stroke-width="1.4" stroke-linecap="round"/>
-
-            <!-- Áo bào trắng ngọc & tay áo rộng -->
             <path d="M110 92 L64 114 L46 168 L82 174 L110 166 L138 174 L174 168 L156 114 Z" fill="#edf6f7" stroke="#4f959a" stroke-width="2"/>
-            <!-- Cổ áo chữ V xanh ngọc viền vàng -->
             <path d="M96 93 L110 132 L124 93" stroke="#1b6770" stroke-width="9" stroke-linejoin="round"/>
             <path d="M96 93 L110 132 L124 93" stroke="#f6d379" stroke-width="1.6" stroke-linejoin="round"/>
-            <!-- Đai lưng vàng ngọc -->
             <path d="M84 136 Q110 144 136 136" stroke="#c8963e" stroke-width="8" stroke-linecap="round"/>
             <circle cx="110" cy="140" r="6" fill="#fef3c7" stroke="#a67c2e" stroke-width="1.5"/>
-
-            <!-- Chân xếp bằng (Tư thế kiết già) -->
             <path d="M52 178 C46 162, 85 152, 118 164 C146 174, 168 184, 152 194 C132 204, 64 198, 52 178 Z" fill="#d3e6e8" stroke="#438388" stroke-width="2"/>
             <path d="M168 178 C174 162, 135 152, 102 164 C74 174, 52 184, 68 194 C88 204, 156 198, 168 178 Z" fill="#e2f0f2" stroke="#438388" stroke-width="2"/>
-            <!-- Hai bàn tay kết ấn đan điền + linh châu -->
             <path d="M92 152 Q110 162 128 152" stroke="#eecab2" stroke-width="8" stroke-linecap="round"/>
             <circle cx="110" cy="145" r="11" fill="url(#coreOrb)"/>
             <defs>
@@ -686,7 +596,7 @@
 
   <script>
     /* =====================================================================
-       ENGINE CANVAS: 9 CON RỒNG BAY LƯỢN + SÉT ĐÁNH LIÊN TỤC
+       ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (CHÂN LONG) + SÉT ĐÁNH LIÊN TỤC
        ===================================================================== */
     const VALID_PASSWORDS = ["md1", "111", "123456"];
     const canvas = document.getElementById("txCanvas");
@@ -699,80 +609,210 @@
       H = canvas.height = window.innerHeight;
     });
 
-    // Trạng thái cảnh: 'idle' | 'converge' (rồng lao vào người) | 'done'
-    let sceneMode = "idle";
+    let sceneMode = "idle"; // 'idle' | 'converge'
     let convergeProgress = 0;
 
-    // Khởi tạo đúng 9 con rồng
-    const dragons = Array.from({ length: 9 }, (_, i) => ({
-      angle: (i / 9) * Math.PI * 2,
-      radiusX: 170 + (i % 3) * 95,
-      radiusY: 75 + (i % 2) * 55,
-      centerYRatio: 0.24 + (i % 3) * 0.08,
-      speed: 0.008 + (i % 4) * 0.0025,
-      phase: i * 1.4,
-      color: i % 2 === 0 ? "#5ce1e6" : "#f6d379",
-      scale: 0.78 + (i % 3) * 0.16,
-      startX: 0,
-      startY: 0,
-      x: W * 0.5,
-      y: H * 0.3
-    }));
+    // 9 con rồng Trung Hoa: phối Kim Long (vàng kim) và Thanh Long (xanh ngọc)
+    const dragons = Array.from({ length: 9 }, (_, i) => {
+      const isGold = i % 2 === 0;
+      return {
+        angle: (i / 9) * Math.PI * 2,
+        radiusX: 165 + (i % 3) * 95,
+        radiusY: 70 + (i % 2) * 52,
+        centerYRatio: 0.22 + (i % 3) * 0.08,
+        speed: (0.0075 + (i % 4) * 0.0022) * (i % 2 === 0 ? 1 : -1),
+        phase: i * 1.35,
+        scale: 0.68 + (i % 3) * 0.14,
+        primaryColor: isGold ? "#f5c451" : "#38bdf8",
+        darkColor: isGold ? "#8a5a10" : "#0e5874",
+        bellyColor: isGold ? "#fef3c7" : "#e0f2fe",
+        maneColor: isGold ? "#f97316" : "#22d3ee",
+        startX: 0,
+        startY: 0,
+        history: [] // Lưu lịch sử vị trí để thân rồng uốn lượn chân thực
+      };
+    });
 
-    // Mảng tia sét liên tục
+    // Vẽ tia sét phân nhánh chân thực
     let bolts = [];
-    function spawnBolt(targetX, targetY, isDirectStrike = false) {
-      const startX = isDirectStrike ? targetX + (Math.random() - 0.5) * 40 : Math.random() * W;
-      const endY = isDirectStrike ? targetY : H * (0.35 + Math.random() * 0.25);
-      const segments = [];
-      let cx = startX;
-      let cy = 0;
-      const steps = isDirectStrike ? 12 : 8;
+    function spawnBolt(targetX, targetY, isDirect = false) {
+      const startX = isDirect ? targetX + (Math.random() - 0.5) * 50 : Math.random() * W;
+      const endY = isDirect ? targetY : H * (0.34 + Math.random() * 0.26);
+      const segs = [];
+      let cx = startX, cy = 0;
+      const steps = isDirect ? 12 : 8;
       for (let i = 1; i <= steps; i++) {
         const t = i / steps;
-        const nx = startX + (targetX - startX) * t + (Math.random() - 0.5) * (isDirectStrike ? 38 : 65);
+        const nx = startX + (targetX - startX) * t + (Math.random() - 0.5) * (isDirect ? 42 : 68);
         const ny = endY * t;
-        segments.push({ x1: cx, y1: cy, x2: nx, y2: ny });
+        segs.push({ x1: cx, y1: cy, x2: nx, y2: ny });
+        // Nhánh phụ
+        if (Math.random() < 0.45) {
+          segs.push({
+            x1: nx, y1: ny,
+            x2: nx + (Math.random() - 0.5) * 55,
+            y2: ny + 25 + Math.random() * 35
+          });
+        }
         cx = nx; cy = ny;
       }
-      bolts.push({ segments, life: 1, width: isDirectStrike ? 5.5 : 2.5, direct: isDirectStrike });
+      bolts.push({ segs, life: 1, width: isDirect ? 5.2 : 2.3, direct: isDirect });
     }
 
-    function drawDragon(d, time) {
+    // Hàm vẽ chi tiết 1 con Rồng Trung Hoa (Đầu có sừng hươu, râu dài, bờm, vảy, 4 chân móng vuốt)
+    function drawChineseDragon(d, time) {
       const targetX = W / 2;
-      const targetY = H - 210; // Vị trí ngực nhân vật
+      const targetY = H - 200;
 
+      let hx, hy;
       if (sceneMode === "idle") {
         d.angle += d.speed;
-        d.x = W / 2 + Math.cos(d.angle) * Math.min(d.radiusX, W * 0.42);
-        d.y = H * d.centerYRatio + Math.sin(d.angle * 1.5 + d.phase) * d.radiusY;
-        d.startX = d.x;
-        d.startY = d.y;
-      } else if (sceneMode === "converge") {
+        hx = W / 2 + Math.cos(d.angle) * Math.min(d.radiusX, W * 0.43);
+        hy = H * d.centerYRatio + Math.sin(d.angle * 1.5 + d.phase) * d.radiusY;
+        d.startX = hx;
+        d.startY = hy;
+      } else {
         const ease = Math.min(1, convergeProgress);
-        d.x = d.startX + (targetX - d.startX) * ease * ease;
-        d.y = d.startY + (targetY - d.startY) * ease * ease;
+        hx = d.startX + (targetX - d.startX) * ease * ease;
+        hy = d.startY + (targetY - d.startY) * ease * ease;
       }
 
+      d.history.unshift({ x: hx, y: hy });
+      const maxLen = 28;
+      if (d.history.length > maxLen) d.history.pop();
       if (sceneMode === "converge" && convergeProgress >= 1) return;
+      if (d.history.length < 4) return;
 
-      const bodyLen = 14;
       ctx.save();
       ctx.lineCap = "round";
-      for (let s = bodyLen; s >= 0; s--) {
-        const wave = Math.sin(time * 0.008 - s * 0.45 + d.phase) * (8 * d.scale);
-        const dirX = sceneMode === "converge" ? (targetX - d.x) : -Math.sin(d.angle);
-        const bx = d.x - s * 7.5 * (dirX >= 0 ? 1 : -1) * d.scale;
-        const by = d.y + wave;
-        const r = Math.max(1.8, (11 - s * 0.65) * d.scale);
+      ctx.lineJoin = "round";
 
+      // 1. Vẽ thân rồng từ đuôi lên đầu (tạo lớp vảy, bụng sáng, vây lưng và chân)
+      for (let i = d.history.length - 1; i >= 1; i--) {
+        const p = d.history[i];
+        const prev = d.history[i - 1];
+        const angle = Math.atan2(prev.y - p.y, prev.x - p.x);
+        const t = 1 - i / d.history.length; // 0 = đuôi, 1 = đầu
+        const radius = (2.2 + Math.sin(t * Math.PI * 0.9) * 8.5) * d.scale;
+
+        // Vẽ 2 cặp chân có móng vuốt ở đốt 7 và đốt 17
+        if (i === 7 || i === 17) {
+          const legLen = 14 * d.scale;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(angle);
+          ctx.strokeStyle = d.darkColor;
+          ctx.lineWidth = 3 * d.scale;
+          // Chân trước/sau
+          ctx.beginPath();
+          ctx.moveTo(0, radius * 0.5);
+          ctx.lineTo(-4 * d.scale, legLen);
+          ctx.lineTo(-9 * d.scale, legLen + 3 * d.scale);
+          ctx.moveTo(-4 * d.scale, legLen);
+          ctx.lineTo(-1 * d.scale, legLen + 4 * d.scale);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Vây lưng nhọn chạy dọc sống lưng
+        if (i % 2 === 0 && i < d.history.length - 2) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(angle);
+          ctx.fillStyle = d.maneColor;
+          ctx.beginPath();
+          ctx.moveTo(0, -radius * 0.6);
+          ctx.lineTo(-5 * d.scale, -radius * 1.8);
+          ctx.lineTo(4 * d.scale, -radius * 0.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Đốt thân chính (vảy rồng)
         ctx.beginPath();
-        ctx.arc(bx, by, r, 0, Math.PI * 2);
-        ctx.fillStyle = s === 0 ? "#ffffff" : d.color;
-        ctx.shadowColor = d.color;
-        ctx.shadowBlur = s === 0 ? 18 : 10;
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = d.primaryColor;
+        ctx.shadowColor = d.primaryColor;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+
+        // Viền bụng sáng phía dưới
+        ctx.beginPath();
+        ctx.arc(p.x, p.y + radius * 0.28, radius * 0.58, 0, Math.PI * 2);
+        ctx.fillStyle = d.bellyColor;
+        ctx.shadowBlur = 0;
         ctx.fill();
       }
+
+      // 2. Vẽ đầu Rồng Trung Hoa (Sừng hươu, bờm lửa, râu dài, mắt phát sáng)
+      const head = d.history[0];
+      const neck = d.history[2];
+      const headAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
+
+      ctx.save();
+      ctx.translate(head.x, head.y);
+      ctx.rotate(headAngle);
+      const s = d.scale;
+
+      // Bờm rồng bay phía sau đầu
+      ctx.fillStyle = d.maneColor;
+      ctx.shadowColor = d.maneColor;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(-4 * s, -8 * s);
+      ctx.lineTo(-18 * s, -15 * s);
+      ctx.lineTo(-12 * s, -3 * s);
+      ctx.lineTo(-20 * s, 4 * s);
+      ctx.lineTo(-10 * s, 9 * s);
+      ctx.lineTo(-2 * s, 6 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sừng hươu phân nhánh (đặc trưng rồng Trung Hoa)
+      ctx.strokeStyle = d.bellyColor;
+      ctx.lineWidth = 2.4 * s;
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(-3 * s, -5 * s);
+      ctx.lineTo(-14 * s, -19 * s);
+      ctx.lineTo(-20 * s, -22 * s);
+      ctx.moveTo(-11 * s, -15 * s);
+      ctx.lineTo(-6 * s, -23 * s);
+      ctx.stroke();
+
+      // Khối đầu và mõm dài
+      ctx.fillStyle = d.primaryColor;
+      ctx.beginPath();
+      ctx.moveTo(-6 * s, -8 * s);
+      ctx.lineTo(14 * s, -4 * s);
+      ctx.lineTo(19 * s, 1 * s);
+      ctx.lineTo(13 * s, 6 * s);
+      ctx.lineTo(-6 * s, 8 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Mắt rồng phát sáng
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#fde047";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(4 * s, -2.5 * s, 2.2 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Râu rồng dài uốn lượn
+      const whiskerWave = Math.sin(time * 0.01 + d.phase) * 5 * s;
+      ctx.strokeStyle = d.bellyColor;
+      ctx.lineWidth = 1.6 * s;
+      ctx.shadowBlur = 4;
+      ctx.beginPath();
+      ctx.moveTo(15 * s, 1 * s);
+      ctx.quadraticCurveTo(22 * s, -10 * s + whiskerWave, 30 * s, -4 * s + whiskerWave);
+      ctx.moveTo(15 * s, 3 * s);
+      ctx.quadraticCurveTo(22 * s, 12 * s - whiskerWave, 29 * s, 8 * s - whiskerWave);
+      ctx.stroke();
+
+      ctx.restore();
       ctx.restore();
     }
 
@@ -780,20 +820,15 @@
     function animate(time) {
       ctx.clearRect(0, 0, W, H);
 
-      // Tự động tạo sét đánh liên tục trên bầu trời
       if (sceneMode === "idle" && Math.random() < 0.032) {
         spawnBolt(Math.random() * W, H * 0.42, false);
       }
-
-      // Cập nhật tiến trình 9 rồng lao vào người
       if (sceneMode === "converge") {
-        convergeProgress += 0.028;
+        convergeProgress += 0.026;
       }
 
-      // Vẽ 9 con rồng
-      dragons.forEach(d => drawDragon(d, time));
+      dragons.forEach(d => drawChineseDragon(d, time));
 
-      // Vẽ các tia sét
       bolts = bolts.filter(b => b.life > 0);
       bolts.forEach(b => {
         ctx.save();
@@ -802,7 +837,7 @@
         ctx.shadowColor = b.direct ? "#38bdf8" : "#7dd3fc";
         ctx.shadowBlur = b.direct ? 26 : 12;
         ctx.beginPath();
-        b.segments.forEach(seg => {
+        b.segs.forEach(seg => {
           ctx.moveTo(seg.x1, seg.y1);
           ctx.lineTo(seg.x2, seg.y2);
         });
@@ -815,10 +850,10 @@
     }
     animate(0);
 
-    function triggerFlash(isGold = false, duration = 220) {
+    function triggerFlash(isGold = false, duration = 240) {
       const flash = document.getElementById("txFlash");
       flash.className = "tx-flash" + (isGold ? " gold" : "");
-      flash.style.opacity = isGold ? "0.92" : "0.78";
+      flash.style.opacity = isGold ? "0.94" : "0.8";
       setTimeout(() => { flash.style.opacity = "0"; }, duration);
     }
 
@@ -835,7 +870,6 @@
       const subtitle = document.getElementById("txSubtitle");
 
       if (VALID_PASSWORDS.includes(val)) {
-        // === NHẬP ĐÚNG: 9 RỒNG BAY VÀO NGƯỜI -> HÀO QUANG -> THĂNG THIÊN ===
         charEl.classList.remove("charred");
         smoke.classList.remove("active");
         status.className = "tx-status success";
@@ -844,26 +878,22 @@
         sceneMode = "converge";
         convergeProgress = 0;
 
-        // Sau 0.7s khi 9 rồng lao trúng người: bật hào quang vàng rực rỡ
         setTimeout(() => {
           halo.classList.add("active");
           haloRing.classList.add("active");
           triggerFlash(true, 260);
-        }, 700);
+        }, 720);
 
-        // Sau 1.1s: nhân vật bay vút lên trời (Thăng thiên)
         setTimeout(() => {
           charEl.classList.add("ascend");
           status.textContent = "✨ Thăng thiên thành công! Đang mở Thư viện MD1...";
-        }, 1100);
+        }, 1150);
 
-        // Mở khóa vào trang chính
         setTimeout(() => {
           overlay.classList.add("unlocked");
           cancelAnimationFrame(animId);
-        }, 2350);
+        }, 2400);
       } else {
-        // === NHẬP SAI: SÉT ĐÁNH TRỰC TIẾP + CHÁY ĐEN ===
         overlay.classList.remove("shake");
         void overlay.offsetWidth;
         overlay.classList.add("shake");
