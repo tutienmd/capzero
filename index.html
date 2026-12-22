@@ -426,6 +426,7 @@
     .card.theme-may::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
     .card.theme-dien::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
     .card.theme-banve::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .card.theme-runtest::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
     @media (hover: hover) { .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); } }
     .card:active { transform: scale(0.985); }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -434,6 +435,7 @@
     .theme-may .icon-badge { background: var(--may-soft); }
     .theme-dien .icon-badge { background: var(--dien-soft); }
     .theme-banve .icon-badge { background: var(--banve-soft); }
+    .theme-runtest .icon-badge { background: #ede9fe; }
     .status-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .status-ready { background: #e6f4ea; color: #137333; }
     .status-empty { background: #f1f5f9; color: #64748b; }
@@ -632,7 +634,7 @@
           <button type="submit" class="tx-btn-submit">Đột Phá</button>
         </form>
         <div class="tx-status" id="txStatus">Cửu Long hộ pháp • Thiên Lôi đang giáng...</div>
-        <div class="tx-hint">(Tài khoản: <strong>haimd</strong> • Mật khẩu: <strong>888</strong>)</div>
+        <div class="tx-hint">(Tài khoản: <strong>haimd / 888</strong> hoặc <strong>chinhmd / 555</strong>)</div>
       </div>
     </div>
   </div>
@@ -649,7 +651,7 @@
       </div>
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, An toàn, P&ID, Blackout, câu 5..." oninput="handleSearch(this.value)" />
+        <input type="text" id="searchInput" placeholder="Tìm Lò, Máy, An toàn, P&ID, TCS HMI, Blackout..." oninput="handleSearch(this.value)" />
       </div>
     </div>
   </header>
@@ -668,7 +670,8 @@
        ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (NGŨ TRẢO) + SÉT LẶP VÔ HẠN
        ===================================================================== */
     const VALID_ACCOUNTS = {
-      "haimd": "888"
+      "haimd": "888",
+      "chinhmd": "555"
     };
 
     const canvas = document.getElementById("txCanvas");
@@ -841,7 +844,6 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // 1. Hào quang tiên khí mờ quanh thân
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       ctx.beginPath();
@@ -855,7 +857,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 2. 4 chân (cặp xa tối hơn, cặp gần sáng rõ - đủ Ngũ Trảo)
       [11, 29].forEach((idx, legPair) => {
         if (idx >= d.history.length - 3) return;
         const p = d.history[idx];
@@ -916,7 +917,6 @@
         ctx.restore();
       });
 
-      // 3. Chùm lông lửa ở chóp đuôi
       const tail = d.history[d.history.length - 1];
       const tailAng = tangents[d.history.length - 1];
       ctx.save();
@@ -936,7 +936,6 @@
       ctx.fill();
       ctx.restore();
 
-      // 4. Thân rồng liền mạch có Gradient 3D
       const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
       bodyGrad.addColorStop(0, d.bellyColor);
       bodyGrad.addColorStop(0.18, d.primaryColor);
@@ -961,7 +960,6 @@
       ctx.shadowBlur = 12;
       ctx.fill();
 
-      // 5. Dải bụng sáng & ngấn bụng xếp lớp
       ctx.beginPath();
       ctx.moveTo(bellyPts[0].x, bellyPts[0].y);
       for (let i = 1; i < bellyPts.length - 1; i++) {
@@ -974,7 +972,6 @@
       ctx.shadowBlur = 0;
       ctx.stroke();
 
-      // Vảy lưng hình bán nguyệt + điểm phản quang bắt sáng
       for (let i = 4; i < d.history.length - 5; i += 3) {
         const p = d.history[i];
         const bp = bellyPts[i];
@@ -1012,7 +1009,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // 6. Dải vây lưng kép
       for (let i = 3; i < d.history.length - 5; i += 3) {
         const p = d.history[i];
         const ang = tangents[i];
@@ -1038,7 +1034,6 @@
         ctx.restore();
       }
 
-      // 7. Đầu Rồng Trung Hoa (tự lật trục Y tránh bị lộn ngược)
       ctx.save();
       ctx.translate(head.x, head.y);
       ctx.rotate(d.smoothAngle);
@@ -1368,6 +1363,30 @@
             files: [{ name: "PID-07 • ĐIỆN & DCS — Hệ thống Điện, Đo lường & Bảo vệ (Chờ cập nhật)", path: BASE_PID_URL + "PID_Dien_DCS_MongDuong1_Offline.html", type: "pending" }]
           }
         ]
+      },
+      {
+        id: "run-test",
+        title: "RUN TEST",
+        icon: "🧪",
+        theme: "theme-runtest",
+        desc: "Chạy thử nghiệm các mô phỏng HMI, DCS, TCS và công cụ mới cập nhật.",
+        path: "./",
+        children: [
+          {
+            id: "run-test-hmi",
+            title: "Mô phỏng HMI / TCS",
+            icon: "🖥️",
+            desc: "Mô phỏng hệ thống điều khiển và vận hành tổ máy chạy cùng thư mục index.",
+            path: "./",
+            files: [
+              {
+                name: "MongDuong1 TCS HMI Simulator",
+                path: "./MongDuong1_TCS_HMI_Simulator.html",
+                type: "html"
+              }
+            ]
+          }
+        ]
       }
     ];
 
@@ -1384,7 +1403,7 @@
       return "📄";
     }
     function normalizeText(str) { return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim(); }
-    function displayPath(fullPath) { return fullPath.replace(BASE_DOC_URL, "").replace(BASE_PID_URL, ""); }
+    function displayPath(fullPath) { return fullPath.replace(BASE_DOC_URL, "").replace(BASE_PID_URL, "").replace("./", ""); }
     function countFilesInNode(node) { let total = (node.files || []).length; if (node.children) node.children.forEach(c => total += (c.files || []).length); return total; }
     function goHome() { currentParent = null; currentChild = null; document.getElementById("searchInput").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); render(); }
     function openParent(id) { currentParent = REPO_DATA.find(item => item.id === id) || null; currentChild = null; document.getElementById("searchInput").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); render(); }
@@ -1484,7 +1503,7 @@
         });
       });
       document.getElementById("navBar").innerHTML = `<button class="btn-nav" onclick="goHome()">✕ Xóa tìm kiếm</button><div class="breadcrumb"><span class="active">Kết quả "${query}" (${results.length})</span></div>`;
-      if (results.length === 0) { container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, An toàn, P&ID, Tuabin, Blackout, câu 5...</p></div>`; return; }
+      if (results.length === 0) { container.innerHTML = `<div class="empty-state"><div class="big-icon">🔎</div><h3>Không tìm thấy kết quả</h3><p>Thử gõ từ khóa khác như: Lò, Máy, An toàn, P&ID, TCS HMI, Tuabin, Blackout...</p></div>`; return; }
       let html = `<div class="file-list">`;
       results.forEach((r, idx) => {
         if (r.type === "file") {
