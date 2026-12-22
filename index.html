@@ -312,24 +312,40 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-    .tx-input-row { display: flex; gap: 8px; }
-    .tx-input-row input {
-      flex: 1; height: 42px; padding: 0 14px;
-      border-radius: 9px; border: 1px solid #356e78;
-      background: rgba(4, 13, 18, 0.92); color: #ffffff;
-      font-size: 15px; outline: none;
+    .tx-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .tx-input-row input:focus {
+    .tx-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #356e78;
+      background: rgba(4, 13, 18, 0.92);
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .tx-field:focus {
       border-color: var(--tx-gold);
       box-shadow: 0 0 10px rgba(246, 211, 121, 0.45);
     }
-    .tx-input-row button {
-      height: 42px; padding: 0 18px; border: none; border-radius: 9px;
+    .tx-btn-submit {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 9px;
       background: linear-gradient(135deg, #fde047 0%, #c8963e 100%);
-      color: #1f1404; font-weight: 800; font-size: 13.5px; cursor: pointer;
-      white-space: nowrap; box-shadow: 0 0 15px rgba(246, 211, 121, 0.4);
+      color: #1f1404;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(246, 211, 121, 0.4);
+      letter-spacing: 0.5px;
     }
-    .tx-input-row button:active { transform: scale(0.96); }
+    .tx-btn-submit:active { transform: scale(0.97); }
     .tx-status { min-height: 20px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #9ec5c9; }
     .tx-status.error { color: #f87171; }
     .tx-status.success { color: #fde047; }
@@ -597,15 +613,26 @@
       </div>
 
       <div class="tx-login-card">
-        <label for="txPassword">⚡ Nhập Khẩu Quyết Đột Phá</label>
-        <form onsubmit="handleTxLogin(event)">
-          <div class="tx-input-row">
-            <input type="password" id="txPassword" placeholder="Nhập mật khẩu..." autocomplete="off" />
-            <button type="submit">Đột Phá</button>
-          </div>
+        <label for="txUsername">⚡ Nhập Danh Tính &amp; Khẩu Quyết</label>
+        <form onsubmit="handleTxLogin(event)" class="tx-form-stack">
+          <input
+            type="text"
+            id="txUsername"
+            class="tx-field"
+            placeholder="Tài khoản (acc)..."
+            autocomplete="off"
+          />
+          <input
+            type="password"
+            id="txPassword"
+            class="tx-field"
+            placeholder="Mật khẩu (pass)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="tx-btn-submit">Đột Phá</button>
         </form>
         <div class="tx-status" id="txStatus">Cửu Long hộ pháp • Thiên Lôi đang giáng...</div>
-        <div class="tx-hint">(Mật khẩu mặc định: <strong>md1</strong> hoặc <strong>111</strong>)</div>
+        <div class="tx-hint">(Tài khoản: <strong>haimd</strong> • Mật khẩu: <strong>888</strong>)</div>
       </div>
     </div>
   </div>
@@ -640,7 +667,10 @@
     /* =====================================================================
        ENGINE CANVAS: 9 CON RỒNG TRUNG HOA (NGŨ TRẢO) + SÉT LẶP VÔ HẠN
        ===================================================================== */
-    const VALID_PASSWORDS = ["md1", "111", "123456"];
+    const VALID_ACCOUNTS = {
+      "haimd": "888"
+    };
+
     const canvas = document.getElementById("txCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -1108,7 +1138,6 @@
     let lastAmbientFlash = 0;
 
     function animate(time) {
-      // Đưa requestAnimationFrame lên đầu hàm để vòng lặp không bao giờ bị ngắt
       animId = requestAnimationFrame(animate);
 
       try {
@@ -1165,8 +1194,11 @@
 
     function handleTxLogin(e) {
       e.preventDefault();
-      const input = document.getElementById("txPassword");
-      const val = input.value.trim().toLowerCase();
+      const userInput = document.getElementById("txUsername");
+      const passInput = document.getElementById("txPassword");
+      const acc = userInput.value.trim().toLowerCase();
+      const pass = passInput.value.trim();
+
       const overlay = document.getElementById("login-overlay");
       const charEl = document.getElementById("txChar");
       const halo = document.getElementById("txHalo");
@@ -1175,7 +1207,7 @@
       const status = document.getElementById("txStatus");
       const subtitle = document.getElementById("txSubtitle");
 
-      if (VALID_PASSWORDS.includes(val)) {
+      if (VALID_ACCOUNTS[acc] && VALID_ACCOUNTS[acc] === pass) {
         charEl.classList.remove("charred");
         smoke.classList.remove("active");
         status.className = "tx-status success";
@@ -1197,7 +1229,6 @@
 
         setTimeout(() => {
           overlay.classList.add("unlocked");
-          // Không gọi cancelAnimationFrame để vòng lặp rồng và sét không bị tắt
         }, 2400);
       } else {
         overlay.classList.remove("shake");
@@ -1212,9 +1243,13 @@
         charEl.classList.add("charred");
         smoke.classList.add("active");
         status.className = "tx-status error";
-        status.textContent = "⚡ Sai khẩu quyết! Đã bị Thiên Lôi đánh trúng!";
-        input.value = "";
-        input.focus();
+        status.textContent = "⚡ Sai tài khoản hoặc khẩu quyết! Bị Thiên Lôi đánh trúng!";
+        passInput.value = "";
+        if (!acc) {
+          userInput.focus();
+        } else {
+          passInput.focus();
+        }
       }
     }
 
